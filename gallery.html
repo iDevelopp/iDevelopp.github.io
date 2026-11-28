@@ -54,6 +54,11 @@ button{font:inherit;color:inherit}
 .bar{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s ease-out}
 .bar.scrolled{border-bottom-color:var(--hair)}
 .bar-in{max-width:var(--wrap);height:var(--bar);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;gap:20px}
+.lang{display:inline-flex;align-items:center;gap:5px;min-width:44px;min-height:44px;padding:0;background:none;border:0;font:500 .8125rem/1 var(--mono);color:var(--faint);cursor:pointer;white-space:nowrap}
+.lang[hidden]{display:none}
+.lang .on{color:var(--fg)}
+.lang:hover [data-l]:not(.on){color:var(--dim)}
+.lang .sep{color:var(--faint)}
 .bar-name{display:inline-flex;align-items:center;min-height:44px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
 .bar nav{margin-left:auto;display:flex;gap:clamp(16px,2.4vw,30px)}
 .bar nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;color:var(--dim);text-decoration:none;transition:color .15s ease-out}
@@ -119,16 +124,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a data-i18n="skip" class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
   <div class="bar-in">
+    <button class="lang" type="button" hidden><span data-l="en">EN</span><span class="sep" aria-hidden="true">/</span><span data-l="fr">FR</span></button>
     <a class="bar-name" href="index.html">Ivan Cros</a>
-    <nav aria-label="Collections">
-      <a href="#japan">Japan</a>
-      <a href="#sky">Sky</a>
-      <a href="#film">Film</a>
-      <a href="#models">Models</a>
+    <nav data-i18n-attr="aria-label=nav" aria-label="Collections">
+      <a data-i18n="nav.japan" href="#japan">Japan</a>
+      <a data-i18n="nav.sky" href="#sky">Sky</a>
+      <a data-i18n="nav.film" href="#film">Film</a>
+      <a data-i18n="nav.models" href="#models">Models</a>
     </nav>
     <a class="bar-contact" href="index.html#contact">Contact</a>
   </div>
@@ -138,24 +144,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 
 <section class="head">
   <div class="wrap">
-    <a class="more back small" href="index.html">Back to the portfolio</a>
-    <h1>Gallery</h1>
-    <p class="lede">What I look at when I am not coding. <strong>Japan, the night sky, film and architectural models.</strong></p>
+    <a data-i18n="back" class="more back small" href="index.html">Back to the portfolio</a>
+    <h1 data-i18n="h1">Gallery</h1>
+    <p data-i18n="lede" class="lede">What I look at when I am not coding. <strong>Japan, the night sky, film and architectural models.</strong></p>
   </div>
 </section>
 
 <section class="set" id="japan" aria-labelledby="japan-h">
   <div class="wrap">
     <div class="set-head">
-      <h2 id="japan-h">Japan</h2>
-      <p>Spring 2026, nine weeks in Japan.</p>
+      <h2 data-i18n="japan.h" id="japan-h">Japan</h2>
+      <p data-i18n="japan.p">Spring 2026, nine weeks in Japan.</p>
     </div>
     <ul class="grid">
-      <li class="wide"><button class="shot" type="button"><img src="img/gallery/japan-1.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="A village of thatched houses and rice fields in a valley between forested green mountains"><span class="cap">A mountain village in spring</span></button></li>
-      <li class="tall"><button class="shot" type="button"><img src="img/gallery/japan-2.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Stone steps climbing through a forest of tall cedars"><span class="cap">Stone steps through the cedars</span></button></li>
-      <li><button class="shot" type="button"><img src="img/gallery/japan-3.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Tokyo seen from high above, dense buildings to the horizon and a river curving through them"><span class="cap">Tokyo from above</span></button></li>
-      <li><button class="shot" type="button"><img src="img/gallery/japan-4.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="City towers in haze, with a line of mountains on the horizon"><span class="cap">Haze toward the mountains</span></button></li>
-      <li class="wide"><button class="shot" type="button"><img src="img/gallery/japan-5.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="A wide avenue at a crossing, glass towers on both sides and blue road signs overhead"><span class="cap">A Tokyo crossing</span></button></li>
+      <li class="wide"><button class="shot" type="button"><img data-i18n-attr="alt=japan-1.alt" src="img/gallery/japan-1.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="A village of thatched houses and rice fields in a valley between forested green mountains"><span class="cap" data-i18n="japan-1.cap">A mountain village in spring</span></button></li>
+      <li class="tall"><button class="shot" type="button"><img data-i18n-attr="alt=japan-2.alt" src="img/gallery/japan-2.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Stone steps climbing through a forest of tall cedars"><span class="cap" data-i18n="japan-2.cap">Stone steps through the cedars</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=japan-3.alt" src="img/gallery/japan-3.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Tokyo seen from high above, dense buildings to the horizon and a river curving through them"><span class="cap" data-i18n="japan-3.cap">Tokyo from above</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=japan-4.alt" src="img/gallery/japan-4.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="City towers in haze, with a line of mountains on the horizon"><span class="cap" data-i18n="japan-4.cap">Haze toward the mountains</span></button></li>
+      <li class="wide"><button class="shot" type="button"><img data-i18n-attr="alt=japan-5.alt" src="img/gallery/japan-5.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="A wide avenue at a crossing, glass towers on both sides and blue road signs overhead"><span class="cap" data-i18n="japan-5.cap">A Tokyo crossing</span></button></li>
     </ul>
   </div>
 </section>
@@ -163,19 +169,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 <section class="set" id="sky" aria-labelledby="sky-h">
   <div class="wrap">
     <div class="set-head">
-      <h2 id="sky-h">Sky</h2>
-      <p>Stacked exposures through an eVscope 2, near Toulon, 43°N 6°E.</p>
+      <h2 data-i18n="sky.h" id="sky-h">Sky</h2>
+      <p data-i18n="sky.p">Stacked exposures through an eVscope 2, near Toulon, 43°N 6°E.</p>
     </div>
     <ul class="grid square">
-      <li><button class="shot" type="button"><img src="img/gallery/sky-1.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap">1 April 2025, 20:02</span></button></li>
-      <li><button class="shot" type="button"><img src="img/gallery/sky-2.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap">1 April 2025, 20:22</span></button></li>
-      <li><button class="shot" type="button"><img src="img/gallery/sky-3.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap">1 April 2025, 20:36</span></button></li>
-      <li><button class="shot" type="button"><img src="img/gallery/sky-4.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap">1 April 2025, 21:00</span></button></li>
-      <li><button class="shot" type="button"><img src="img/gallery/sky-5.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap">6 May 2025, 20:04</span></button></li>
-      <li><button class="shot" type="button"><img src="img/gallery/sky-6.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap">6 May 2025, 20:20</span></button></li>
-      <li><button class="shot" type="button"><img src="img/gallery/sky-7.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap">6 May 2025, 20:38</span></button></li>
-      <li><button class="shot" type="button"><img src="img/gallery/sky-8.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap">6 May 2025, 20:46</span></button></li>
-      <li><button class="shot" type="button"><img src="img/gallery/sky-9.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap">6 May 2025, 21:15</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-1.alt" src="img/gallery/sky-1.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap" data-i18n="sky-1.cap">1 April 2025, 20:02</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-2.alt" src="img/gallery/sky-2.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap" data-i18n="sky-2.cap">1 April 2025, 20:22</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-3.alt" src="img/gallery/sky-3.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap" data-i18n="sky-3.cap">1 April 2025, 20:36</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-4.alt" src="img/gallery/sky-4.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap" data-i18n="sky-4.cap">1 April 2025, 21:00</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-5.alt" src="img/gallery/sky-5.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap" data-i18n="sky-5.cap">6 May 2025, 20:04</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-6.alt" src="img/gallery/sky-6.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap" data-i18n="sky-6.cap">6 May 2025, 20:20</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-7.alt" src="img/gallery/sky-7.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap" data-i18n="sky-7.cap">6 May 2025, 20:38</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-8.alt" src="img/gallery/sky-8.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap" data-i18n="sky-8.cap">6 May 2025, 20:46</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-9.alt" src="img/gallery/sky-9.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap" data-i18n="sky-9.cap">6 May 2025, 21:15</span></button></li>
     </ul>
   </div>
 </section>
@@ -183,14 +189,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 <section class="set" id="film" aria-labelledby="film-h">
   <div class="wrap">
     <div class="set-head">
-      <h2 id="film-h">Film</h2>
-      <p>Shot on film, one frame at a time.</p>
+      <h2 data-i18n="film.h" id="film-h">Film</h2>
+      <p data-i18n="film.p">Shot on film, one frame at a time.</p>
     </div>
     <ul class="grid">
-      <li class="wide"><button class="shot" type="button"><img src="img/gallery/film-1.jpg" width="1600" height="1060" loading="lazy" decoding="async" alt="Green eroded hills folding into deep ridges under a pale sky, in colour"><span class="cap">Ridges, in colour</span></button></li>
-      <li class="tall"><button class="shot" type="button"><img src="img/gallery/film-2.jpg" width="1066" height="1600" loading="lazy" decoding="async" alt="A fairground ride lit up at night, its arms raised around a tall central mast, in black and white"><span class="cap">Fairground at night</span></button></li>
-      <li><button class="shot" type="button"><img src="img/gallery/film-3.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="A river winding between dark forested hills, in black and white"><span class="cap">A river between the hills</span></button></li>
-      <li><button class="shot" type="button"><img src="img/gallery/film-4.jpg" width="1600" height="1051" loading="lazy" decoding="async" alt="The deck and tall piers of a motorway viaduct seen from below, a valley behind, in black and white"><span class="cap">Under the viaduct</span></button></li>
+      <li class="wide"><button class="shot" type="button"><img data-i18n-attr="alt=film-1.alt" src="img/gallery/film-1.jpg" width="1600" height="1060" loading="lazy" decoding="async" alt="Green eroded hills folding into deep ridges under a pale sky, in colour"><span class="cap" data-i18n="film-1.cap">Ridges, in colour</span></button></li>
+      <li class="tall"><button class="shot" type="button"><img data-i18n-attr="alt=film-2.alt" src="img/gallery/film-2.jpg" width="1066" height="1600" loading="lazy" decoding="async" alt="A fairground ride lit up at night, its arms raised around a tall central mast, in black and white"><span class="cap" data-i18n="film-2.cap">Fairground at night</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=film-3.alt" src="img/gallery/film-3.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="A river winding between dark forested hills, in black and white"><span class="cap" data-i18n="film-3.cap">A river between the hills</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=film-4.alt" src="img/gallery/film-4.jpg" width="1600" height="1051" loading="lazy" decoding="async" alt="The deck and tall piers of a motorway viaduct seen from below, a valley behind, in black and white"><span class="cap" data-i18n="film-4.cap">Under the viaduct</span></button></li>
     </ul>
   </div>
 </section>
@@ -198,23 +204,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 <section class="set" id="models" aria-labelledby="models-h">
   <div class="wrap">
     <div class="set-head">
-      <h2 id="models-h">Models</h2>
-      <p>Architectural 3D models and renders.</p>
+      <h2 data-i18n="models.h" id="models-h">Models</h2>
+      <p data-i18n="models.p">Architectural 3D models and renders.</p>
     </div>
     <ul class="grid">
-      <li class="wide"><button class="shot" type="button"><img src="img/gallery/model-2.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Render of a modern house with curved white roofs, wide glass walls and planted terraces"><span class="cap">House with curved roofs</span></button></li>
-      <li><button class="shot" type="button"><img src="img/gallery/model-1.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Render of a small glass pavilion under an angular dark roof, on open ground at dusk"><span class="cap">Pavilion at dusk</span></button></li>
-      <li class="wide"><button class="shot" type="button"><img src="img/gallery/model-3.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Render of a glass house and a wooden deck in front of steep grey mountain peaks"><span class="cap">House below the peaks</span></button></li>
+      <li class="wide"><button class="shot" type="button"><img data-i18n-attr="alt=model-2.alt" src="img/gallery/model-2.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Render of a modern house with curved white roofs, wide glass walls and planted terraces"><span class="cap" data-i18n="model-2.cap">House with curved roofs</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=model-1.alt" src="img/gallery/model-1.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Render of a small glass pavilion under an angular dark roof, on open ground at dusk"><span class="cap" data-i18n="model-1.cap">Pavilion at dusk</span></button></li>
+      <li class="wide"><button class="shot" type="button"><img data-i18n-attr="alt=model-3.alt" src="img/gallery/model-3.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Render of a glass house and a wooden deck in front of steep grey mountain peaks"><span class="cap" data-i18n="model-3.cap">House below the peaks</span></button></li>
     </ul>
   </div>
 </section>
 
 <section class="end">
   <div class="wrap">
-    <p class="h">The rest of my work is on the portfolio.</p>
+    <p data-i18n="end.h" class="h">The rest of my work is on the portfolio.</p>
     <p class="links">
-      <a class="more back" href="index.html">Back to the portfolio</a>
-      <a class="more" href="index.html#contact">Get in touch</a>
+      <a data-i18n="end.back" class="more back" href="index.html">Back to the portfolio</a>
+      <a data-i18n="end.cta" class="more" href="index.html#contact">Get in touch</a>
     </p>
   </div>
 </section>
@@ -228,23 +234,145 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   </div>
 </footer>
 
-<dialog class="viewer" aria-label="Image viewer">
+<dialog data-i18n-attr="aria-label=viewer" class="viewer" aria-label="Image viewer">
   <div class="viewer-in">
     <div class="viewer-top">
       <span class="count"></span>
-      <button class="iconbtn close" type="button" aria-label="Close"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+      <button data-i18n-attr="aria-label=viewer.close" class="iconbtn close" type="button" aria-label="Close"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
     </div>
     <figure><img alt=""></figure>
     <div class="viewer-bottom">
       <span class="cap small" aria-live="polite"></span>
       <span class="arrows">
-        <button class="iconbtn" type="button" data-dir="-1" aria-label="Previous image"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1L1 7l6 6"/></svg></button>
-        <button class="iconbtn" type="button" data-dir="1" aria-label="Next image"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button>
+        <button data-i18n-attr="aria-label=viewer.prev" class="iconbtn" type="button" data-dir="-1" aria-label="Previous image"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1L1 7l6 6"/></svg></button>
+        <button data-i18n-attr="aria-label=viewer.next" class="iconbtn" type="button" data-dir="1" aria-label="Next image"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button>
       </span>
     </div>
   </div>
 </dialog>
 
+<script>
+/* Language switch. The page is written in English; French strings live here, keyed by data-i18n
+   (inner HTML) and data-i18n-attr ("attribute=key", space separated). The choice is remembered on this device;
+   without one, a French browser gets French. */
+(function () {
+  var FR = {
+  "_title": "Galerie · Ivan Cros",
+  "_desc": "Ivan Cros, photographies du Japon, du ciel nocturne, en argentique, et maquettes d'architecture.",
+  "skip": "Aller au contenu",
+  "nav": "Collections",
+  "nav.japan": "Japon",
+  "nav.sky": "Ciel",
+  "nav.film": "Argentique",
+  "nav.models": "Maquettes",
+  "back": "Retour au portfolio",
+  "h1": "Galerie",
+  "lede": "Ce que je regarde quand je ne code pas. <strong>Le Japon, le ciel nocturne, l'argentique et les maquettes d'architecture.</strong>",
+  "japan.h": "Japon",
+  "japan.p": "Printemps 2026, neuf semaines au Japon.",
+  "sky.h": "Ciel",
+  "sky.p": "Poses empilées avec un eVscope&nbsp;2, près de Toulon, 43°N 6°E.",
+  "film.h": "Argentique",
+  "film.p": "Sur pellicule, une image à la fois.",
+  "models.h": "Maquettes",
+  "models.p": "Maquettes 3D d'architecture et rendus.",
+  "japan-1.alt": "Un village de maisons au toit de chaume et des rizières dans une vallée entre des montagnes vertes et boisées",
+  "japan-1.cap": "Un village de montagne au printemps",
+  "japan-2.alt": "Des marches de pierre qui montent à travers une forêt de grands cèdres",
+  "japan-2.cap": "Des marches de pierre entre les cèdres",
+  "japan-3.alt": "Tokyo vu de très haut, des immeubles serrés jusqu'à l'horizon et une rivière qui les traverse en courbe",
+  "japan-3.cap": "Tokyo vu d'en haut",
+  "japan-4.alt": "Des tours dans la brume, avec une ligne de montagnes à l'horizon",
+  "japan-4.cap": "Brume vers les montagnes",
+  "japan-5.alt": "Une large avenue à un carrefour, des tours de verre des deux côtés et des panneaux routiers bleus au-dessus",
+  "japan-5.cap": "Un carrefour à Tokyo",
+  "film-1.alt": "Des collines vertes érodées qui se plissent en crêtes profondes sous un ciel pâle, en couleur",
+  "film-1.cap": "Crêtes, en couleur",
+  "film-2.alt": "Un manège de fête foraine illuminé la nuit, ses bras levés autour d'un haut mât central, en noir et blanc",
+  "film-2.cap": "Fête foraine, la nuit",
+  "film-3.alt": "Une rivière qui serpente entre des collines boisées sombres, en noir et blanc",
+  "film-3.cap": "Une rivière entre les collines",
+  "film-4.alt": "Le tablier et les hautes piles d'un viaduc autoroutier vus d'en bas, une vallée derrière, en noir et blanc",
+  "film-4.cap": "Sous le viaduc",
+  "model-1.alt": "Rendu d'un petit pavillon vitré sous un toit sombre et anguleux, sur un terrain dégagé au crépuscule",
+  "model-1.cap": "Pavillon au crépuscule",
+  "model-2.alt": "Rendu d'une maison moderne aux toits blancs courbes, avec de grandes baies vitrées et des terrasses plantées",
+  "model-2.cap": "Maison aux toits courbes",
+  "model-3.alt": "Rendu d'une maison vitrée et d'une terrasse en bois devant de hauts sommets gris",
+  "model-3.cap": "Maison au pied des sommets",
+  "sky-1.alt": "Observation du ciel profond au télescope, 1er avril 2025",
+  "sky-1.cap": "1<sup>er</sup>&nbsp;avril 2025, 20&nbsp;h&nbsp;02",
+  "sky-2.alt": "Observation du ciel profond au télescope, 1er avril 2025",
+  "sky-2.cap": "1<sup>er</sup>&nbsp;avril 2025, 20&nbsp;h&nbsp;22",
+  "sky-3.alt": "Observation du ciel profond au télescope, 1er avril 2025",
+  "sky-3.cap": "1<sup>er</sup>&nbsp;avril 2025, 20&nbsp;h&nbsp;36",
+  "sky-4.alt": "Observation du ciel profond au télescope, 1er avril 2025",
+  "sky-4.cap": "1<sup>er</sup>&nbsp;avril 2025, 21&nbsp;h&nbsp;00",
+  "sky-5.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+  "sky-5.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;04",
+  "sky-6.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+  "sky-6.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;20",
+  "sky-7.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+  "sky-7.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;38",
+  "sky-8.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+  "sky-8.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;46",
+  "sky-9.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+  "sky-9.cap": "6&nbsp;mai 2025, 21&nbsp;h&nbsp;15",
+  "end.h": "Le reste de mon travail est sur le portfolio.",
+  "end.back": "Retour au portfolio",
+  "end.cta": "Me contacter",
+  "viewer": "Visionneuse d'images",
+  "viewer.close": "Fermer",
+  "viewer.prev": "Image précédente",
+  "viewer.next": "Image suivante"
+};
+  var d = document, root = d.documentElement, KEY = 'lang';
+  function all(s) { return Array.prototype.slice.call(d.querySelectorAll(s)); }
+  var texts = all('[data-i18n]').map(function (el) { return { el: el, key: el.getAttribute('data-i18n'), en: el.innerHTML }; });
+  var attrs = [];
+  all('[data-i18n-attr]').forEach(function (el) {
+    el.getAttribute('data-i18n-attr').split(/\s+/).forEach(function (pair) {
+      var p = pair.split('=');
+      if (p.length === 2) { attrs.push({ el: el, name: p[0], key: p[1], en: el.getAttribute(p[0]) }); }
+    });
+  });
+  var meta = d.querySelector('meta[name="description"]');
+  var en = { title: d.title, desc: meta ? meta.content : '' };
+  var btn = d.querySelector('.lang');
+  var current = 'en';
+
+  function apply(lang) {
+    var fr = lang === 'fr';
+    current = fr ? 'fr' : 'en';
+    texts.forEach(function (t) { var v = fr ? FR[t.key] : t.en; if (v != null) { t.el.innerHTML = v; } });
+    attrs.forEach(function (a) { var v = fr ? FR[a.key] : a.en; if (v != null) { a.el.setAttribute(a.name, v); } });
+    d.title = fr && FR._title ? FR._title : en.title;
+    if (meta) { meta.content = fr && FR._desc ? FR._desc : en.desc; }
+    root.lang = current;
+    if (btn) {
+      btn.setAttribute('aria-label', fr ? 'Switch to English' : 'Passer en français');
+      btn.setAttribute('lang', fr ? 'en' : 'fr');
+      all('.lang [data-l]').forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-l') === current); });
+    }
+    var ev;
+    try { ev = new CustomEvent('langchange', { detail: current }); } catch (err) { ev = d.createEvent('CustomEvent'); ev.initCustomEvent('langchange', false, false, current); }
+    d.dispatchEvent(ev);
+  }
+
+  var saved = null;
+  try { saved = window.localStorage.getItem(KEY); } catch (err) { /* storage blocked: fall back to the browser language */ }
+  var start = saved === 'fr' || saved === 'en' ? saved : (/^fr\b/i.test(navigator.language || '') ? 'fr' : 'en');
+  apply(start);
+
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      apply(current === 'fr' ? 'en' : 'fr');
+      try { window.localStorage.setItem(KEY, current); } catch (err) { /* not remembered, still switched */ }
+    });
+  }
+})();
+</script>
 <script>
 (function () {
   var d = document;
@@ -279,6 +407,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
     });
   });
 
+  d.addEventListener('langchange', function () { if (viewer.open) { show(at); } });
   viewer.querySelector('.close').addEventListener('click', function () { viewer.close(); });
   Array.prototype.forEach.call(viewer.querySelectorAll('[data-dir]'), function (b) {
     b.addEventListener('click', function () { show(at + Number(b.getAttribute('data-dir'))); });

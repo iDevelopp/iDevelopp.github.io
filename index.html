@@ -64,6 +64,11 @@ button{font:inherit;color:inherit}
 .bar-in{max-width:var(--wrap);height:var(--bar);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;gap:20px}
 .bar-name{display:inline-flex;align-items:center;min-height:44px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
 .bar-menu{display:none}
+.lang{display:inline-flex;align-items:center;gap:5px;min-width:44px;min-height:44px;padding:0;background:none;border:0;font:500 .8125rem/1 var(--mono);color:var(--faint);cursor:pointer;white-space:nowrap}
+.lang[hidden]{display:none}
+.lang .on{color:var(--fg)}
+.lang:hover [data-l]:not(.on){color:var(--dim)}
+.lang .sep{color:var(--faint)}
 .bar nav{margin-left:auto;display:flex;gap:clamp(16px,2.4vw,30px)}
 .bar nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;color:var(--dim);text-decoration:none;transition:color .15s ease-out}
 .bar nav a:hover,.bar nav a[aria-current]{color:var(--fg)}
@@ -369,23 +374,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a data-i18n="skip" class="skip" href="#main">Skip to content</a>
 
 <header class="bar">
   <div class="bar-in">
+    <button class="lang" type="button" hidden><span data-l="en">EN</span><span class="sep" aria-hidden="true">/</span><span data-l="fr">FR</span></button>
     <a class="bar-name" href="#top">Ivan Cros</a>
     <button class="bar-menu" type="button" aria-expanded="false" aria-controls="bar-nav">
-      <span class="vh">Chapter: </span><span id="bar-chapter">Overview</span>
+      <span class="vh" data-i18n="bar.chapter">Chapter: </span><span id="bar-chapter">Overview</span>
       <svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg>
     </button>
-    <nav id="bar-nav" aria-label="Chapters">
-      <a class="only-m" href="#top">Overview</a>
-      <a href="#work">Work</a>
-      <a href="#method">Method</a>
-      <a href="#japan">Japan</a>
-      <a href="#ai">AI</a>
-      <a href="#sky">Sky</a>
-      <a href="#specs">Specs</a>
+    <nav data-i18n-attr="aria-label=bar.nav" id="bar-nav" aria-label="Chapters">
+      <a data-i18n="nav.top" class="only-m" href="#top">Overview</a>
+      <a data-i18n="nav.work" href="#work">Work</a>
+      <a data-i18n="nav.method" href="#method">Method</a>
+      <a data-i18n="nav.japan" href="#japan">Japan</a>
+      <a data-i18n="nav.ai" href="#ai">AI</a>
+      <a data-i18n="nav.sky" href="#sky">Sky</a>
+      <a data-i18n="nav.specs" href="#specs">Specs</a>
     </nav>
     <a class="bar-contact" href="#contact">Contact</a>
   </div>
@@ -393,137 +399,137 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 
 <main id="main">
 
-<section class="intro" id="top" data-chapter="Overview">
+<section class="intro" id="top" data-chapter="Overview" data-i18n-attr="data-chapter=ch.top">
   <div class="pin">
     <div class="intro-hero">
       <div class="intro-copy">
         <h1>Ivan Cros</h1>
-        <p class="intro-role"><strong>Software engineer,</strong> from the interface to the server.</p>
-        <p class="intro-vie">Available in 2027 for a VIE mission, a CIFRE&nbsp;PhD or a permanent role</p>
+        <p data-i18n="intro.role" class="intro-role"><strong>Software engineer,</strong> from the interface to the server.</p>
+        <p data-i18n="intro.vie" class="intro-vie">Available in 2027 for a VIE mission, a CIFRE&nbsp;PhD or a permanent role</p>
         <div class="actions">
-          <a class="btn" href="#contact">Get in touch</a>
+          <a data-i18n="intro.cta" class="btn" href="#contact">Get in touch</a>
         </div>
       </div>
       <figure class="intro-photo">
-        <img src="img/portrait.jpg" width="1440" height="1013" alt="Ivan Cros photographing himself in a truck mirror, his face hidden behind a film camera" fetchpriority="high">
-        <figcaption class="small">Self-portrait, on film.</figcaption>
+        <img data-i18n-attr="alt=intro.alt" src="img/portrait.jpg" width="1440" height="1013" alt="Ivan Cros photographing himself in a truck mirror, his face hidden behind a film camera" fetchpriority="high">
+        <figcaption data-i18n="intro.cap" class="small">Self-portrait, on film.</figcaption>
       </figure>
     </div>
     <div class="intro-claim">
-      <p class="claim">I design the interface, build the library behind it, and ship the pipeline that delivers it.</p>
-      <p class="claim-sub">Final-year engineering student at CNAM, working as a software designer since 2024.</p>
+      <p data-i18n="intro.claim" class="claim">I design the interface, build the library behind it, and ship the pipeline that delivers it.</p>
+      <p data-i18n="intro.sub" class="claim-sub">Final-year engineering student at CNAM, working as a software designer since 2024.</p>
     </div>
   </div>
 </section>
 
-<section class="facts" aria-label="At a glance">
+<section data-i18n-attr="aria-label=facts.label" class="facts" aria-label="At a glance">
   <div class="wrap">
     <dl>
-      <div><dt>Available</dt><dd>From 2027: VIE, CIFRE&nbsp;PhD or permanent role</dd></div>
-      <div><dt>Languages</dt><dd>French, English, Japanese (learning)</dd></div>
-      <div><dt>Abroad so far</dt><dd>Nine weeks in Japan, 2026</dd></div>
-      <div><dt>Degree</dt><dd>MEng, CNAM, 2027</dd></div>
+      <div><dt data-i18n="f.av">Available</dt><dd data-i18n="f.av.d">From 2027: VIE, CIFRE&nbsp;PhD or permanent role</dd></div>
+      <div><dt data-i18n="f.lang">Languages</dt><dd data-i18n="f.lang.d">French, English, Japanese (learning)</dd></div>
+      <div><dt data-i18n="f.abroad">Abroad so far</dt><dd data-i18n="f.abroad.d">Nine weeks in Japan, 2026</dd></div>
+      <div><dt data-i18n="f.deg">Degree</dt><dd data-i18n="f.deg.d">MEng, CNAM, 2027</dd></div>
     </dl>
   </div>
 </section>
 
-<section class="chapter" id="work" data-chapter="Work">
+<section class="chapter" id="work" data-chapter="Work" data-i18n-attr="data-chapter=ch.work">
   <div class="wrap">
-    <h2 class="h2">Selected work</h2>
+    <h2 data-i18n="work.h" class="h2">Selected work</h2>
     <ul class="rows">
       <li><div class="row">
-        <h3>Software design, work-study</h3>
-        <p>I design and build software from the first use case to the release: Java libraries and wrappers with graphics and visualisation, Angular and Node.js interfaces. I write the technical documentation and the unit tests, and I ship through CI/CD pipelines with quality checks.</p>
-        <span class="tag small">2024 to now</span>
+        <h3 data-i18n="w1.h">Software design, work-study</h3>
+        <p data-i18n="w1.p">I design and build software from the first use case to the release: Java libraries and wrappers with graphics and visualisation, Angular and Node.js interfaces. I write the technical documentation and the unit tests, and I ship through CI/CD pipelines with quality checks.</p>
+        <span data-i18n="w.since" class="tag small">2024 to now</span>
       </div></li>
       <li><div class="row">
-        <h3>Final-year project: human-machine interface</h3>
-        <p>How do you make complex algorithms simple to use? I am designing and integrating an interface that turns them into clear visual actions, while keeping the data compliant and the work efficient.</p>
-        <span class="tag small">In progress</span>
+        <h3 data-i18n="w2.h">Final-year project: human-machine interface</h3>
+        <p data-i18n="w2.p">How do you make complex algorithms simple to use? I am designing and integrating an interface that turns them into clear visual actions, while keeping the data compliant and the work efficient.</p>
+        <span data-i18n="w2.t" class="tag small">In progress</span>
       </div></li>
       <li><a class="row" href="https://tatami-to.jp">
         <h3>tatami-to.jp</h3>
-        <p>A website presenting Japanese products to the French market, with 3D visualisation. An industry project at CNAM, with La Méduse Violette.</p>
-        <span class="tag small">2024 to now</span>
+        <p data-i18n="w3.p">A website presenting Japanese products to the French market, with 3D visualisation. An industry project at CNAM, with La Méduse Violette.</p>
+        <span data-i18n="w.since2" class="tag small">2024 to now</span>
       </a></li>
       <li><a class="row" href="https://github.com/iDevelopp/ShapeClassifier">
-        <h3>Shape classifier</h3>
-        <p>Recognises six shapes under noise, using entropy and Kullback-Leibler divergence to measure and optimise its robustness. Python and NumPy.</p>
+        <h3 data-i18n="w4.h">Shape classifier</h3>
+        <p data-i18n="w4.p">Recognises six shapes under noise, using entropy and Kullback-Leibler divergence to measure and optimise its robustness. Python and NumPy.</p>
         <span class="tag small">2024</span>
       </a></li>
       <li><div class="row">
-        <h3>SWARMz, with Naval Group</h3>
-        <p>A first experience of ROS2 and Gazebo, on a drone-swarm simulation. A University of Toulon project with Naval Group and TVT Innovation.</p>
+        <h3 data-i18n="w5.h">SWARMz, with Naval Group</h3>
+        <p data-i18n="w5.p">A first experience of ROS2 and Gazebo, on a drone-swarm simulation. A University of Toulon project with Naval Group and TVT Innovation.</p>
         <span class="tag small">2024</span>
       </div></li>
       <li><div class="row">
         <h3>FlexVote</h3>
-        <p>An Android app for group decisions. Everyone votes, and the group picks the algorithm that counts the ballots. Jetpack Compose and Quarkus.</p>
+        <p data-i18n="w6.p">An Android app for group decisions. Everyone votes, and the group picks the algorithm that counts the ballots. Jetpack Compose and Quarkus.</p>
         <span class="tag small">Android</span>
       </div></li>
       <li><a class="row" href="https://github.com/iDevelopp/TravelFlow">
         <h3>TravelFlow</h3>
-        <p>A landing page and the design system behind it.</p>
+        <p data-i18n="w7.p">A landing page and the design system behind it.</p>
         <span class="tag small">2026</span>
       </a></li>
       <li><div class="row">
         <h3>Codyssey</h3>
-        <p>The history of programming languages as a game, across five eras, with a language card to play for every problem. A team project at CNAM.</p>
+        <p data-i18n="w8.p">The history of programming languages as a game, across five eras, with a language card to play for every problem. A team project at CNAM.</p>
         <span class="tag small">2026</span>
       </div></li>
       <li><a class="row" href="https://github.com/iDevelopp/MORE">
         <h3>MORE</h3>
-        <p>A training log I designed and built for my own iPhone, with guided sessions, progress curves drawn in SVG, and sync encrypted end to end.</p>
+        <p data-i18n="w9.p">A training log I designed and built for my own iPhone, with guided sessions, progress curves drawn in SVG, and sync encrypted end to end.</p>
         <span class="tag small">2026</span>
       </a></li>
     </ul>
   </div>
 </section>
 
-<section class="chain" id="method" data-chapter="Method">
+<section class="chain" id="method" data-chapter="Method" data-i18n-attr="data-chapter=ch.method">
   <div class="pin">
     <div class="chain-in wrap">
       <div class="chain-head">
-        <h2 class="h2">From the screen to the server.</h2>
-        <p class="chain-sub">Most of my work sits on one path. Keep scrolling to walk its five stages.</p>
+        <h2 data-i18n="m.h" class="h2">From the screen to the server.</h2>
+        <p data-i18n="m.sub" class="chain-sub">Most of my work sits on one path. Keep scrolling to walk its five stages.</p>
         <ol class="track">
           <li class="dot" aria-hidden="true"></li>
           <li><button type="button" aria-current="step"><span class="n">1</span><span>Interface</span></button></li>
-          <li><button type="button"><span class="n">2</span><span>Library</span></button></li>
-          <li><button type="button"><span class="n">3</span><span>Analysis</span></button></li>
+          <li><button type="button"><span class="n">2</span><span data-i18n="m.s2">Library</span></button></li>
+          <li><button type="button"><span class="n">3</span><span data-i18n="m.s3">Analysis</span></button></li>
           <li><button type="button"><span class="n">4</span><span>Pipeline</span></button></li>
-          <li><button type="button"><span class="n">5</span><span>Delivery</span></button></li>
+          <li><button type="button"><span class="n">5</span><span data-i18n="m.s5">Delivery</span></button></li>
         </ol>
       </div>
       <div class="stages">
         <article class="stage is-active">
           <svg class="fig" viewBox="0 0 240 120" width="240" height="120" aria-hidden="true" focusable="false"><path pathLength="1" d="M12 14h52a4 4 0 0 1 4 4v84a4 4 0 0 1 -4 4h-52a4 4 0 0 1 -4 -4v-84a4 4 0 0 1 4 -4z"/><path pathLength="1" d="M94 14h52a4 4 0 0 1 4 4v84a4 4 0 0 1 -4 4h-52a4 4 0 0 1 -4 -4v-84a4 4 0 0 1 4 -4z"/><path pathLength="1" d="M176 14h52a4 4 0 0 1 4 4v84a4 4 0 0 1 -4 4h-52a4 4 0 0 1 -4 -4v-84a4 4 0 0 1 4 -4z"/><path pathLength="1" d="M73 60L85 60"/><path pathLength="1" d="M79 56L85 60L79 64"/><path pathLength="1" d="M155 60L167 60"/><path pathLength="1" d="M161 56L167 60L161 64"/><path class="hi" pathLength="1" d="M17 29L44 29"/><path pathLength="1" d="M19 40h38a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-38a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2z"/><path pathLength="1" d="M19 58h38a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-38a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2z"/><rect class="solid" x="17" y="82" width="24" height="12" rx="2"/><path class="hi" pathLength="1" d="M99 29L126 29"/><path pathLength="1" d="M101 40h38a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-38a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2z"/><path class="hi" pathLength="1" d="M101 58h38a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-38a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2z"/><path pathLength="1" d="M101 76h38a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-38a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2z"/><path class="hi" pathLength="1" d="M188 54a14 14 0 1 0 28 0a14 14 0 1 0 -28 0"/><path class="hi" pathLength="1" d="M197.4 54.2l3.2 3.4l6 -6.8"/><path pathLength="1" d="M188 86L216 86"/></svg>
-          <h3>Interfaces designed before they are coded.</h3>
-          <p class="stage-txt">I start from the task someone has to finish, map the flow, then build it in the latest versions of Angular, with TypeScript. Hierarchy, feedback and accessibility are part of the spec.</p>
-          <p class="tools">Angular, latest versions · TypeScript · WCAG / RGAA</p>
+          <h3 data-i18n="m1.h">Interfaces designed before they are coded.</h3>
+          <p data-i18n="m1.p" class="stage-txt">I start from the task someone has to finish, map the flow, then build it in the latest versions of Angular, with TypeScript. Hierarchy, feedback and accessibility are part of the spec.</p>
+          <p data-i18n="m1.t" class="tools">Angular, latest versions · TypeScript · WCAG / RGAA</p>
         </article>
         <article class="stage">
           <svg class="fig" viewBox="0 0 240 120" width="240" height="120" aria-hidden="true" focusable="false"><path pathLength="1" d="M11 42h40a3 3 0 0 1 3 3v30a3 3 0 0 1 -3 3h-40a3 3 0 0 1 -3 -3v-30a3 3 0 0 1 3 -3z"/><path pathLength="1" d="M17 55L40 55"/><path pathLength="1" d="M17 65L33 65"/><path pathLength="1" d="M59 60L90 60"/><path pathLength="1" d="M84 56L90 60L84 64"/><path class="hi" pathLength="1" d="M104 12h124a4 4 0 0 1 4 4v88a4 4 0 0 1 -4 4h-124a4 4 0 0 1 -4 -4v-88a4 4 0 0 1 4 -4z"/><path pathLength="1" d="M124 34L176 28L182 58L130 64Z"/><path pathLength="1" d="M152 50L208 44L214 84L158 90Z"/><path pathLength="1" d="M122 72L160 68L164 92L126 96Z"/><circle class="solid" cx="100" cy="60" r="4"/></svg>
-          <h3>Libraries other developers build on.</h3>
-          <p class="stage-txt">A library is an interface whose users are developers. I design the API first, then wrap the existing system behind a contract that is stable, documented and tested.</p>
+          <h3 data-i18n="m2.h">Libraries other developers build on.</h3>
+          <p data-i18n="m2.p" class="stage-txt">A library is an interface whose users are developers. I design the API first, then wrap the existing system behind a contract that is stable, documented and tested.</p>
           <p class="tools">Java · Spring Boot · Quarkus · Node.js</p>
         </article>
         <article class="stage">
           <svg class="fig" viewBox="0 0 240 120" width="240" height="120" aria-hidden="true" focusable="false"><path pathLength="1" d="M111 28L79 54"/><path pathLength="1" d="M129 28L161 54"/><path pathLength="1" d="M163 72L147 92"/><path pathLength="1" d="M177 72L193 92"/><path class="hi" pathLength="1" d="M108 20a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"/><text x="120" y="20">+</text><path pathLength="1" d="M58 62a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"/><text x="70" y="62">a</text><path pathLength="1" d="M158 62a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"/><text x="170" y="62">×</text><path pathLength="1" d="M128 102a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"/><text x="140" y="102">b</text><path pathLength="1" d="M188 102a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"/><text x="200" y="102">c</text></svg>
-          <h3>Complex problems, analysed before any code.</h3>
-          <p class="stage-txt">Back-end development where the difficulty sits in the problem itself. I adapt and implement scientific computing, and I have written <a href="https://github.com/iDevelopp/CodeCorrecteurs">error-correcting codes</a> and a <a href="https://github.com/iDevelopp/CompilateurRAMMachine">compiler in C with Lex and Yacc</a>.</p>
-          <p class="tools">C · Lex and Yacc · Java · Python</p>
+          <h3 data-i18n="m3.h">Complex problems, analysed before any code.</h3>
+          <p data-i18n="m3.p" class="stage-txt">Back-end development where the difficulty sits in the problem itself. I adapt and implement scientific computing, and I have written <a href="https://github.com/iDevelopp/CodeCorrecteurs">error-correcting codes</a> and a <a href="https://github.com/iDevelopp/CompilateurRAMMachine">compiler in C with Lex and Yacc</a>.</p>
+          <p data-i18n="m3.t" class="tools">C · Lex and Yacc · Java · Python</p>
         </article>
         <article class="stage">
           <svg class="fig" viewBox="0 0 240 120" width="240" height="120" aria-hidden="true" focusable="false"><path pathLength="1" d="M35 60C55 60 57 34 77 34"/><path pathLength="1" d="M35 60C55 60 57 86 77 86"/><path pathLength="1" d="M99 34C119 34 121 60 141 60"/><path pathLength="1" d="M99 86C119 86 121 60 141 60"/><path pathLength="1" d="M163 60L205 60"/><path pathLength="1" d="M13 60a11 11 0 1 0 22 0a11 11 0 1 0 -22 0"/><path class="hi" pathLength="1" d="M19.4 60.2l3.2 3.4l6 -6.8"/><path pathLength="1" d="M77 34a11 11 0 1 0 22 0a11 11 0 1 0 -22 0"/><path class="hi" pathLength="1" d="M83.4 34.2l3.2 3.4l6 -6.8"/><path pathLength="1" d="M77 86a11 11 0 1 0 22 0a11 11 0 1 0 -22 0"/><path class="hi" pathLength="1" d="M83.4 86.2l3.2 3.4l6 -6.8"/><path pathLength="1" d="M141 60a11 11 0 1 0 22 0a11 11 0 1 0 -22 0"/><path class="hi" pathLength="1" d="M147.4 60.2l3.2 3.4l6 -6.8"/><path class="hi" pathLength="1" d="M205 60a11 11 0 1 0 22 0a11 11 0 1 0 -22 0"/><circle class="solid" cx="216" cy="60" r="3.5"/></svg>
-          <h3>A pipeline that checks the work first.</h3>
-          <p class="stage-txt">Build, tests and quality analysis run in CI on every push, so a merge request reaches review already verified. I maintain these pipelines alongside the code they protect.</p>
+          <h3 data-i18n="m4.h">A pipeline that checks the work first.</h3>
+          <p data-i18n="m4.p" class="stage-txt">Build, tests and quality analysis run in CI on every push, so a merge request reaches review already verified. I maintain these pipelines alongside the code they protect.</p>
           <p class="tools">GitLab CI · GitHub Actions · Docker · SonarQube</p>
         </article>
         <article class="stage">
           <svg class="fig" viewBox="0 0 240 120" width="240" height="120" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 88L124 88"/><path pathLength="1" d="M32 88C46 88 48 52 62 52L82 52C96 52 98 88 112 88"/><path pathLength="1" d="M16.5 88a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0"/><path pathLength="1" d="M58.5 52a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0"/><path pathLength="1" d="M78.5 52a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0 -7.0 0"/><path pathLength="1" d="M132 88L158 88"/><path pathLength="1" d="M152 84L158 88L152 92"/><path pathLength="1" d="M169 22h60a3 3 0 0 1 3 3v14a3 3 0 0 1 -3 3h-60a3 3 0 0 1 -3 -3v-14a3 3 0 0 1 3 -3z"/><path pathLength="1" d="M169 50h60a3 3 0 0 1 3 3v14a3 3 0 0 1 -3 3h-60a3 3 0 0 1 -3 -3v-14a3 3 0 0 1 3 -3z"/><path class="hi" pathLength="1" d="M169 78h60a3 3 0 0 1 3 3v14a3 3 0 0 1 -3 3h-60a3 3 0 0 1 -3 -3v-14a3 3 0 0 1 3 -3z"/><path pathLength="1" d="M190 32L220 32"/><path pathLength="1" d="M190 60L220 60"/><path class="hi" pathLength="1" d="M190 88L220 88"/><path pathLength="1" d="M175.5 32a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0"/><path pathLength="1" d="M175.5 60a2.5 2.5 0 1 0 5.0 0a2.5 2.5 0 1 0 -5.0 0"/><circle class="solid" cx="178" cy="88" r="3"/><circle class="solid" cx="124" cy="88" r="4.5"/></svg>
-          <h3>Delivery with no manual step.</h3>
-          <p class="stage-txt">A merged branch becomes a running service on its own. The pipeline builds the release and deploys it to a Linux VPS, so shipping is routine and happens in small pieces.</p>
+          <h3 data-i18n="m5.h">Delivery with no manual step.</h3>
+          <p data-i18n="m5.p" class="stage-txt">A merged branch becomes a running service on its own. The pipeline builds the release and deploys it to a Linux VPS, so shipping is routine and happens in small pieces.</p>
           <p class="tools">Linux · Docker · Bash · SSH</p>
         </article>
       </div>
@@ -531,45 +537,45 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   </div>
 </section>
 
-<section class="chapter" id="japan" data-chapter="Japan">
+<section class="chapter" id="japan" data-chapter="Japan" data-i18n-attr="data-chapter=ch.japan">
   <div class="wrap">
-    <h2 class="h2">Nine weeks inside a temple founded in 746.</h2>
-    <p class="lede">Spring 2026, Sagae, Japan. With Kagami Tatami, I digitised the Twelve Heavenly Generals of Jion-ji, <strong>guardian statues from the 13th century, classified Important Cultural Property.</strong> Photogrammetry on site, then <strong>a virtual museum designed around them in Unreal Engine 5,</strong> visited in VR on Meta Quest 2.</p>
+    <h2 data-i18n="j.h" class="h2">Nine weeks inside a temple founded in 746.</h2>
+    <p data-i18n="j.p" class="lede">Spring 2026, Sagae, Japan. With Kagami Tatami, I digitised the Twelve Heavenly Generals of Jion-ji, <strong>guardian statues from the 13th century, classified Important Cultural Property.</strong> Photogrammetry on site, then <strong>a virtual museum designed around them in Unreal Engine 5,</strong> visited in VR on Meta Quest 2.</p>
   </div>
   <figure class="bleed">
-    <img src="img/statue.jpg" width="1920" height="1088" loading="lazy" decoding="async" alt="A scanned guardian statue with a raised arm inside the virtual museum, lit from below by a warm line of light, shoji screens behind it">
+    <img data-i18n-attr="alt=j.statue" src="img/statue.jpg" width="1920" height="1088" loading="lazy" decoding="async" alt="A scanned guardian statue with a raised arm inside the virtual museum, lit from below by a warm line of light, shoji screens behind it">
   </figure>
-  <p class="cap wrap">One of the Twelve Heavenly Generals, after scanning and clean-up.</p>
+  <p data-i18n="j.cap" class="cap wrap">One of the Twelve Heavenly Generals, after scanning and clean-up.</p>
 
-  <div class="gallery" role="region" aria-label="Images of the Jion-ji project" tabindex="0">
+  <div data-i18n-attr="aria-label=j.gal" class="gallery" role="region" aria-label="Images of the Jion-ji project" tabindex="0">
     <figure>
-      <img src="img/hall.jpg" width="1600" height="907" loading="lazy" decoding="async" alt="Interior of the virtual museum: scanned statues on plinths around a spiral staircase, under a perforated ceiling">
-      <figcaption class="cap">The virtual museum, with the scanned statues around a spiral staircase.</figcaption>
+      <img data-i18n-attr="alt=j.hall" src="img/hall.jpg" width="1600" height="907" loading="lazy" decoding="async" alt="Interior of the virtual museum: scanned statues on plinths around a spiral staircase, under a perforated ceiling">
+      <figcaption data-i18n="j.hall.c" class="cap">The virtual museum, with the scanned statues around a spiral staircase.</figcaption>
     </figure>
     <figure>
-      <img src="img/upper-floor.jpg" width="1600" height="907" loading="lazy" decoding="async" alt="Upper floor of the virtual museum, a curved brass handrail leading to an altar with three figures">
-      <figcaption class="cap">The upper floor, as a visitor sees it in the headset.</figcaption>
+      <img data-i18n-attr="alt=j.up" src="img/upper-floor.jpg" width="1600" height="907" loading="lazy" decoding="async" alt="Upper floor of the virtual museum, a curved brass handrail leading to an altar with three figures">
+      <figcaption data-i18n="j.up.c" class="cap">The upper floor, as a visitor sees it in the headset.</figcaption>
     </figure>
     <figure>
-      <img src="img/pavilion.jpg" width="1600" height="907" loading="lazy" decoding="async" alt="Night render of the circular museum pavilion on concrete columns, under the moon, a visitor standing at its entrance">
-      <figcaption class="cap">The pavilion from outside, at night.</figcaption>
+      <img data-i18n-attr="alt=j.pav" src="img/pavilion.jpg" width="1600" height="907" loading="lazy" decoding="async" alt="Night render of the circular museum pavilion on concrete columns, under the moon, a visitor standing at its entrance">
+      <figcaption data-i18n="j.pav.c" class="cap">The pavilion from outside, at night.</figcaption>
     </figure>
     <figure>
-      <img src="img/on-site.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A painted wooden guardian statue with a flame halo standing next to a laptop that shows its 3D scan in Blender, inside the temple">
-      <figcaption class="cap">On site in March 2026: the statue and its scan, a metre apart.</figcaption>
+      <img data-i18n-attr="alt=j.site" src="img/on-site.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="A painted wooden guardian statue with a flame halo standing next to a laptop that shows its 3D scan in Blender, inside the temple">
+      <figcaption data-i18n="j.site.c" class="cap">On site in March 2026: the statue and its scan, a metre apart.</figcaption>
     </figure>
   </div>
   <div class="gallery-nav wrap">
     <span class="count small" aria-hidden="true">1 / 4</span>
     <span class="arrows">
-      <button type="button" data-dir="-1" aria-label="Previous image"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1L1 7l6 6"/></svg></button>
-      <button type="button" data-dir="1" aria-label="Next image"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button>
+      <button data-i18n-attr="aria-label=j.prev" type="button" data-dir="-1" aria-label="Previous image"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1L1 7l6 6"/></svg></button>
+      <button data-i18n-attr="aria-label=j.next" type="button" data-dir="1" aria-label="Next image"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button>
     </span>
   </div>
   <div class="after wrap">
-    <p class="small">Photogrammetry · Blender · Unreal Engine 5 · Meta Quest 2</p>
+    <p class="small" data-i18n="j.tools">Photogrammetry · Blender · Unreal Engine 5 · Meta Quest 2</p>
     <p class="partners small">
-      <span>Partners</span>
+      <span data-i18n="j.partners">Partners</span>
       <a href="https://tatami-to.jp/en/">tatami-to.jp</a>
       <a href="https://honzan-jionji.jp">honzan-jionji.jp</a>
       <a href="https://sagae100.jp">sagae100.jp</a>
@@ -578,89 +584,89 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   </div>
 </section>
 
-<section class="chapter" id="ai" data-chapter="AI">
+<section class="chapter" id="ai" data-chapter="AI" data-i18n-attr="data-chapter=ch.ai">
   <div class="wrap">
-    <h2 class="h2">I engineer my AI tooling instead of just prompting it.</h2>
-    <p class="lede">I work with coding agents every day, mostly Claude Code. <strong>I run them the way I was trained to engineer software,</strong> from the use cases to the final review. <strong>I write my own skills</strong> so the agent follows my standards rather than its defaults, and <strong>I run models on my own machine</strong> to know what happens under the hood.</p>
+    <h2 data-i18n="ai.h" class="h2">I engineer my AI tooling instead of just prompting it.</h2>
+    <p data-i18n="ai.p" class="lede">I work with coding agents every day, mostly Claude Code. <strong>I run them the way I was trained to engineer software,</strong> from the use cases to the final review. <strong>I write my own skills</strong> so the agent follows my standards rather than its defaults, and <strong>I run models on my own machine</strong> to know what happens under the hood.</p>
     <dl class="spec">
-      <div><dt>Method</dt><dd>I structure the work by use cases, write the spec, define the test criteria, then develop. I review the code and the overall architecture myself. AI stays a tool: I make the decisions and build with it, rather than drifting into vibe coding.</dd></div>
-      <div><dt>Skills I wrote</dt><dd>Root-cause debugging before any fix is called done. Web review against OWASP, WCAG, RGAA and GDPR. Interface critique grounded in human-computer interaction.</dd></div>
-      <div><dt>Agents</dt><dd>Hervi, my own assistant. From Telegram on my phone, it sends small tasks to a local model on my Mac, code to OpenCode, which builds and tests inside a Docker container, and harder work to Claude Code. An Obsidian vault is the memory they share.</dd></div>
-      <div><dt>Local models</dt><dd>Qwen 3.8 (27B) in LM Studio, on a MacBook Pro M1 Max with 32 GB. Qwen-Image for pictures, wired into LM Studio through an MCP server.</dd></div>
-      <div><dt>Sound</dt><dd>The music of the Jion-ji virtual visit, generated with ElevenLabs from prompts written scene by scene.</dd></div>
+      <div><dt data-i18n="ai.m">Method</dt><dd data-i18n="ai.m.d">I structure the work by use cases, write the spec, define the test criteria, then develop. I review the code and the overall architecture myself. AI stays a tool: I make the decisions and build with it, rather than drifting into vibe coding.</dd></div>
+      <div><dt data-i18n="ai.s">Skills I wrote</dt><dd data-i18n="ai.s.d">Root-cause debugging before any fix is called done. Web review against OWASP, WCAG, RGAA and GDPR. Interface critique grounded in human-computer interaction.</dd></div>
+      <div><dt>Agents</dt><dd data-i18n="ai.a.d">Hervi, my own assistant. From Telegram on my phone, it sends small tasks to a local model on my Mac, code to OpenCode, which builds and tests inside a Docker container, and harder work to Claude Code. An Obsidian vault is the memory they share.</dd></div>
+      <div><dt data-i18n="ai.l">Local models</dt><dd data-i18n="ai.l.d">Qwen 3.8 (27B) in LM Studio, on a MacBook Pro M1 Max with 32 GB. Qwen-Image for pictures, wired into LM Studio through an MCP server.</dd></div>
+      <div><dt data-i18n="ai.so">Sound</dt><dd data-i18n="ai.so.d">The music of the Jion-ji virtual visit, generated with ElevenLabs from prompts written scene by scene.</dd></div>
     </dl>
   </div>
 </section>
 
-<section class="chapter" id="sky" data-chapter="Sky">
+<section class="chapter" id="sky" data-chapter="Sky" data-i18n-attr="data-chapter=ch.sky">
   <div class="wrap">
-    <h2 class="h2">After dark, I point a telescope at the sky.</h2>
-    <p class="lede">From 43°N 6°E, near Toulon, with an eVscope 2. <strong>Every picture here is a few minutes of stacked exposures.</strong> The longer you wait, the more signal rises out of the noise.</p>
+    <h2 data-i18n="sky.h" class="h2">After dark, I point a telescope at the sky.</h2>
+    <p data-i18n="sky.p" class="lede">From 43°N 6°E, near Toulon, with an eVscope 2. <strong>Every picture here is a few minutes of stacked exposures.</strong> The longer you wait, the more signal rises out of the noise.</p>
   </div>
   <figure class="scope">
-    <img src="img/m42.jpg" width="1100" height="1100" loading="lazy" decoding="async" alt="The Orion Nebula seen through the telescope: a pink and red cloud of gas around a bright cluster of stars">
-    <figcaption class="mono"><span>M42, Orion Nebula · 1 April 2025</span><span>Exposure <b id="exp">03:00</b> / 03:00</span></figcaption>
+    <img data-i18n-attr="alt=sky.m42" src="img/m42.jpg" width="1100" height="1100" loading="lazy" decoding="async" alt="The Orion Nebula seen through the telescope: a pink and red cloud of gas around a bright cluster of stars">
+    <figcaption class="mono"><span data-i18n="sky.m42.c">M42, Orion Nebula · 1 April 2025</span><span><span data-i18n="sky.exp">Exposure</span> <b id="exp">03:00</b> / 03:00</span></figcaption>
   </figure>
-  <div class="gallery scopes" role="region" aria-label="More observations" tabindex="0">
+  <div data-i18n-attr="aria-label=sky.gal" class="gallery scopes" role="region" aria-label="More observations" tabindex="0">
     <figure>
-      <img src="img/m51.jpg" width="800" height="800" loading="lazy" decoding="async" alt="The Whirlpool Galaxy, a face-on spiral with a smaller companion">
-      <figcaption class="cap">M51, Whirlpool Galaxy · 4 min</figcaption>
+      <img data-i18n-attr="alt=sky.m51" src="img/m51.jpg" width="800" height="800" loading="lazy" decoding="async" alt="The Whirlpool Galaxy, a face-on spiral with a smaller companion">
+      <figcaption data-i18n="sky.m51.c" class="cap">M51, Whirlpool Galaxy · 4 min</figcaption>
     </figure>
     <figure>
-      <img src="img/m81.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Bode's Galaxy, a spiral with a bright core seen at an angle">
-      <figcaption class="cap">M81, Bode's Galaxy · 3 min</figcaption>
+      <img data-i18n-attr="alt=sky.m81" src="img/m81.jpg" width="800" height="800" loading="lazy" decoding="async" alt="Bode's Galaxy, a spiral with a bright core seen at an angle">
+      <figcaption data-i18n="sky.m81.c" class="cap">M81, Bode's Galaxy · 3 min</figcaption>
     </figure>
     <figure>
-      <img src="img/m57.jpg" width="800" height="800" loading="lazy" decoding="async" alt="The Ring Nebula, a small bright ring among a field of stars">
-      <figcaption class="cap">M57, Ring Nebula · 3 min</figcaption>
+      <img data-i18n-attr="alt=sky.m57" src="img/m57.jpg" width="800" height="800" loading="lazy" decoding="async" alt="The Ring Nebula, a small bright ring among a field of stars">
+      <figcaption data-i18n="sky.m57.c" class="cap">M57, Ring Nebula · 3 min</figcaption>
     </figure>
     <figure>
-      <img src="img/moon.jpg" width="800" height="800" loading="lazy" decoding="async" alt="The Moon in a gibbous phase, its dark seas clearly visible">
-      <figcaption class="cap">The Moon · 6 May 2025</figcaption>
+      <img data-i18n-attr="alt=sky.moon" src="img/moon.jpg" width="800" height="800" loading="lazy" decoding="async" alt="The Moon in a gibbous phase, its dark seas clearly visible">
+      <figcaption data-i18n="sky.moon.c" class="cap">The Moon · 6 May 2025</figcaption>
     </figure>
   </div>
   <div class="gallery-nav wrap">
     <span class="count small" aria-hidden="true">1 / 4</span>
     <span class="arrows">
-      <button type="button" data-dir="-1" aria-label="Previous observation"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1L1 7l6 6"/></svg></button>
-      <button type="button" data-dir="1" aria-label="Next observation"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button>
+      <button data-i18n-attr="aria-label=sky.prev" type="button" data-dir="-1" aria-label="Previous observation"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1L1 7l6 6"/></svg></button>
+      <button data-i18n-attr="aria-label=sky.next" type="button" data-dir="1" aria-label="Next observation"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button>
     </span>
   </div>
   <div class="after wrap">
-    <p class="small">I also shoot on film and build architectural models.</p>
-    <a class="more" href="gallery.html">See the gallery</a>
+    <p data-i18n="sky.more" class="small">I also shoot on film and build architectural models.</p>
+    <a data-i18n="sky.gallery" class="more" href="gallery.html">See the gallery</a>
   </div>
 </section>
 
-<section class="chapter" id="specs" data-chapter="Specs">
+<section class="chapter" id="specs" data-chapter="Specs" data-i18n-attr="data-chapter=ch.specs">
   <div class="wrap">
-    <h2 class="h2">Tech specs</h2>
+    <h2 data-i18n="sp.h" class="h2">Tech specs</h2>
     <dl class="spec">
-      <div><dt>Interface</dt><dd>Angular (latest versions), TypeScript, Leaflet, Jetpack Compose</dd></div>
-      <div><dt>Libraries and back end</dt><dd>Java with Spring Boot and Quarkus, Kotlin, Python with FastAPI, PHP, C and C++, Node.js</dd></div>
-      <div><dt>Data</dt><dd>PostgreSQL, MariaDB, Supabase, MySQL Workbench. Data modelling with Merise.</dd></div>
-      <div><dt>Software engineering</dt><dd>Use cases, functional specifications, software architecture. UML with PlantUML and draw.io. Test-driven development, Scrum.</dd></div>
-      <div><dt>Quality and delivery</dt><dd>GitLab CI, GitHub Actions, Docker, SonarQube, Playwright, Linux, Bash</dd></div>
-      <div><dt>AI</dt><dd>Claude Code with custom skills, LM Studio, Qwen 3.8, Qwen-Image, MCP servers</dd></div>
-      <div><dt>3D and XR</dt><dd>Blender and its Python scripting, Unreal Engine 5, Unity, Twinmotion, photogrammetry</dd></div>
-      <div><dt>Embedded and robotics</dt><dd>ESP32, Arduino, Raspberry Pi, MQTT. Introduced to ROS2 and Gazebo.</dd></div>
-      <div><dt>Education</dt><dd>MEng in Computing Engineering, CNAM, CTI-accredited, work-study, 2024 to 2027. Final-year project on human-machine interfaces, in progress.</dd></div>
-      <div><dt>Business and research</dt><dd>Courses in scientific research methods, in entrepreneurship, management and marketing, and in business strategy.</dd></div>
-      <div><dt>Certificates</dt><dd>Elements of AI: Introduction to AI and Building AI, University of Helsinki. Les Entrep' 2021.</dd></div>
-      <div><dt>Languages</dt><dd>French, native. English, TOEIC. Japanese, learning.</dd></div>
-      <div><dt>Availability</dt><dd>From 2027, for a VIE mission, a CIFRE&nbsp;PhD or a permanent&nbsp;role</dd></div>
+      <div><dt>Interface</dt><dd data-i18n="sp.i.d">Angular (latest versions), TypeScript, Leaflet, Jetpack Compose</dd></div>
+      <div><dt data-i18n="sp.b">Libraries and back end</dt><dd data-i18n="sp.b.d">Java with Spring Boot and Quarkus, Kotlin, Python with FastAPI, PHP, C and C++, Node.js</dd></div>
+      <div><dt data-i18n="sp.d">Data</dt><dd data-i18n="sp.d.d">PostgreSQL, MariaDB, Supabase, MySQL Workbench. Data modelling with Merise.</dd></div>
+      <div><dt data-i18n="sp.se">Software engineering</dt><dd data-i18n="sp.se.d">Use cases, functional specifications, software architecture. UML with PlantUML and draw.io. Test-driven development, Scrum.</dd></div>
+      <div><dt data-i18n="sp.q">Quality and delivery</dt><dd>GitLab CI, GitHub Actions, Docker, SonarQube, Playwright, Linux, Bash</dd></div>
+      <div><dt data-i18n="sp.ai">AI</dt><dd data-i18n="sp.ai.d">Claude Code with custom skills, LM Studio, Qwen 3.8, Qwen-Image, MCP servers</dd></div>
+      <div><dt data-i18n="sp.3d">3D and XR</dt><dd data-i18n="sp.3d.d">Blender and its Python scripting, Unreal Engine 5, Unity, Twinmotion, photogrammetry</dd></div>
+      <div><dt data-i18n="sp.em">Embedded and robotics</dt><dd data-i18n="sp.em.d">ESP32, Arduino, Raspberry Pi, MQTT. Introduced to ROS2 and Gazebo.</dd></div>
+      <div><dt data-i18n="sp.ed">Education</dt><dd data-i18n="sp.ed.d">MEng in Computing Engineering, CNAM, CTI-accredited, work-study, 2024 to 2027. Final-year project on human-machine interfaces, in progress.</dd></div>
+      <div><dt data-i18n="sp.br">Business and research</dt><dd data-i18n="sp.br.d">Courses in scientific research methods, in entrepreneurship, management and marketing, and in business strategy.</dd></div>
+      <div><dt data-i18n="sp.c">Certificates</dt><dd data-i18n="sp.c.d">Elements of AI: Introduction to AI and Building AI, University of Helsinki. Les Entrep' 2021.</dd></div>
+      <div><dt data-i18n="sp.l">Languages</dt><dd data-i18n="sp.l.d">French, native. English, TOEIC. Japanese, learning.</dd></div>
+      <div><dt data-i18n="sp.av">Availability</dt><dd data-i18n="sp.av.d">From 2027, for a VIE mission, a CIFRE&nbsp;PhD or a permanent&nbsp;role</dd></div>
     </dl>
   </div>
 </section>
 
-<section class="contact" id="contact" data-chapter="Contact">
+<section class="contact" id="contact" data-chapter="Contact" data-i18n-attr="data-chapter=ch.contact">
   <div class="wrap">
-    <h2 class="h2">Available in&nbsp;2027.<br>Let's&nbsp;talk.</h2>
-    <p class="contact-for">I am looking for a VIE mission, a CIFRE&nbsp;PhD or a permanent role.</p>
+    <h2 data-i18n="c.h" class="h2">Available in&nbsp;2027.<br>Let's&nbsp;talk.</h2>
+    <p data-i18n="c.for" class="contact-for">I am looking for a VIE mission, a CIFRE&nbsp;PhD or a permanent role.</p>
     <p class="mail-slot" id="mail-slot">
       <button class="btn mail-btn" type="button" hidden>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5L2.5 9.6l7.8 4.1 4.1 7.8z"/><path d="M10.3 13.7L21.5 2.5"/></svg>
-        <span>Send me an email</span>
+        <span data-i18n="c.mail">Send me an email</span>
       </button>
       <noscript><span class="mail-plain">ivan.cros_at_icloud.com</span></noscript>
     </p>
@@ -668,7 +674,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
       <a href="https://www.linkedin.com/in/ivan-cros">LinkedIn</a>
       <a href="https://github.com/iDevelopp">GitHub</a>
     </p>
-    <p class="small">CV on request.</p>
+    <p data-i18n="c.cv" class="small">CV on request.</p>
   </div>
 </section>
 
@@ -681,6 +687,205 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   </div>
 </footer>
 
+<script>
+/* Language switch. The page is written in English; French strings live here, keyed by data-i18n
+   (inner HTML) and data-i18n-attr ("attribute=key", space separated). The choice is remembered on this device;
+   without one, a French browser gets French. */
+(function () {
+  var FR = {
+  "_title": "Portfolio Ivan Cros",
+  "_desc": "Ivan Cros, ingénieur logiciel de l'interface au serveur : Angular, bibliothèques Java, CI/CD et IA locale. Disponible en 2027 pour un VIE, une thèse CIFRE ou un CDI.",
+  "skip": "Aller au contenu",
+  "bar.chapter": "Chapitre : ",
+  "bar.nav": "Chapitres",
+  "nav.top": "Aperçu",
+  "nav.work": "Projets",
+  "nav.method": "Méthode",
+  "nav.japan": "Japon",
+  "nav.ai": "IA",
+  "nav.sky": "Ciel",
+  "nav.specs": "Fiche technique",
+  "ch.top": "Aperçu",
+  "ch.work": "Projets",
+  "ch.method": "Méthode",
+  "ch.japan": "Japon",
+  "ch.ai": "IA",
+  "ch.sky": "Ciel",
+  "ch.specs": "Fiche technique",
+  "ch.contact": "Contact",
+  "intro.role": "<strong>Ingénieur logiciel,</strong> de l'interface au serveur.",
+  "intro.vie": "Disponible en 2027 pour un VIE, une thèse CIFRE ou un&nbsp;CDI",
+  "intro.cta": "Me contacter",
+  "intro.alt": "Ivan Cros se photographiant dans le rétroviseur d'un camion, le visage caché derrière un appareil argentique",
+  "intro.cap": "Autoportrait, sur pellicule.",
+  "intro.claim": "Je conçois l'interface, je développe la bibliothèque derrière elle et je mets en place la chaîne qui la livre.",
+  "intro.sub": "Élève ingénieur en dernière année au CNAM, concepteur logiciel depuis 2024.",
+  "facts.label": "En bref",
+  "f.av": "Disponible",
+  "f.av.d": "Dès 2027&nbsp;: VIE, thèse CIFRE ou CDI",
+  "f.lang": "Langues",
+  "f.lang.d": "Français, anglais, japonais (en apprentissage)",
+  "f.abroad": "À l'étranger",
+  "f.abroad.d": "Neuf semaines au Japon, 2026",
+  "f.deg": "Diplôme",
+  "f.deg.d": "Diplôme d'ingénieur, CNAM, 2027",
+  "work.h": "Projets choisis",
+  "w1.h": "Conception logicielle, en alternance",
+  "w1.p": "Je conçois et développe des logiciels du premier cas d'utilisation à la mise en production&nbsp;: bibliothèques et wrappers Java avec graphisme et visualisation, interfaces Angular et Node.js. Je rédige la documentation technique et les tests unitaires, et je livre via des pipelines CI/CD avec contrôles qualité.",
+  "w.since": "Depuis 2024",
+  "w2.h": "Projet de fin d'études&nbsp;: interface homme-machine",
+  "w2.p": "Comment rendre des algorithmes complexes simples à utiliser&nbsp;? Je conçois et j'intègre une interface qui les transforme en actions visuelles claires, en gardant des données conformes et un travail efficace.",
+  "w2.t": "En cours",
+  "w3.p": "Un site qui présente des produits japonais au marché français, avec visualisation 3D. Un projet industriel au CNAM, avec La Méduse Violette.",
+  "w.since2": "Depuis 2024",
+  "w4.h": "Classifieur de formes",
+  "w4.p": "Reconnaît six formes malgré le bruit, en utilisant l'entropie et la divergence de Kullback-Leibler pour mesurer et optimiser sa robustesse. Python et NumPy.",
+  "w5.h": "SWARMz, avec Naval Group",
+  "w5.p": "Une première expérience de ROS2 et Gazebo, sur une simulation d'essaim de drones. Un projet de l'Université de Toulon avec Naval Group et TVT Innovation.",
+  "w6.p": "Une application Android pour les décisions de groupe. Chacun vote, et le groupe choisit l'algorithme qui dépouille les bulletins. Jetpack Compose et Quarkus.",
+  "w7.p": "Une landing page et le design system qui la porte.",
+  "w8.p": "L'histoire des langages de programmation sous forme de jeu, à travers cinq époques, avec une carte langage à jouer pour chaque problème. Un projet d'équipe au CNAM.",
+  "w9.p": "Un carnet d'entraînement que j'ai conçu et développé pour mon propre iPhone, avec des séances guidées, des courbes de progression dessinées en SVG et une synchronisation chiffrée de bout en bout.",
+  "m.h": "De l'écran au serveur.",
+  "m.sub": "L'essentiel de mon travail suit un même chemin. Continuez à défiler pour parcourir ses cinq étapes.",
+  "m.s2": "Bibliothèque",
+  "m.s3": "Analyse",
+  "m.s5": "Livraison",
+  "m1.h": "Des interfaces conçues avant d'être codées.",
+  "m1.p": "Je pars de la tâche que quelqu'un doit accomplir, je dessine le parcours, puis je le développe avec les dernières versions d'Angular, en TypeScript. Hiérarchie, retours visuels et accessibilité font partie du cahier des charges.",
+  "m1.t": "Angular, dernières versions · TypeScript · WCAG / RGAA",
+  "m2.h": "Des bibliothèques sur lesquelles d'autres développeurs s'appuient.",
+  "m2.p": "Une bibliothèque est une interface dont les utilisateurs sont des développeurs. Je conçois d'abord l'API, puis j'encapsule le système existant derrière un contrat stable, documenté et testé.",
+  "m3.h": "Des problèmes complexes, analysés avant d'écrire la moindre ligne.",
+  "m3.p": "Du développement back-end où la difficulté tient au problème lui-même. J'adapte et j'implémente du calcul scientifique, et j'ai écrit des <a href=\"https://github.com/iDevelopp/CodeCorrecteurs\">codes correcteurs d'erreurs</a> et un <a href=\"https://github.com/iDevelopp/CompilateurRAMMachine\">compilateur en C avec Lex et Yacc</a>.",
+  "m3.t": "C · Lex et Yacc · Java · Python",
+  "m4.h": "Une chaîne qui vérifie le travail d'abord.",
+  "m4.p": "Build, tests et analyse qualité tournent en CI à chaque push&nbsp;: une merge request arrive en revue déjà vérifiée. Je maintiens ces pipelines au même titre que le code qu'ils protègent.",
+  "m5.h": "Une livraison sans étape manuelle.",
+  "m5.p": "Une branche fusionnée devient d'elle-même un service en production. Le pipeline construit la version et la déploie sur un VPS Linux&nbsp;: livrer devient une routine, par petits morceaux.",
+  "j.h": "Neuf semaines dans un temple fondé en 746.",
+  "j.p": "Printemps 2026, Sagae, Japon. Avec Kagami Tatami, j'ai numérisé les Douze Généraux célestes du Jion-ji, <strong>des statues gardiennes du XIII<sup>e</sup>&nbsp;siècle, classées Bien culturel important.</strong> Photogrammétrie sur place, puis <strong>un musée virtuel conçu autour d'elles dans Unreal Engine&nbsp;5,</strong> visité en VR sur Meta Quest&nbsp;2.",
+  "j.statue": "Une statue gardienne numérisée, le bras levé, dans le musée virtuel, éclairée par en dessous d'une ligne de lumière chaude, des shoji derrière elle",
+  "j.cap": "L'un des Douze Généraux célestes, après numérisation et nettoyage.",
+  "j.gal": "Images du projet Jion-ji",
+  "j.hall": "Intérieur du musée virtuel : des statues numérisées sur des socles autour d'un escalier en colimaçon, sous un plafond perforé",
+  "j.hall.c": "Le musée virtuel, avec les statues numérisées autour d'un escalier en colimaçon.",
+  "j.up": "L'étage du musée virtuel, une rampe en laiton courbe menant à un autel avec trois figures",
+  "j.up.c": "L'étage, tel qu'un visiteur le voit dans le casque.",
+  "j.pav": "Rendu nocturne du pavillon circulaire du musée sur des colonnes de béton, sous la lune, un visiteur à l'entrée",
+  "j.pav.c": "Le pavillon vu de l'extérieur, la nuit.",
+  "j.site": "Une statue gardienne en bois peint avec un halo de flammes, à côté d'un ordinateur portable qui affiche son scan 3D dans Blender, dans le temple",
+  "j.site.c": "Sur place en mars 2026&nbsp;: la statue et son scan, à un mètre l'un de l'autre.",
+  "j.prev": "Image précédente",
+  "j.next": "Image suivante",
+  "j.partners": "Partenaires",
+  "j.tools": "Photogrammétrie · Blender · Unreal Engine 5 · Meta Quest 2",
+  "ai.h": "Je conçois mon outillage IA au lieu de me contenter de lui écrire des prompts.",
+  "ai.p": "Je travaille chaque jour avec des agents de code, surtout Claude Code. <strong>Je les pilote comme on m'a appris à concevoir un logiciel,</strong> des cas d'utilisation à la revue finale. <strong>J'écris mes propres skills</strong> pour que l'agent suive mes standards plutôt que ses réglages par défaut, et <strong>je fais tourner des modèles sur ma propre machine</strong> pour savoir ce qui se passe sous le capot.",
+  "ai.m": "Méthode",
+  "ai.m.d": "Je structure le travail par cas d'utilisation, j'écris la spécification, je définis les critères de test, puis je développe. Je relis moi-même le code et l'architecture d'ensemble. L'IA reste un outil&nbsp;: je prends les décisions et je construis avec elle, sans glisser vers le vibe coding.",
+  "ai.s": "Mes skills",
+  "ai.s.d": "Débogage par la cause racine avant de déclarer quoi que ce soit corrigé. Revue web selon l'OWASP, les WCAG, le RGAA et le RGPD. Critique d'interface fondée sur l'interaction homme-machine.",
+  "ai.a.d": "Hervi, mon propre assistant. Depuis Telegram sur mon téléphone, il confie les petites tâches à un modèle local sur mon Mac, le code à OpenCode, qui compile et teste dans un conteneur Docker, et le travail plus difficile à Claude Code. Un coffre Obsidian leur sert de mémoire commune.",
+  "ai.l": "Modèles locaux",
+  "ai.l.d": "Qwen 3.8 (27B) dans LM Studio, sur un MacBook Pro M1 Max avec 32&nbsp;Go. Qwen-Image pour les images, branché à LM Studio via un serveur MCP.",
+  "ai.so": "Son",
+  "ai.so.d": "La musique de la visite virtuelle du Jion-ji, générée avec ElevenLabs à partir de prompts écrits scène par scène.",
+  "sky.h": "La nuit venue, je pointe un télescope vers le ciel.",
+  "sky.p": "Depuis 43°N 6°E, près de Toulon, avec un eVscope&nbsp;2. <strong>Chaque image ici représente quelques minutes de poses empilées.</strong> Plus on attend, plus le signal émerge du bruit.",
+  "sky.m42": "La nébuleuse d'Orion vue au télescope : un nuage de gaz rose et rouge autour d'un amas d'étoiles brillantes",
+  "sky.m42.c": "M42, nébuleuse d'Orion · 1<sup>er</sup>&nbsp;avril 2025",
+  "sky.exp": "Pose",
+  "sky.gal": "Autres observations",
+  "sky.m51": "La galaxie du Tourbillon, une spirale vue de face avec une petite compagne",
+  "sky.m51.c": "M51, galaxie du Tourbillon · 4&nbsp;min",
+  "sky.m81": "La galaxie de Bode, une spirale au noyau brillant vue de biais",
+  "sky.m81.c": "M81, galaxie de Bode · 3&nbsp;min",
+  "sky.m57": "La nébuleuse de l'Anneau, un petit anneau brillant dans un champ d'étoiles",
+  "sky.m57.c": "M57, nébuleuse de l'Anneau · 3&nbsp;min",
+  "sky.moon": "La Lune gibbeuse, ses mers sombres bien visibles",
+  "sky.moon.c": "La Lune · 6&nbsp;mai 2025",
+  "sky.prev": "Observation précédente",
+  "sky.next": "Observation suivante",
+  "sky.more": "Je photographie aussi en argentique et je réalise des maquettes d'architecture.",
+  "sky.gallery": "Voir la galerie",
+  "sp.h": "Fiche technique",
+  "sp.i.d": "Angular (dernières versions), TypeScript, Leaflet, Jetpack Compose",
+  "sp.b": "Bibliothèques et back-end",
+  "sp.b.d": "Java avec Spring Boot et Quarkus, Kotlin, Python avec FastAPI, PHP, C et C++, Node.js",
+  "sp.d": "Données",
+  "sp.d.d": "PostgreSQL, MariaDB, Supabase, MySQL Workbench. Modélisation des données avec Merise.",
+  "sp.se": "Génie logiciel",
+  "sp.se.d": "Cas d'utilisation, spécifications fonctionnelles, architecture logicielle. UML avec PlantUML et draw.io. Développement piloté par les tests, Scrum.",
+  "sp.q": "Qualité et livraison",
+  "sp.ai": "IA",
+  "sp.ai.d": "Claude Code avec des skills sur mesure, LM Studio, Qwen 3.8, Qwen-Image, serveurs MCP",
+  "sp.3d": "3D et XR",
+  "sp.3d.d": "Blender et son scripting Python, Unreal Engine 5, Unity, Twinmotion, photogrammétrie",
+  "sp.em": "Embarqué et robotique",
+  "sp.em.d": "ESP32, Arduino, Raspberry Pi, MQTT. Initiation à ROS2 et Gazebo.",
+  "sp.ed": "Formation",
+  "sp.ed.d": "Diplôme d'ingénieur en informatique, CNAM, habilité par la CTI, en alternance, de 2024 à 2027. Projet de fin d'études sur les interfaces homme-machine, en cours.",
+  "sp.br": "Entreprise et recherche",
+  "sp.br.d": "Cours de méthodologie de la recherche scientifique, d'entrepreneuriat, de management et marketing, et de stratégie d'entreprise.",
+  "sp.c": "Certificats",
+  "sp.c.d": "Elements of AI&nbsp;: Introduction to AI et Building AI, Université d'Helsinki. Les Entrep' 2021.",
+  "sp.l": "Langues",
+  "sp.l.d": "Français, langue maternelle. Anglais, TOEIC. Japonais, en apprentissage.",
+  "sp.av": "Disponibilité",
+  "sp.av.d": "Dès 2027, pour un VIE, une thèse CIFRE ou un&nbsp;CDI",
+  "c.h": "Disponible en&nbsp;2027.<br>Parlons-en.",
+  "c.for": "Je recherche un VIE, une thèse CIFRE ou un&nbsp;CDI.",
+  "c.mail": "M'envoyer un e-mail",
+  "c.cv": "CV sur demande."
+};
+  var d = document, root = d.documentElement, KEY = 'lang';
+  function all(s) { return Array.prototype.slice.call(d.querySelectorAll(s)); }
+  var texts = all('[data-i18n]').map(function (el) { return { el: el, key: el.getAttribute('data-i18n'), en: el.innerHTML }; });
+  var attrs = [];
+  all('[data-i18n-attr]').forEach(function (el) {
+    el.getAttribute('data-i18n-attr').split(/\s+/).forEach(function (pair) {
+      var p = pair.split('=');
+      if (p.length === 2) { attrs.push({ el: el, name: p[0], key: p[1], en: el.getAttribute(p[0]) }); }
+    });
+  });
+  var meta = d.querySelector('meta[name="description"]');
+  var en = { title: d.title, desc: meta ? meta.content : '' };
+  var btn = d.querySelector('.lang');
+  var current = 'en';
+
+  function apply(lang) {
+    var fr = lang === 'fr';
+    current = fr ? 'fr' : 'en';
+    texts.forEach(function (t) { var v = fr ? FR[t.key] : t.en; if (v != null) { t.el.innerHTML = v; } });
+    attrs.forEach(function (a) { var v = fr ? FR[a.key] : a.en; if (v != null) { a.el.setAttribute(a.name, v); } });
+    d.title = fr && FR._title ? FR._title : en.title;
+    if (meta) { meta.content = fr && FR._desc ? FR._desc : en.desc; }
+    root.lang = current;
+    if (btn) {
+      btn.setAttribute('aria-label', fr ? 'Switch to English' : 'Passer en français');
+      btn.setAttribute('lang', fr ? 'en' : 'fr');
+      all('.lang [data-l]').forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-l') === current); });
+    }
+    var ev;
+    try { ev = new CustomEvent('langchange', { detail: current }); } catch (err) { ev = d.createEvent('CustomEvent'); ev.initCustomEvent('langchange', false, false, current); }
+    d.dispatchEvent(ev);
+  }
+
+  var saved = null;
+  try { saved = window.localStorage.getItem(KEY); } catch (err) { /* storage blocked: fall back to the browser language */ }
+  var start = saved === 'fr' || saved === 'en' ? saved : (/^fr\b/i.test(navigator.language || '') ? 'fr' : 'en');
+  apply(start);
+
+  if (btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      apply(current === 'fr' ? 'en' : 'fr');
+      try { window.localStorage.setItem(KEY, current); } catch (err) { /* not remembered, still switched */ }
+    });
+  }
+})();
+</script>
 <script>
 (function () {
   var d = document, root = d.documentElement;
@@ -699,8 +904,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   var lights = $$('.chapter .h2, .chapter .lede, .contact .h2');
 
   /* The claim lights up word by word. */
-  claim.innerHTML = claim.textContent.trim().split(/\s+/).map(function (w) { return '<span>' + w + '</span>'; }).join(' ');
-  var words = $$('span', claim);
+  var words = [];
+  function splitClaim() {
+    claim.innerHTML = claim.textContent.trim().split(/\s+/).map(function (w) { return '<span>' + w + '</span>'; }).join(' ');
+    words = $$('span', claim);
+  }
+  splitClaim();
 
   var fx = false, ticking = false, stage = 0, chapter = '', printing = false, yBeforePrint = 0;
 
@@ -783,6 +992,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   function request() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
   function refresh() { var want = fxAllowed(); if (want !== fx) { setFx(want); } request(); }
 
+  d.addEventListener('langchange', function () { splitClaim(); chapter = ''; request(); });
   window.addEventListener('scroll', request, { passive: true });
   window.addEventListener('resize', refresh);
   window.addEventListener('load', refresh);
