@@ -1,61 +1,295 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gallery — Ivan Cros</title>
-  <meta name="description" content="Ivan Cros — photography, astronomy, and 3D art." />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/pages/gallery.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · Ivan Cros</title>
+<meta name="description" content="Ivan Cros, photographs from Japan, the night sky, film and architectural models.">
+<meta name="robots" content="noindex, noimageindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000000;
+  --fg:#F4F3EF;
+  --dim:#A9A8A3;
+  --faint:#777672;
+  --hair:rgba(244,243,239,.16);
+  --surface:#161615;
+  --ink:#0B0B0A;
+  --sans:-apple-system,BlinkMacSystemFont,"Hanken Grotesk","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,"IBM Plex Mono",Consolas,monospace;
+  --bar:48px;
+  --gutter:clamp(20px,5vw,48px);
+  --wrap:1120px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:#3B3B39 var(--bg);scroll-padding-top:calc(var(--bar) + 16px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.5 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+h1,h2,p,figure,ul{margin:0}
+ul{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit}
+::selection{background:var(--fg);color:var(--ink)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--fg);color:#000;padding:10px 14px;border-radius:2px}
+.skip:focus{left:8px}
+.small{font-size:.875rem;line-height:1.5;color:var(--dim)}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.more{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:500;text-decoration:none}
+.more::after{content:"";width:.44em;height:.44em;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);transition:transform .15s ease-out}
+.more:hover{text-decoration:underline}
+.more:hover::after{transform:translateX(3px) rotate(45deg)}
+.more.back::after{order:-1;transform:rotate(-135deg)}
+.more.back:hover::after{transform:translateX(-3px) rotate(-135deg)}
+
+/* ---------- bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s ease-out}
+.bar.scrolled{border-bottom-color:var(--hair)}
+.bar-in{max-width:var(--wrap);height:var(--bar);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;gap:20px}
+.bar-name{display:inline-flex;align-items:center;min-height:44px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.bar nav{margin-left:auto;display:flex;gap:clamp(16px,2.4vw,30px)}
+.bar nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;color:var(--dim);text-decoration:none;transition:color .15s ease-out}
+.bar nav a:hover{color:var(--fg)}
+.bar-contact{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.bar-contact:hover{text-decoration:underline}
+@media (max-width:699px){.bar nav{display:none}.bar-contact{margin-left:auto}}
+
+/* ---------- head ---------- */
+.head{padding:calc(var(--bar) + clamp(40px,10vh,120px)) 0 0}
+.head h1{margin-top:clamp(12px,2vh,24px);font-size:clamp(3.5rem,14vw,6rem);line-height:1;font-weight:600;letter-spacing:-.028em}
+.head .lede{margin-top:clamp(16px,2.6vh,28px);font-size:clamp(1.3125rem,2.5vw,2rem);line-height:1.24;font-weight:600;letter-spacing:-.016em;color:var(--dim);max-width:24em;text-wrap:pretty}
+.head .lede strong{font-weight:inherit;color:var(--fg)}
+
+/* ---------- collections ---------- */
+.set{padding-top:clamp(96px,16vh,200px)}
+.set-head{display:grid;gap:12px;padding-bottom:clamp(24px,4vh,40px);border-bottom:1px solid var(--hair)}
+.set h2{font-size:clamp(2.25rem,6.2vw,4.5rem);line-height:1.04;font-weight:600;letter-spacing:-.024em;text-wrap:balance;max-width:17ch}
+.set-head p{max-width:46ch;color:var(--dim)}
+@media (min-width:900px){
+  .set-head{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;column-gap:clamp(48px,6vw,104px)}
+  .set-head p{justify-self:end}
+}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;margin-top:clamp(24px,4vh,40px)}
+@media (min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid li{min-width:0}
+.grid .wide{grid-column:1 / -1}
+@media (min-width:900px){.grid .wide{grid-column:span 2}}
+.shot{display:flex;flex-direction:column;gap:10px;width:100%;padding:0;background:none;border:0;text-align:left;cursor:zoom-in}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:var(--surface);transition:opacity .2s ease-out}
+.wide .shot img{aspect-ratio:16/9}
+.tall .shot img{aspect-ratio:3/4}
+@media (min-width:900px){
+  .grid .tall{grid-row:span 2}
+  .tall .shot{height:100%}
+  .tall .shot img{flex:1 1 0;min-height:0;aspect-ratio:auto}
+}
+.grid.square .shot img{aspect-ratio:1;border-radius:0;background:none}
+.shot:hover img{opacity:.86}
+.shot .cap{font-size:.875rem;color:var(--dim);transition:color .15s ease-out}
+.shot:hover .cap{color:var(--fg)}
+
+/* ---------- viewer ---------- */
+dialog.viewer{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:var(--fg)}
+dialog.viewer::backdrop{background:#000}
+.viewer-in{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:0 var(--gutter) 16px}
+.viewer-top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--bar)}
+.viewer figure{display:grid;place-items:center;min-height:0}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain;border-radius:2px}
+.viewer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px}
+.viewer .count{font-family:var(--mono);font-size:.8125rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.viewer .arrows{display:flex;gap:8px}
+.iconbtn{display:grid;place-items:center;width:44px;height:44px;background:var(--surface);border:0;border-radius:2px;cursor:pointer;transition:background-color .15s ease-out}
+.iconbtn:hover{background:#262624}
+
+/* ---------- end ---------- */
+.end{padding:clamp(120px,20vh,240px) 0 clamp(90px,14vh,160px);text-align:center}
+.end .h{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;font-weight:600;letter-spacing:-.024em;max-width:18ch;margin-inline:auto;text-wrap:balance}
+.end .links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-top:clamp(18px,3vh,30px)}
+footer{border-top:1px solid var(--hair)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;padding-block:26px;font-size:.875rem;color:var(--dim)}
+</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<canvas id="cosmos"></canvas>
-<div class="holo-overlay"></div>
-<div id="progress"></div>
-
-<nav id="nav">
-  <div class="brand"><a href="index.html" style="color:inherit;text-decoration:none">Ivan <b>Cros</b></a></div>
-  <div class="nav-links" id="nav-links">
-    <a href="projects.html">Projects</a>
-    <a href="gallery.html" class="active">Gallery</a>
-    <a href="index.html#about">About</a>
-    <a href="index.html#contact">Contact</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="bar-name" href="index.html">Ivan Cros</a>
+    <nav aria-label="Collections">
+      <a href="#japan">Japan</a>
+      <a href="#sky">Sky</a>
+      <a href="#film">Film</a>
+      <a href="#models">Models</a>
+    </nav>
+    <a class="bar-contact" href="index.html#contact">Contact</a>
   </div>
-  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+</header>
 
-<div class="page">
+<main id="main">
 
-  <!-- HERO -->
-  <header class="hero gallery-hero">
-    <div class="hero-inner">
-      <span class="eyebrow reveal-up in">Visual work</span>
-      <h1>
-        <span class="line"><span class="reveal"><span class="holo-text">Gallery</span></span></span>
-      </h1>
-      <p class="lead reveal-up">Photography, astronomy, 3D. The same eye, different tools.</p>
-    </div>
-  </header>
-
-  <div class="panel">
-  <div id="gallery-mount"></div>
-
-  <footer>
-    <div class="wrap">
-      <span>© <span id="year"></span> Ivan Cros</span>
-      <span>Toulon · under the stars</span>
-    </div>
-  </footer>
-
+<section class="head">
+  <div class="wrap">
+    <a class="more back small" href="index.html">Back to the portfolio</a>
+    <h1>Gallery</h1>
+    <p class="lede">What I look at when I am not coding. <strong>Japan, the night sky, film and architectural models.</strong></p>
   </div>
-</div>
+</section>
 
-<script type="module" src="assets/js/controllers/gallery.js"></script>
+<section class="set" id="japan" aria-labelledby="japan-h">
+  <div class="wrap">
+    <div class="set-head">
+      <h2 id="japan-h">Japan</h2>
+      <p>Spring 2026, nine weeks in Japan.</p>
+    </div>
+    <ul class="grid">
+      <li class="wide"><button class="shot" type="button"><img src="img/gallery/japan-1.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="A village of thatched houses and rice fields in a valley between forested green mountains"><span class="cap">A mountain village in spring</span></button></li>
+      <li class="tall"><button class="shot" type="button"><img src="img/gallery/japan-2.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Stone steps climbing through a forest of tall cedars"><span class="cap">Stone steps through the cedars</span></button></li>
+      <li><button class="shot" type="button"><img src="img/gallery/japan-3.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Tokyo seen from high above, dense buildings to the horizon and a river curving through them"><span class="cap">Tokyo from above</span></button></li>
+      <li><button class="shot" type="button"><img src="img/gallery/japan-4.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="City towers in haze, with a line of mountains on the horizon"><span class="cap">Haze toward the mountains</span></button></li>
+      <li class="wide"><button class="shot" type="button"><img src="img/gallery/japan-5.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="A wide avenue at a crossing, glass towers on both sides and blue road signs overhead"><span class="cap">A Tokyo crossing</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="set" id="sky" aria-labelledby="sky-h">
+  <div class="wrap">
+    <div class="set-head">
+      <h2 id="sky-h">Sky</h2>
+      <p>Stacked exposures through an eVscope 2, near Toulon, 43°N 6°E.</p>
+    </div>
+    <ul class="grid square">
+      <li><button class="shot" type="button"><img src="img/gallery/sky-1.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap">1 April 2025, 20:02</span></button></li>
+      <li><button class="shot" type="button"><img src="img/gallery/sky-2.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap">1 April 2025, 20:22</span></button></li>
+      <li><button class="shot" type="button"><img src="img/gallery/sky-3.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap">1 April 2025, 20:36</span></button></li>
+      <li><button class="shot" type="button"><img src="img/gallery/sky-4.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap">1 April 2025, 21:00</span></button></li>
+      <li><button class="shot" type="button"><img src="img/gallery/sky-5.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap">6 May 2025, 20:04</span></button></li>
+      <li><button class="shot" type="button"><img src="img/gallery/sky-6.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap">6 May 2025, 20:20</span></button></li>
+      <li><button class="shot" type="button"><img src="img/gallery/sky-7.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap">6 May 2025, 20:38</span></button></li>
+      <li><button class="shot" type="button"><img src="img/gallery/sky-8.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap">6 May 2025, 20:46</span></button></li>
+      <li><button class="shot" type="button"><img src="img/gallery/sky-9.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap">6 May 2025, 21:15</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="set" id="film" aria-labelledby="film-h">
+  <div class="wrap">
+    <div class="set-head">
+      <h2 id="film-h">Film</h2>
+      <p>Shot on film, one frame at a time.</p>
+    </div>
+    <ul class="grid">
+      <li class="wide"><button class="shot" type="button"><img src="img/gallery/film-1.jpg" width="1600" height="1060" loading="lazy" decoding="async" alt="Green eroded hills folding into deep ridges under a pale sky, in colour"><span class="cap">Ridges, in colour</span></button></li>
+      <li class="tall"><button class="shot" type="button"><img src="img/gallery/film-2.jpg" width="1066" height="1600" loading="lazy" decoding="async" alt="A fairground ride lit up at night, its arms raised around a tall central mast, in black and white"><span class="cap">Fairground at night</span></button></li>
+      <li><button class="shot" type="button"><img src="img/gallery/film-3.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="A river winding between dark forested hills, in black and white"><span class="cap">A river between the hills</span></button></li>
+      <li><button class="shot" type="button"><img src="img/gallery/film-4.jpg" width="1600" height="1051" loading="lazy" decoding="async" alt="The deck and tall piers of a motorway viaduct seen from below, a valley behind, in black and white"><span class="cap">Under the viaduct</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="set" id="models" aria-labelledby="models-h">
+  <div class="wrap">
+    <div class="set-head">
+      <h2 id="models-h">Models</h2>
+      <p>Architectural 3D models and renders.</p>
+    </div>
+    <ul class="grid">
+      <li class="wide"><button class="shot" type="button"><img src="img/gallery/model-2.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Render of a modern house with curved white roofs, wide glass walls and planted terraces"><span class="cap">House with curved roofs</span></button></li>
+      <li><button class="shot" type="button"><img src="img/gallery/model-1.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Render of a small glass pavilion under an angular dark roof, on open ground at dusk"><span class="cap">Pavilion at dusk</span></button></li>
+      <li class="wide"><button class="shot" type="button"><img src="img/gallery/model-3.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Render of a glass house and a wooden deck in front of steep grey mountain peaks"><span class="cap">House below the peaks</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <p class="h">The rest of my work is on the portfolio.</p>
+    <p class="links">
+      <a class="more back" href="index.html">Back to the portfolio</a>
+      <a class="more" href="index.html#contact">Get in touch</a>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Ivan Cros, Toulon, France</span>
+    <span>43°N 6°E</span>
+  </div>
+</footer>
+
+<dialog class="viewer" aria-label="Image viewer">
+  <div class="viewer-in">
+    <div class="viewer-top">
+      <span class="count"></span>
+      <button class="iconbtn close" type="button" aria-label="Close"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+    </div>
+    <figure><img alt=""></figure>
+    <div class="viewer-bottom">
+      <span class="cap small" aria-live="polite"></span>
+      <span class="arrows">
+        <button class="iconbtn" type="button" data-dir="-1" aria-label="Previous image"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1L1 7l6 6"/></svg></button>
+        <button class="iconbtn" type="button" data-dir="1" aria-label="Next image"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button>
+      </span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var d = document;
+  var bar = d.querySelector('.bar');
+  function onScroll() { bar.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Viewer: each collection is its own sequence. Without <dialog> support, the grid stays as it is. */
+  var viewer = d.querySelector('.viewer');
+  if (!viewer || typeof viewer.showModal !== 'function') { return; }
+  var vImg = viewer.querySelector('img'), vCap = viewer.querySelector('.cap'), vCount = viewer.querySelector('.count');
+  var list = [], at = 0, opener = null;
+
+  function show(i) {
+    at = (i + list.length) % list.length;
+    var img = list[at].querySelector('img');
+    vImg.src = img.currentSrc || img.src;
+    vImg.alt = img.alt;
+    vCap.textContent = list[at].querySelector('.cap').textContent;
+    vCount.textContent = (at + 1) + ' / ' + list.length;
+  }
+
+  Array.prototype.forEach.call(d.querySelectorAll('.grid'), function (grid) {
+    var shots = Array.prototype.slice.call(grid.querySelectorAll('.shot'));
+    shots.forEach(function (btn, i) {
+      btn.addEventListener('click', function () {
+        list = shots; opener = btn;
+        show(i);
+        viewer.showModal();
+      });
+    });
+  });
+
+  viewer.querySelector('.close').addEventListener('click', function () { viewer.close(); });
+  Array.prototype.forEach.call(viewer.querySelectorAll('[data-dir]'), function (b) {
+    b.addEventListener('click', function () { show(at + Number(b.getAttribute('data-dir'))); });
+  });
+  viewer.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowRight') { ev.preventDefault(); show(at + 1); }
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); show(at - 1); }
+  });
+  viewer.addEventListener('click', function (ev) { if (ev.target === viewer || ev.target.tagName === 'FIGURE') { viewer.close(); } });
+  viewer.addEventListener('close', function () { vImg.removeAttribute('src'); if (opener) { opener.focus(); } });
+})();
+</script>
 </body>
 </html>
