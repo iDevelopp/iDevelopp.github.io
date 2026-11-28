@@ -1,13 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Background -->
-  <rect width="32" height="32" rx="7" fill="#060b18"/>
-  <!-- Orbital ring -->
-  <ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="#3d8bff" stroke-width="1.2" opacity="0.7" transform="rotate(-35 16 16)"/>
-  <!-- Electron dot -->
-  <circle cx="27" cy="11" r="2" fill="#7fe3ff"/>
-  <!-- IC letters -->
-  <text x="16" y="21" text-anchor="middle"
-    font-family="'Space Grotesk',system-ui,sans-serif"
-    font-size="14" font-weight="700"
-    fill="#cfe8ff" letter-spacing="-0.5">IC</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Ivan Cros</title>
+  <rect width="256" height="256" rx="52" fill="#000"/>
+  <g fill="#F4F3EF">
+    <path d="M201.7 192.59A98 98 0 1 1 201.7 63.41A10 10 0 0 1 186.66 76.59A78 78 0 1 0 186.66 179.41A10 10 0 0 1 201.7 192.59Z"/>
+    <rect x="112" y="80" width="32" height="96" rx="16"/>
+  </g>
 </svg>
