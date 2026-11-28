@@ -54,11 +54,14 @@ button{font:inherit;color:inherit}
 .bar{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s ease-out}
 .bar.scrolled{border-bottom-color:var(--hair)}
 .bar-in{max-width:var(--wrap);height:var(--bar);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;gap:20px}
-.lang{display:inline-flex;align-items:center;gap:5px;min-width:44px;min-height:44px;padding:0;background:none;border:0;font:500 .8125rem/1 var(--mono);color:var(--faint);cursor:pointer;white-space:nowrap}
+.lang{display:inline-flex;align-items:center;flex:none;margin-left:-4px}
 .lang[hidden]{display:none}
-.lang .on{color:var(--fg)}
-.lang:hover [data-l]:not(.on){color:var(--dim)}
-.lang .sep{color:var(--faint)}
+.lang button{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:44px;padding:0 4px;background:none;border:0;font:500 .8125rem/1 var(--mono);color:var(--faint);cursor:pointer;transition:color .15s ease-out}
+.lang button:hover{color:var(--dim)}
+.lang button[aria-pressed="true"]{color:var(--fg)}
+/* Japanese: a Japanese system font, no negative tracking, line breaks between phrases. */
+html:lang(ja) body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;line-break:strict;word-break:auto-phrase}
+html:lang(ja) :is(h1,h2,h3,.h2,.h,.lede,.claim,.intro-role,.bar-name){letter-spacing:0}
 .bar-name{display:inline-flex;align-items:center;min-height:44px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
 .bar nav{margin-left:auto;display:flex;gap:clamp(16px,2.4vw,30px)}
 .bar nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;color:var(--dim);text-decoration:none;transition:color .15s ease-out}
@@ -128,7 +131,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 
 <header class="bar">
   <div class="bar-in">
-    <button class="lang" type="button" hidden><span data-l="en">EN</span><span class="sep" aria-hidden="true">/</span><span data-l="fr">FR</span></button>
+    <div class="lang" role="group" aria-label="Language" hidden><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-l="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button><button type="button" data-l="ja" lang="ja" aria-label="日本語" aria-pressed="false">JA</button></div>
     <a class="bar-name" href="index.html">Ivan Cros</a>
     <nav data-i18n-attr="aria-label=nav" aria-label="Collections">
       <a data-i18n="nav.japan" href="#japan">Japan</a>
@@ -136,7 +139,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
       <a data-i18n="nav.film" href="#film">Film</a>
       <a data-i18n="nav.models" href="#models">Models</a>
     </nav>
-    <a class="bar-contact" href="index.html#contact">Contact</a>
+    <a data-i18n="nav.contact" class="bar-contact" href="index.html#contact">Contact</a>
   </div>
 </header>
 
@@ -229,7 +232,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 
 <footer>
   <div class="wrap">
-    <span>Ivan Cros, Toulon, France</span>
+    <span data-i18n="foot">Ivan Cros, Toulon, France</span>
     <span>43°N 6°E</span>
   </div>
 </footer>
@@ -252,82 +255,158 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 </dialog>
 
 <script>
-/* Language switch. The page is written in English; French strings live here, keyed by data-i18n
-   (inner HTML) and data-i18n-attr ("attribute=key", space separated). The choice is remembered on this device;
-   without one, a French browser gets French. */
+/* Language switch. The page is written in English; the other languages live here, keyed by data-i18n
+   (inner HTML) and data-i18n-attr ("attribute=key", space separated). A missing key falls back to English.
+   The choice is remembered on this device; without one, the browser language decides. */
 (function () {
-  var FR = {
-  "_title": "Galerie · Ivan Cros",
-  "_desc": "Ivan Cros, photographies du Japon, du ciel nocturne, en argentique, et maquettes d'architecture.",
-  "skip": "Aller au contenu",
-  "nav": "Collections",
-  "nav.japan": "Japon",
-  "nav.sky": "Ciel",
-  "nav.film": "Argentique",
-  "nav.models": "Maquettes",
-  "back": "Retour au portfolio",
-  "h1": "Galerie",
-  "lede": "Ce que je regarde quand je ne code pas. <strong>Le Japon, le ciel nocturne, l'argentique et les maquettes d'architecture.</strong>",
-  "japan.h": "Japon",
-  "japan.p": "Printemps 2026, neuf semaines au Japon.",
-  "sky.h": "Ciel",
-  "sky.p": "Poses empilées avec un eVscope&nbsp;2, près de Toulon, 43°N 6°E.",
-  "film.h": "Argentique",
-  "film.p": "Sur pellicule, une image à la fois.",
-  "models.h": "Maquettes",
-  "models.p": "Maquettes 3D d'architecture et rendus.",
-  "japan-1.alt": "Un village de maisons au toit de chaume et des rizières dans une vallée entre des montagnes vertes et boisées",
-  "japan-1.cap": "Un village de montagne au printemps",
-  "japan-2.alt": "Des marches de pierre qui montent à travers une forêt de grands cèdres",
-  "japan-2.cap": "Des marches de pierre entre les cèdres",
-  "japan-3.alt": "Tokyo vu de très haut, des immeubles serrés jusqu'à l'horizon et une rivière qui les traverse en courbe",
-  "japan-3.cap": "Tokyo vu d'en haut",
-  "japan-4.alt": "Des tours dans la brume, avec une ligne de montagnes à l'horizon",
-  "japan-4.cap": "Brume vers les montagnes",
-  "japan-5.alt": "Une large avenue à un carrefour, des tours de verre des deux côtés et des panneaux routiers bleus au-dessus",
-  "japan-5.cap": "Un carrefour à Tokyo",
-  "film-1.alt": "Des collines vertes érodées qui se plissent en crêtes profondes sous un ciel pâle, en couleur",
-  "film-1.cap": "Crêtes, en couleur",
-  "film-2.alt": "Un manège de fête foraine illuminé la nuit, ses bras levés autour d'un haut mât central, en noir et blanc",
-  "film-2.cap": "Fête foraine, la nuit",
-  "film-3.alt": "Une rivière qui serpente entre des collines boisées sombres, en noir et blanc",
-  "film-3.cap": "Une rivière entre les collines",
-  "film-4.alt": "Le tablier et les hautes piles d'un viaduc autoroutier vus d'en bas, une vallée derrière, en noir et blanc",
-  "film-4.cap": "Sous le viaduc",
-  "model-1.alt": "Rendu d'un petit pavillon vitré sous un toit sombre et anguleux, sur un terrain dégagé au crépuscule",
-  "model-1.cap": "Pavillon au crépuscule",
-  "model-2.alt": "Rendu d'une maison moderne aux toits blancs courbes, avec de grandes baies vitrées et des terrasses plantées",
-  "model-2.cap": "Maison aux toits courbes",
-  "model-3.alt": "Rendu d'une maison vitrée et d'une terrasse en bois devant de hauts sommets gris",
-  "model-3.cap": "Maison au pied des sommets",
-  "sky-1.alt": "Observation du ciel profond au télescope, 1er avril 2025",
-  "sky-1.cap": "1<sup>er</sup>&nbsp;avril 2025, 20&nbsp;h&nbsp;02",
-  "sky-2.alt": "Observation du ciel profond au télescope, 1er avril 2025",
-  "sky-2.cap": "1<sup>er</sup>&nbsp;avril 2025, 20&nbsp;h&nbsp;22",
-  "sky-3.alt": "Observation du ciel profond au télescope, 1er avril 2025",
-  "sky-3.cap": "1<sup>er</sup>&nbsp;avril 2025, 20&nbsp;h&nbsp;36",
-  "sky-4.alt": "Observation du ciel profond au télescope, 1er avril 2025",
-  "sky-4.cap": "1<sup>er</sup>&nbsp;avril 2025, 21&nbsp;h&nbsp;00",
-  "sky-5.alt": "Observation du ciel profond au télescope, 6 mai 2025",
-  "sky-5.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;04",
-  "sky-6.alt": "Observation du ciel profond au télescope, 6 mai 2025",
-  "sky-6.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;20",
-  "sky-7.alt": "Observation du ciel profond au télescope, 6 mai 2025",
-  "sky-7.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;38",
-  "sky-8.alt": "Observation du ciel profond au télescope, 6 mai 2025",
-  "sky-8.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;46",
-  "sky-9.alt": "Observation du ciel profond au télescope, 6 mai 2025",
-  "sky-9.cap": "6&nbsp;mai 2025, 21&nbsp;h&nbsp;15",
-  "end.h": "Le reste de mon travail est sur le portfolio.",
-  "end.back": "Retour au portfolio",
-  "end.cta": "Me contacter",
-  "viewer": "Visionneuse d'images",
-  "viewer.close": "Fermer",
-  "viewer.prev": "Image précédente",
-  "viewer.next": "Image suivante"
+  var L = {
+  "fr": {
+    "_title": "Galerie · Ivan Cros",
+    "_desc": "Ivan Cros, photographies du Japon, du ciel nocturne, en argentique, et maquettes d'architecture.",
+    "skip": "Aller au contenu",
+    "nav": "Collections",
+    "nav.japan": "Japon",
+    "nav.sky": "Ciel",
+    "nav.film": "Argentique",
+    "nav.models": "Maquettes",
+    "back": "Retour au portfolio",
+    "h1": "Galerie",
+    "lede": "Ce que je regarde quand je ne code pas. <strong>Le Japon, le ciel nocturne, l'argentique et les maquettes d'architecture.</strong>",
+    "japan.h": "Japon",
+    "japan.p": "Printemps 2026, neuf semaines au Japon.",
+    "sky.h": "Ciel",
+    "sky.p": "Poses empilées avec un eVscope&nbsp;2, près de Toulon, 43°N 6°E.",
+    "film.h": "Argentique",
+    "film.p": "Sur pellicule, une image à la fois.",
+    "models.h": "Maquettes",
+    "models.p": "Maquettes 3D d'architecture et rendus.",
+    "japan-1.alt": "Un village de maisons au toit de chaume et des rizières dans une vallée entre des montagnes vertes et boisées",
+    "japan-1.cap": "Un village de montagne au printemps",
+    "japan-2.alt": "Des marches de pierre qui montent à travers une forêt de grands cèdres",
+    "japan-2.cap": "Des marches de pierre entre les cèdres",
+    "japan-3.alt": "Tokyo vu de très haut, des immeubles serrés jusqu'à l'horizon et une rivière qui les traverse en courbe",
+    "japan-3.cap": "Tokyo vu d'en haut",
+    "japan-4.alt": "Des tours dans la brume, avec une ligne de montagnes à l'horizon",
+    "japan-4.cap": "Brume vers les montagnes",
+    "japan-5.alt": "Une large avenue à un carrefour, des tours de verre des deux côtés et des panneaux routiers bleus au-dessus",
+    "japan-5.cap": "Un carrefour à Tokyo",
+    "film-1.alt": "Des collines vertes érodées qui se plissent en crêtes profondes sous un ciel pâle, en couleur",
+    "film-1.cap": "Crêtes, en couleur",
+    "film-2.alt": "Un manège de fête foraine illuminé la nuit, ses bras levés autour d'un haut mât central, en noir et blanc",
+    "film-2.cap": "Fête foraine, la nuit",
+    "film-3.alt": "Une rivière qui serpente entre des collines boisées sombres, en noir et blanc",
+    "film-3.cap": "Une rivière entre les collines",
+    "film-4.alt": "Le tablier et les hautes piles d'un viaduc autoroutier vus d'en bas, une vallée derrière, en noir et blanc",
+    "film-4.cap": "Sous le viaduc",
+    "model-1.alt": "Rendu d'un petit pavillon vitré sous un toit sombre et anguleux, sur un terrain dégagé au crépuscule",
+    "model-1.cap": "Pavillon au crépuscule",
+    "model-2.alt": "Rendu d'une maison moderne aux toits blancs courbes, avec de grandes baies vitrées et des terrasses plantées",
+    "model-2.cap": "Maison aux toits courbes",
+    "model-3.alt": "Rendu d'une maison vitrée et d'une terrasse en bois devant de hauts sommets gris",
+    "model-3.cap": "Maison au pied des sommets",
+    "sky-1.alt": "Observation du ciel profond au télescope, 1er avril 2025",
+    "sky-1.cap": "1<sup>er</sup>&nbsp;avril 2025, 20&nbsp;h&nbsp;02",
+    "sky-2.alt": "Observation du ciel profond au télescope, 1er avril 2025",
+    "sky-2.cap": "1<sup>er</sup>&nbsp;avril 2025, 20&nbsp;h&nbsp;22",
+    "sky-3.alt": "Observation du ciel profond au télescope, 1er avril 2025",
+    "sky-3.cap": "1<sup>er</sup>&nbsp;avril 2025, 20&nbsp;h&nbsp;36",
+    "sky-4.alt": "Observation du ciel profond au télescope, 1er avril 2025",
+    "sky-4.cap": "1<sup>er</sup>&nbsp;avril 2025, 21&nbsp;h&nbsp;00",
+    "sky-5.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+    "sky-5.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;04",
+    "sky-6.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+    "sky-6.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;20",
+    "sky-7.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+    "sky-7.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;38",
+    "sky-8.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+    "sky-8.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;46",
+    "sky-9.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+    "sky-9.cap": "6&nbsp;mai 2025, 21&nbsp;h&nbsp;15",
+    "end.h": "Le reste de mon travail est sur le portfolio.",
+    "end.back": "Retour au portfolio",
+    "end.cta": "Me contacter",
+    "viewer": "Visionneuse d'images",
+    "viewer.close": "Fermer",
+    "viewer.prev": "Image précédente",
+    "viewer.next": "Image suivante"
+  },
+  "ja": {
+    "_title": "ギャラリー · Ivan Cros",
+    "_desc": "Ivan Cros。日本、夜空、フィルム写真、建築模型。",
+    "skip": "本文へスキップ",
+    "nav": "コレクション",
+    "nav.japan": "日本",
+    "nav.sky": "星空",
+    "nav.film": "フィルム",
+    "nav.models": "模型",
+    "nav.contact": "連絡先",
+    "back": "ポートフォリオに戻る",
+    "h1": "ギャラリー",
+    "lede": "コードを書いていないときに見ているもの。<strong>日本、夜空、フィルム写真、そして建築模型。</strong>",
+    "japan.h": "日本",
+    "japan.p": "2026年春、日本で過ごした9週間。",
+    "sky.h": "星空",
+    "sky.p": "トゥーロン近郊、北緯43度・東経6度から、eVscope 2で露光を重ねて撮影。",
+    "film.h": "フィルム",
+    "film.p": "フィルムで、一枚ずつ。",
+    "models.h": "模型",
+    "models.p": "建築の3Dモデルとレンダリング。",
+    "japan-1.alt": "緑の山々に囲まれた谷にある、茅葺き屋根の家々と田んぼの村",
+    "japan-1.cap": "春の山村",
+    "japan-2.alt": "高い杉の森を抜けて続く石段",
+    "japan-2.cap": "杉木立の石段",
+    "japan-3.alt": "高所から見た東京。地平線まで続く建物と、その間を曲がって流れる川",
+    "japan-3.cap": "上空から見た東京",
+    "japan-4.alt": "霞の中の高層ビル群と、地平線に連なる山々",
+    "japan-4.cap": "山へと続く霞",
+    "japan-5.alt": "交差点の広い大通り。両側にガラス張りのビル、頭上に青い道路標識",
+    "japan-5.cap": "東京の交差点",
+    "film-1.alt": "淡い空の下、深い尾根が刻まれた緑の丘。カラー",
+    "film-1.cap": "尾根、カラー",
+    "film-2.alt": "夜にライトアップされた移動遊園地の乗り物。高い中央の柱のまわりに腕が上がっている。モノクロ",
+    "film-2.cap": "夜の移動遊園地",
+    "film-3.alt": "暗い森の丘の間を蛇行する川。モノクロ",
+    "film-3.cap": "丘の間の川",
+    "film-4.alt": "下から見上げた高速道路の高架橋の橋桁と高い橋脚。その向こうに谷。モノクロ",
+    "film-4.cap": "高架橋の下",
+    "model-1.alt": "夕暮れの開けた土地に建つ、角ばった暗い屋根の小さなガラスのパビリオンのレンダリング",
+    "model-1.cap": "夕暮れのパビリオン",
+    "model-2.alt": "曲線を描く白い屋根、大きなガラス壁、緑のテラスを持つモダンな住宅のレンダリング",
+    "model-2.cap": "曲線屋根の家",
+    "model-3.alt": "険しい灰色の山々を背に建つ、ガラスの家と木製デッキのレンダリング",
+    "model-3.cap": "山のふもとの家",
+    "end.h": "その他の仕事は、ポートフォリオでご覧ください。",
+    "end.back": "ポートフォリオに戻る",
+    "end.cta": "お問い合わせ",
+    "viewer": "画像ビューア",
+    "viewer.close": "閉じる",
+    "viewer.prev": "前の画像",
+    "viewer.next": "次の画像",
+    "foot": "Ivan Cros、フランス・トゥーロン",
+    "sky-1.alt": "望遠鏡で撮影した深宇宙の観測、2025年4月1日",
+    "sky-1.cap": "2025年4月1日 20:02",
+    "sky-2.alt": "望遠鏡で撮影した深宇宙の観測、2025年4月1日",
+    "sky-2.cap": "2025年4月1日 20:22",
+    "sky-3.alt": "望遠鏡で撮影した深宇宙の観測、2025年4月1日",
+    "sky-3.cap": "2025年4月1日 20:36",
+    "sky-4.alt": "望遠鏡で撮影した深宇宙の観測、2025年4月1日",
+    "sky-4.cap": "2025年4月1日 21:00",
+    "sky-5.alt": "望遠鏡で撮影した深宇宙の観測、2025年5月6日",
+    "sky-5.cap": "2025年5月6日 20:04",
+    "sky-6.alt": "望遠鏡で撮影した深宇宙の観測、2025年5月6日",
+    "sky-6.cap": "2025年5月6日 20:20",
+    "sky-7.alt": "望遠鏡で撮影した深宇宙の観測、2025年5月6日",
+    "sky-7.cap": "2025年5月6日 20:38",
+    "sky-8.alt": "望遠鏡で撮影した深宇宙の観測、2025年5月6日",
+    "sky-8.cap": "2025年5月6日 20:46",
+    "sky-9.alt": "望遠鏡で撮影した深宇宙の観測、2025年5月6日",
+    "sky-9.cap": "2025年5月6日 21:15"
+  }
 };
+  var LANGS = ['en', 'fr', 'ja'];
+  var GROUP = { en: 'Language', fr: 'Langue', ja: '言語' };
   var d = document, root = d.documentElement, KEY = 'lang';
-  function all(s) { return Array.prototype.slice.call(d.querySelectorAll(s)); }
+  function all(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
   var texts = all('[data-i18n]').map(function (el) { return { el: el, key: el.getAttribute('data-i18n'), en: el.innerHTML }; });
   var attrs = [];
   all('[data-i18n-attr]').forEach(function (el) {
@@ -337,22 +416,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
     });
   });
   var meta = d.querySelector('meta[name="description"]');
-  var en = { title: d.title, desc: meta ? meta.content : '' };
-  var btn = d.querySelector('.lang');
+  var en = { _title: d.title, _desc: meta ? meta.content : '' };
+  var group = d.querySelector('.lang');
   var current = 'en';
 
+  function pick(dict, key, fallback) { return dict && dict[key] != null ? dict[key] : fallback; }
+
   function apply(lang) {
-    var fr = lang === 'fr';
-    current = fr ? 'fr' : 'en';
-    texts.forEach(function (t) { var v = fr ? FR[t.key] : t.en; if (v != null) { t.el.innerHTML = v; } });
-    attrs.forEach(function (a) { var v = fr ? FR[a.key] : a.en; if (v != null) { a.el.setAttribute(a.name, v); } });
-    d.title = fr && FR._title ? FR._title : en.title;
-    if (meta) { meta.content = fr && FR._desc ? FR._desc : en.desc; }
+    current = LANGS.indexOf(lang) > -1 ? lang : 'en';
+    var dict = L[current];
+    texts.forEach(function (t) { t.el.innerHTML = pick(dict, t.key, t.en); });
+    attrs.forEach(function (a) { if (a.en != null) { a.el.setAttribute(a.name, pick(dict, a.key, a.en)); } });
+    d.title = pick(dict, '_title', en._title);
+    if (meta) { meta.content = pick(dict, '_desc', en._desc); }
     root.lang = current;
-    if (btn) {
-      btn.setAttribute('aria-label', fr ? 'Switch to English' : 'Passer en français');
-      btn.setAttribute('lang', fr ? 'en' : 'fr');
-      all('.lang [data-l]').forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-l') === current); });
+    if (group) {
+      group.setAttribute('aria-label', GROUP[current]);
+      all('button[data-l]', group).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === current)); });
     }
     var ev;
     try { ev = new CustomEvent('langchange', { detail: current }); } catch (err) { ev = d.createEvent('CustomEvent'); ev.initCustomEvent('langchange', false, false, current); }
@@ -361,14 +441,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 
   var saved = null;
   try { saved = window.localStorage.getItem(KEY); } catch (err) { /* storage blocked: fall back to the browser language */ }
-  var start = saved === 'fr' || saved === 'en' ? saved : (/^fr\b/i.test(navigator.language || '') ? 'fr' : 'en');
-  apply(start);
+  var nav = (navigator.language || '').slice(0, 2).toLowerCase();
+  apply(LANGS.indexOf(saved) > -1 ? saved : (LANGS.indexOf(nav) > -1 ? nav : 'en'));
 
-  if (btn) {
-    btn.hidden = false;
-    btn.addEventListener('click', function () {
-      apply(current === 'fr' ? 'en' : 'fr');
-      try { window.localStorage.setItem(KEY, current); } catch (err) { /* not remembered, still switched */ }
+  if (group) {
+    group.hidden = false;
+    all('button[data-l]', group).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var lang = b.getAttribute('data-l');
+        if (lang === current) { return; }
+        apply(lang);
+        try { window.localStorage.setItem(KEY, current); } catch (err) { /* not remembered, still switched */ }
+      });
     });
   }
 })();

@@ -64,11 +64,20 @@ button{font:inherit;color:inherit}
 .bar-in{max-width:var(--wrap);height:var(--bar);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;gap:20px}
 .bar-name{display:inline-flex;align-items:center;min-height:44px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
 .bar-menu{display:none}
-.lang{display:inline-flex;align-items:center;gap:5px;min-width:44px;min-height:44px;padding:0;background:none;border:0;font:500 .8125rem/1 var(--mono);color:var(--faint);cursor:pointer;white-space:nowrap}
+.lang{display:inline-flex;align-items:center;flex:none;margin-left:-4px}
 .lang[hidden]{display:none}
-.lang .on{color:var(--fg)}
-.lang:hover [data-l]:not(.on){color:var(--dim)}
-.lang .sep{color:var(--faint)}
+.lang button{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:44px;padding:0 4px;background:none;border:0;font:500 .8125rem/1 var(--mono);color:var(--faint);cursor:pointer;transition:color .15s ease-out}
+.lang button:hover{color:var(--dim)}
+.lang button[aria-pressed="true"]{color:var(--fg)}
+/* Japanese: a Japanese system font, no negative tracking, line breaks between phrases. */
+html:lang(ja) body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;line-break:strict;word-break:auto-phrase}
+html:lang(ja) :is(h1,h2,h3,.h2,.h,.lede,.claim,.intro-role,.bar-name){letter-spacing:0}
+/* "ch" widths are sized for Latin text: Japanese characters are twice as wide, so give lines room in em. */
+html:lang(ja) .h2{max-width:13em}
+html:lang(ja) .claim{max-width:13em}
+html:lang(ja) .stage h3{max-width:14em}
+html:lang(ja) .intro-role{max-width:none}
+.nw{white-space:nowrap}
 .bar nav{margin-left:auto;display:flex;gap:clamp(16px,2.4vw,30px)}
 .bar nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;color:var(--dim);text-decoration:none;transition:color .15s ease-out}
 .bar nav a:hover,.bar nav a[aria-current]{color:var(--fg)}
@@ -83,7 +92,9 @@ button{font:inherit;color:inherit}
 @media (max-width:859px){
   .bar-in{gap:10px}
   .bar-menu{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;background:none;border:0;color:var(--dim);font-size:.9375rem;cursor:pointer}
-  .bar-menu svg{transition:transform .2s ease-out}
+  .bar-menu{min-width:0}
+  #bar-chapter{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar-menu svg{flex:none;transition:transform .2s ease-out}
   .bar.open .bar-menu svg{transform:rotate(180deg)}
   .bar-contact{margin-left:auto;font-size:.9375rem}
   .bar nav{display:none;position:absolute;left:0;right:0;top:var(--bar);margin:0;flex-direction:column;gap:0;padding:0 var(--gutter) 16px;background:#000;border-bottom:1px solid var(--hair);max-height:calc(100vh - var(--bar));overflow-y:auto}
@@ -378,7 +389,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 
 <header class="bar">
   <div class="bar-in">
-    <button class="lang" type="button" hidden><span data-l="en">EN</span><span class="sep" aria-hidden="true">/</span><span data-l="fr">FR</span></button>
+    <div class="lang" role="group" aria-label="Language" hidden><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-l="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button><button type="button" data-l="ja" lang="ja" aria-label="日本語" aria-pressed="false">JA</button></div>
     <a class="bar-name" href="#top">Ivan Cros</a>
     <button class="bar-menu" type="button" aria-expanded="false" aria-controls="bar-nav">
       <span class="vh" data-i18n="bar.chapter">Chapter: </span><span id="bar-chapter">Overview</span>
@@ -393,7 +404,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
       <a data-i18n="nav.sky" href="#sky">Sky</a>
       <a data-i18n="nav.specs" href="#specs">Specs</a>
     </nav>
-    <a class="bar-contact" href="#contact">Contact</a>
+    <a data-i18n="nav.contact" class="bar-contact" href="#contact">Contact</a>
   </div>
 </header>
 
@@ -426,7 +437,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   <div class="wrap">
     <dl>
       <div><dt data-i18n="f.av">Available</dt><dd data-i18n="f.av.d">From 2027: VIE, CIFRE&nbsp;PhD or permanent role</dd></div>
-      <div><dt data-i18n="f.lang">Languages</dt><dd data-i18n="f.lang.d">French, English, Japanese (learning)</dd></div>
+      <div><dt data-i18n="f.lang">Languages</dt><dd data-i18n="f.lang.d">French, English</dd></div>
       <div><dt data-i18n="f.abroad">Abroad so far</dt><dd data-i18n="f.abroad.d">Nine weeks in Japan, 2026</dd></div>
       <div><dt data-i18n="f.deg">Degree</dt><dd data-i18n="f.deg.d">MEng, CNAM, 2027</dd></div>
     </dl>
@@ -494,10 +505,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
         <p data-i18n="m.sub" class="chain-sub">Most of my work sits on one path. Keep scrolling to walk its five stages.</p>
         <ol class="track">
           <li class="dot" aria-hidden="true"></li>
-          <li><button type="button" aria-current="step"><span class="n">1</span><span>Interface</span></button></li>
+          <li><button type="button" aria-current="step"><span class="n">1</span><span data-i18n="m.s1">Interface</span></button></li>
           <li><button type="button"><span class="n">2</span><span data-i18n="m.s2">Library</span></button></li>
           <li><button type="button"><span class="n">3</span><span data-i18n="m.s3">Analysis</span></button></li>
-          <li><button type="button"><span class="n">4</span><span>Pipeline</span></button></li>
+          <li><button type="button"><span class="n">4</span><span data-i18n="m.s4">Pipeline</span></button></li>
           <li><button type="button"><span class="n">5</span><span data-i18n="m.s5">Delivery</span></button></li>
         </ol>
       </div>
@@ -591,7 +602,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
     <dl class="spec">
       <div><dt data-i18n="ai.m">Method</dt><dd data-i18n="ai.m.d">I structure the work by use cases, write the spec, define the test criteria, then develop. I review the code and the overall architecture myself. AI stays a tool: I make the decisions and build with it, rather than drifting into vibe coding.</dd></div>
       <div><dt data-i18n="ai.s">Skills I wrote</dt><dd data-i18n="ai.s.d">Root-cause debugging before any fix is called done. Web review against OWASP, WCAG, RGAA and GDPR. Interface critique grounded in human-computer interaction.</dd></div>
-      <div><dt>Agents</dt><dd data-i18n="ai.a.d">Hervi, my own assistant. From Telegram on my phone, it sends small tasks to a local model on my Mac, code to OpenCode, which builds and tests inside a Docker container, and harder work to Claude Code. An Obsidian vault is the memory they share.</dd></div>
+      <div><dt data-i18n="ai.a">Agents</dt><dd data-i18n="ai.a.d">Hervi, my own assistant. From Telegram on my phone, it sends small tasks to a local model on my Mac, code to OpenCode, which builds and tests inside a Docker container, and harder work to Claude Code. An Obsidian vault is the memory they share.</dd></div>
       <div><dt data-i18n="ai.l">Local models</dt><dd data-i18n="ai.l.d">Qwen 3.8 (27B) in LM Studio, on a MacBook Pro M1 Max with 32 GB. Qwen-Image for pictures, wired into LM Studio through an MCP server.</dd></div>
       <div><dt data-i18n="ai.so">Sound</dt><dd data-i18n="ai.so.d">The music of the Jion-ji virtual visit, generated with ElevenLabs from prompts written scene by scene.</dd></div>
     </dl>
@@ -642,7 +653,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   <div class="wrap">
     <h2 data-i18n="sp.h" class="h2">Tech specs</h2>
     <dl class="spec">
-      <div><dt>Interface</dt><dd data-i18n="sp.i.d">Angular (latest versions), TypeScript, Leaflet, Jetpack Compose</dd></div>
+      <div><dt data-i18n="sp.i">Interface</dt><dd data-i18n="sp.i.d">Angular (latest versions), TypeScript, Leaflet, Jetpack Compose</dd></div>
       <div><dt data-i18n="sp.b">Libraries and back end</dt><dd data-i18n="sp.b.d">Java with Spring Boot and Quarkus, Kotlin, Python with FastAPI, PHP, C and C++, Node.js</dd></div>
       <div><dt data-i18n="sp.d">Data</dt><dd data-i18n="sp.d.d">PostgreSQL, MariaDB, Supabase, MySQL Workbench. Data modelling with Merise.</dd></div>
       <div><dt data-i18n="sp.se">Software engineering</dt><dd data-i18n="sp.se.d">Use cases, functional specifications, software architecture. UML with PlantUML and draw.io. Test-driven development, Scrum.</dd></div>
@@ -653,7 +664,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
       <div><dt data-i18n="sp.ed">Education</dt><dd data-i18n="sp.ed.d">MEng in Computing Engineering, CNAM, CTI-accredited, work-study, 2024 to 2027. Final-year project on human-machine interfaces, in progress.</dd></div>
       <div><dt data-i18n="sp.br">Business and research</dt><dd data-i18n="sp.br.d">Courses in scientific research methods, in entrepreneurship, management and marketing, and in business strategy.</dd></div>
       <div><dt data-i18n="sp.c">Certificates</dt><dd data-i18n="sp.c.d">Elements of AI: Introduction to AI and Building AI, University of Helsinki. Les Entrep' 2021.</dd></div>
-      <div><dt data-i18n="sp.l">Languages</dt><dd data-i18n="sp.l.d">French, native. English, TOEIC. Japanese, learning.</dd></div>
+      <div><dt data-i18n="sp.l">Languages</dt><dd data-i18n="sp.l.d">French, native. English, TOEIC.</dd></div>
       <div><dt data-i18n="sp.av">Availability</dt><dd data-i18n="sp.av.d">From 2027, for a VIE mission, a CIFRE&nbsp;PhD or a permanent&nbsp;role</dd></div>
     </dl>
   </div>
@@ -682,165 +693,322 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 
 <footer>
   <div class="wrap">
-    <span>Ivan Cros, Toulon, France</span>
+    <span data-i18n="foot">Ivan Cros, Toulon, France</span>
     <span>43°N 6°E</span>
   </div>
 </footer>
 
 <script>
-/* Language switch. The page is written in English; French strings live here, keyed by data-i18n
-   (inner HTML) and data-i18n-attr ("attribute=key", space separated). The choice is remembered on this device;
-   without one, a French browser gets French. */
+/* Language switch. The page is written in English; the other languages live here, keyed by data-i18n
+   (inner HTML) and data-i18n-attr ("attribute=key", space separated). A missing key falls back to English.
+   The choice is remembered on this device; without one, the browser language decides. */
 (function () {
-  var FR = {
-  "_title": "Portfolio Ivan Cros",
-  "_desc": "Ivan Cros, ingénieur logiciel de l'interface au serveur : Angular, bibliothèques Java, CI/CD et IA locale. Disponible en 2027 pour un VIE, une thèse CIFRE ou un CDI.",
-  "skip": "Aller au contenu",
-  "bar.chapter": "Chapitre : ",
-  "bar.nav": "Chapitres",
-  "nav.top": "Aperçu",
-  "nav.work": "Projets",
-  "nav.method": "Méthode",
-  "nav.japan": "Japon",
-  "nav.ai": "IA",
-  "nav.sky": "Ciel",
-  "nav.specs": "Fiche technique",
-  "ch.top": "Aperçu",
-  "ch.work": "Projets",
-  "ch.method": "Méthode",
-  "ch.japan": "Japon",
-  "ch.ai": "IA",
-  "ch.sky": "Ciel",
-  "ch.specs": "Fiche technique",
-  "ch.contact": "Contact",
-  "intro.role": "<strong>Ingénieur logiciel,</strong> de l'interface au serveur.",
-  "intro.vie": "Disponible en 2027 pour un VIE, une thèse CIFRE ou un&nbsp;CDI",
-  "intro.cta": "Me contacter",
-  "intro.alt": "Ivan Cros se photographiant dans le rétroviseur d'un camion, le visage caché derrière un appareil argentique",
-  "intro.cap": "Autoportrait, sur pellicule.",
-  "intro.claim": "Je conçois l'interface, je développe la bibliothèque derrière elle et je mets en place la chaîne qui la livre.",
-  "intro.sub": "Élève ingénieur en dernière année au CNAM, concepteur logiciel depuis 2024.",
-  "facts.label": "En bref",
-  "f.av": "Disponible",
-  "f.av.d": "Dès 2027&nbsp;: VIE, thèse CIFRE ou CDI",
-  "f.lang": "Langues",
-  "f.lang.d": "Français, anglais, japonais (en apprentissage)",
-  "f.abroad": "À l'étranger",
-  "f.abroad.d": "Neuf semaines au Japon, 2026",
-  "f.deg": "Diplôme",
-  "f.deg.d": "Diplôme d'ingénieur, CNAM, 2027",
-  "work.h": "Projets choisis",
-  "w1.h": "Conception logicielle, en alternance",
-  "w1.p": "Je conçois et développe des logiciels du premier cas d'utilisation à la mise en production&nbsp;: bibliothèques et wrappers Java avec graphisme et visualisation, interfaces Angular et Node.js. Je rédige la documentation technique et les tests unitaires, et je livre via des pipelines CI/CD avec contrôles qualité.",
-  "w.since": "Depuis 2024",
-  "w2.h": "Projet de fin d'études&nbsp;: interface homme-machine",
-  "w2.p": "Comment rendre des algorithmes complexes simples à utiliser&nbsp;? Je conçois et j'intègre une interface qui les transforme en actions visuelles claires, en gardant des données conformes et un travail efficace.",
-  "w2.t": "En cours",
-  "w3.p": "Un site qui présente des produits japonais au marché français, avec visualisation 3D. Un projet industriel au CNAM, avec La Méduse Violette.",
-  "w.since2": "Depuis 2024",
-  "w4.h": "Classifieur de formes",
-  "w4.p": "Reconnaît six formes malgré le bruit, en utilisant l'entropie et la divergence de Kullback-Leibler pour mesurer et optimiser sa robustesse. Python et NumPy.",
-  "w5.h": "SWARMz, avec Naval Group",
-  "w5.p": "Une première expérience de ROS2 et Gazebo, sur une simulation d'essaim de drones. Un projet de l'Université de Toulon avec Naval Group et TVT Innovation.",
-  "w6.p": "Une application Android pour les décisions de groupe. Chacun vote, et le groupe choisit l'algorithme qui dépouille les bulletins. Jetpack Compose et Quarkus.",
-  "w7.p": "Une landing page et le design system qui la porte.",
-  "w8.p": "L'histoire des langages de programmation sous forme de jeu, à travers cinq époques, avec une carte langage à jouer pour chaque problème. Un projet d'équipe au CNAM.",
-  "w9.p": "Un carnet d'entraînement que j'ai conçu et développé pour mon propre iPhone, avec des séances guidées, des courbes de progression dessinées en SVG et une synchronisation chiffrée de bout en bout.",
-  "m.h": "De l'écran au serveur.",
-  "m.sub": "L'essentiel de mon travail suit un même chemin. Continuez à défiler pour parcourir ses cinq étapes.",
-  "m.s2": "Bibliothèque",
-  "m.s3": "Analyse",
-  "m.s5": "Livraison",
-  "m1.h": "Des interfaces conçues avant d'être codées.",
-  "m1.p": "Je pars de la tâche que quelqu'un doit accomplir, je dessine le parcours, puis je le développe avec les dernières versions d'Angular, en TypeScript. Hiérarchie, retours visuels et accessibilité font partie du cahier des charges.",
-  "m1.t": "Angular, dernières versions · TypeScript · WCAG / RGAA",
-  "m2.h": "Des bibliothèques sur lesquelles d'autres développeurs s'appuient.",
-  "m2.p": "Une bibliothèque est une interface dont les utilisateurs sont des développeurs. Je conçois d'abord l'API, puis j'encapsule le système existant derrière un contrat stable, documenté et testé.",
-  "m3.h": "Des problèmes complexes, analysés avant d'écrire la moindre ligne.",
-  "m3.p": "Du développement back-end où la difficulté tient au problème lui-même. J'adapte et j'implémente du calcul scientifique, et j'ai écrit des <a href=\"https://github.com/iDevelopp/CodeCorrecteurs\">codes correcteurs d'erreurs</a> et un <a href=\"https://github.com/iDevelopp/CompilateurRAMMachine\">compilateur en C avec Lex et Yacc</a>.",
-  "m3.t": "C · Lex et Yacc · Java · Python",
-  "m4.h": "Une chaîne qui vérifie le travail d'abord.",
-  "m4.p": "Build, tests et analyse qualité tournent en CI à chaque push&nbsp;: une merge request arrive en revue déjà vérifiée. Je maintiens ces pipelines au même titre que le code qu'ils protègent.",
-  "m5.h": "Une livraison sans étape manuelle.",
-  "m5.p": "Une branche fusionnée devient d'elle-même un service en production. Le pipeline construit la version et la déploie sur un VPS Linux&nbsp;: livrer devient une routine, par petits morceaux.",
-  "j.h": "Neuf semaines dans un temple fondé en 746.",
-  "j.p": "Printemps 2026, Sagae, Japon. Avec Kagami Tatami, j'ai numérisé les Douze Généraux célestes du Jion-ji, <strong>des statues gardiennes du XIII<sup>e</sup>&nbsp;siècle, classées Bien culturel important.</strong> Photogrammétrie sur place, puis <strong>un musée virtuel conçu autour d'elles dans Unreal Engine&nbsp;5,</strong> visité en VR sur Meta Quest&nbsp;2.",
-  "j.statue": "Une statue gardienne numérisée, le bras levé, dans le musée virtuel, éclairée par en dessous d'une ligne de lumière chaude, des shoji derrière elle",
-  "j.cap": "L'un des Douze Généraux célestes, après numérisation et nettoyage.",
-  "j.gal": "Images du projet Jion-ji",
-  "j.hall": "Intérieur du musée virtuel : des statues numérisées sur des socles autour d'un escalier en colimaçon, sous un plafond perforé",
-  "j.hall.c": "Le musée virtuel, avec les statues numérisées autour d'un escalier en colimaçon.",
-  "j.up": "L'étage du musée virtuel, une rampe en laiton courbe menant à un autel avec trois figures",
-  "j.up.c": "L'étage, tel qu'un visiteur le voit dans le casque.",
-  "j.pav": "Rendu nocturne du pavillon circulaire du musée sur des colonnes de béton, sous la lune, un visiteur à l'entrée",
-  "j.pav.c": "Le pavillon vu de l'extérieur, la nuit.",
-  "j.site": "Une statue gardienne en bois peint avec un halo de flammes, à côté d'un ordinateur portable qui affiche son scan 3D dans Blender, dans le temple",
-  "j.site.c": "Sur place en mars 2026&nbsp;: la statue et son scan, à un mètre l'un de l'autre.",
-  "j.prev": "Image précédente",
-  "j.next": "Image suivante",
-  "j.partners": "Partenaires",
-  "j.tools": "Photogrammétrie · Blender · Unreal Engine 5 · Meta Quest 2",
-  "ai.h": "Je conçois mon outillage IA au lieu de me contenter de lui écrire des prompts.",
-  "ai.p": "Je travaille chaque jour avec des agents de code, surtout Claude Code. <strong>Je les pilote comme on m'a appris à concevoir un logiciel,</strong> des cas d'utilisation à la revue finale. <strong>J'écris mes propres skills</strong> pour que l'agent suive mes standards plutôt que ses réglages par défaut, et <strong>je fais tourner des modèles sur ma propre machine</strong> pour savoir ce qui se passe sous le capot.",
-  "ai.m": "Méthode",
-  "ai.m.d": "Je structure le travail par cas d'utilisation, j'écris la spécification, je définis les critères de test, puis je développe. Je relis moi-même le code et l'architecture d'ensemble. L'IA reste un outil&nbsp;: je prends les décisions et je construis avec elle, sans glisser vers le vibe coding.",
-  "ai.s": "Mes skills",
-  "ai.s.d": "Débogage par la cause racine avant de déclarer quoi que ce soit corrigé. Revue web selon l'OWASP, les WCAG, le RGAA et le RGPD. Critique d'interface fondée sur l'interaction homme-machine.",
-  "ai.a.d": "Hervi, mon propre assistant. Depuis Telegram sur mon téléphone, il confie les petites tâches à un modèle local sur mon Mac, le code à OpenCode, qui compile et teste dans un conteneur Docker, et le travail plus difficile à Claude Code. Un coffre Obsidian leur sert de mémoire commune.",
-  "ai.l": "Modèles locaux",
-  "ai.l.d": "Qwen 3.8 (27B) dans LM Studio, sur un MacBook Pro M1 Max avec 32&nbsp;Go. Qwen-Image pour les images, branché à LM Studio via un serveur MCP.",
-  "ai.so": "Son",
-  "ai.so.d": "La musique de la visite virtuelle du Jion-ji, générée avec ElevenLabs à partir de prompts écrits scène par scène.",
-  "sky.h": "La nuit venue, je pointe un télescope vers le ciel.",
-  "sky.p": "Depuis 43°N 6°E, près de Toulon, avec un eVscope&nbsp;2. <strong>Chaque image ici représente quelques minutes de poses empilées.</strong> Plus on attend, plus le signal émerge du bruit.",
-  "sky.m42": "La nébuleuse d'Orion vue au télescope : un nuage de gaz rose et rouge autour d'un amas d'étoiles brillantes",
-  "sky.m42.c": "M42, nébuleuse d'Orion · 1<sup>er</sup>&nbsp;avril 2025",
-  "sky.exp": "Pose",
-  "sky.gal": "Autres observations",
-  "sky.m51": "La galaxie du Tourbillon, une spirale vue de face avec une petite compagne",
-  "sky.m51.c": "M51, galaxie du Tourbillon · 4&nbsp;min",
-  "sky.m81": "La galaxie de Bode, une spirale au noyau brillant vue de biais",
-  "sky.m81.c": "M81, galaxie de Bode · 3&nbsp;min",
-  "sky.m57": "La nébuleuse de l'Anneau, un petit anneau brillant dans un champ d'étoiles",
-  "sky.m57.c": "M57, nébuleuse de l'Anneau · 3&nbsp;min",
-  "sky.moon": "La Lune gibbeuse, ses mers sombres bien visibles",
-  "sky.moon.c": "La Lune · 6&nbsp;mai 2025",
-  "sky.prev": "Observation précédente",
-  "sky.next": "Observation suivante",
-  "sky.more": "Je photographie aussi en argentique et je réalise des maquettes d'architecture.",
-  "sky.gallery": "Voir la galerie",
-  "sp.h": "Fiche technique",
-  "sp.i.d": "Angular (dernières versions), TypeScript, Leaflet, Jetpack Compose",
-  "sp.b": "Bibliothèques et back-end",
-  "sp.b.d": "Java avec Spring Boot et Quarkus, Kotlin, Python avec FastAPI, PHP, C et C++, Node.js",
-  "sp.d": "Données",
-  "sp.d.d": "PostgreSQL, MariaDB, Supabase, MySQL Workbench. Modélisation des données avec Merise.",
-  "sp.se": "Génie logiciel",
-  "sp.se.d": "Cas d'utilisation, spécifications fonctionnelles, architecture logicielle. UML avec PlantUML et draw.io. Développement piloté par les tests, Scrum.",
-  "sp.q": "Qualité et livraison",
-  "sp.ai": "IA",
-  "sp.ai.d": "Claude Code avec des skills sur mesure, LM Studio, Qwen 3.8, Qwen-Image, serveurs MCP",
-  "sp.3d": "3D et XR",
-  "sp.3d.d": "Blender et son scripting Python, Unreal Engine 5, Unity, Twinmotion, photogrammétrie",
-  "sp.em": "Embarqué et robotique",
-  "sp.em.d": "ESP32, Arduino, Raspberry Pi, MQTT. Initiation à ROS2 et Gazebo.",
-  "sp.ed": "Formation",
-  "sp.ed.d": "Diplôme d'ingénieur en informatique, CNAM, habilité par la CTI, en alternance, de 2024 à 2027. Projet de fin d'études sur les interfaces homme-machine, en cours.",
-  "sp.br": "Entreprise et recherche",
-  "sp.br.d": "Cours de méthodologie de la recherche scientifique, d'entrepreneuriat, de management et marketing, et de stratégie d'entreprise.",
-  "sp.c": "Certificats",
-  "sp.c.d": "Elements of AI&nbsp;: Introduction to AI et Building AI, Université d'Helsinki. Les Entrep' 2021.",
-  "sp.l": "Langues",
-  "sp.l.d": "Français, langue maternelle. Anglais, TOEIC. Japonais, en apprentissage.",
-  "sp.av": "Disponibilité",
-  "sp.av.d": "Dès 2027, pour un VIE, une thèse CIFRE ou un&nbsp;CDI",
-  "c.h": "Disponible en&nbsp;2027.<br>Parlons-en.",
-  "c.for": "Je recherche un VIE, une thèse CIFRE ou un&nbsp;CDI.",
-  "c.mail": "M'envoyer un e-mail",
-  "c.cv": "CV sur demande."
+  var L = {
+  "fr": {
+    "_title": "Portfolio Ivan Cros",
+    "_desc": "Ivan Cros, ingénieur logiciel de l'interface au serveur : Angular, bibliothèques Java, CI/CD et IA locale. Disponible en 2027 pour un VIE, une thèse CIFRE ou un CDI.",
+    "skip": "Aller au contenu",
+    "bar.chapter": "Chapitre : ",
+    "bar.nav": "Chapitres",
+    "nav.top": "Aperçu",
+    "nav.work": "Projets",
+    "nav.method": "Méthode",
+    "nav.japan": "Japon",
+    "nav.ai": "IA",
+    "nav.sky": "Ciel",
+    "nav.specs": "Fiche technique",
+    "ch.top": "Aperçu",
+    "ch.work": "Projets",
+    "ch.method": "Méthode",
+    "ch.japan": "Japon",
+    "ch.ai": "IA",
+    "ch.sky": "Ciel",
+    "ch.specs": "Fiche technique",
+    "ch.contact": "Contact",
+    "intro.role": "<strong>Ingénieur logiciel,</strong> de l'interface au serveur.",
+    "intro.vie": "Disponible en 2027 pour un VIE, une thèse CIFRE ou un&nbsp;CDI",
+    "intro.cta": "Me contacter",
+    "intro.alt": "Ivan Cros se photographiant dans le rétroviseur d'un camion, le visage caché derrière un appareil argentique",
+    "intro.cap": "Autoportrait, sur pellicule.",
+    "intro.claim": "Je conçois l'interface, je développe la bibliothèque derrière elle et je mets en place la chaîne qui la livre.",
+    "intro.sub": "Élève ingénieur en dernière année au CNAM, concepteur logiciel depuis 2024.",
+    "facts.label": "En bref",
+    "f.av": "Disponible",
+    "f.av.d": "Dès 2027&nbsp;: VIE, thèse CIFRE ou CDI",
+    "f.lang": "Langues",
+    "f.lang.d": "Français, anglais",
+    "f.abroad": "À l'étranger",
+    "f.abroad.d": "Neuf semaines au Japon, 2026",
+    "f.deg": "Diplôme",
+    "f.deg.d": "Diplôme d'ingénieur, CNAM, 2027",
+    "work.h": "Projets choisis",
+    "w1.h": "Conception logicielle, en alternance",
+    "w1.p": "Je conçois et développe des logiciels du premier cas d'utilisation à la mise en production&nbsp;: bibliothèques et wrappers Java avec graphisme et visualisation, interfaces Angular et Node.js. Je rédige la documentation technique et les tests unitaires, et je livre via des pipelines CI/CD avec contrôles qualité.",
+    "w.since": "Depuis 2024",
+    "w2.h": "Projet de fin d'études&nbsp;: interface homme-machine",
+    "w2.p": "Comment rendre des algorithmes complexes simples à utiliser&nbsp;? Je conçois et j'intègre une interface qui les transforme en actions visuelles claires, en gardant des données conformes et un travail efficace.",
+    "w2.t": "En cours",
+    "w3.p": "Un site qui présente des produits japonais au marché français, avec visualisation 3D. Un projet industriel au CNAM, avec La Méduse Violette.",
+    "w.since2": "Depuis 2024",
+    "w4.h": "Classifieur de formes",
+    "w4.p": "Reconnaît six formes malgré le bruit, en utilisant l'entropie et la divergence de Kullback-Leibler pour mesurer et optimiser sa robustesse. Python et NumPy.",
+    "w5.h": "SWARMz, avec Naval Group",
+    "w5.p": "Une première expérience de ROS2 et Gazebo, sur une simulation d'essaim de drones. Un projet de l'Université de Toulon avec Naval Group et TVT Innovation.",
+    "w6.p": "Une application Android pour les décisions de groupe. Chacun vote, et le groupe choisit l'algorithme qui dépouille les bulletins. Jetpack Compose et Quarkus.",
+    "w7.p": "Une landing page et le design system qui la porte.",
+    "w8.p": "L'histoire des langages de programmation sous forme de jeu, à travers cinq époques, avec une carte langage à jouer pour chaque problème. Un projet d'équipe au CNAM.",
+    "w9.p": "Un carnet d'entraînement que j'ai conçu et développé pour mon propre iPhone, avec des séances guidées, des courbes de progression dessinées en SVG et une synchronisation chiffrée de bout en bout.",
+    "m.h": "De l'écran au serveur.",
+    "m.sub": "L'essentiel de mon travail suit un même chemin. Continuez à défiler pour parcourir ses cinq étapes.",
+    "m.s2": "Bibliothèque",
+    "m.s3": "Analyse",
+    "m.s5": "Livraison",
+    "m1.h": "Des interfaces conçues avant d'être codées.",
+    "m1.p": "Je pars de la tâche que quelqu'un doit accomplir, je dessine le parcours, puis je le développe avec les dernières versions d'Angular, en TypeScript. Hiérarchie, retours visuels et accessibilité font partie du cahier des charges.",
+    "m1.t": "Angular, dernières versions · TypeScript · WCAG / RGAA",
+    "m2.h": "Des bibliothèques sur lesquelles d'autres développeurs s'appuient.",
+    "m2.p": "Une bibliothèque est une interface dont les utilisateurs sont des développeurs. Je conçois d'abord l'API, puis j'encapsule le système existant derrière un contrat stable, documenté et testé.",
+    "m3.h": "Des problèmes complexes, analysés avant d'écrire la moindre ligne.",
+    "m3.p": "Du développement back-end où la difficulté tient au problème lui-même. J'adapte et j'implémente du calcul scientifique, et j'ai écrit des <a href=\"https://github.com/iDevelopp/CodeCorrecteurs\">codes correcteurs d'erreurs</a> et un <a href=\"https://github.com/iDevelopp/CompilateurRAMMachine\">compilateur en C avec Lex et Yacc</a>.",
+    "m3.t": "C · Lex et Yacc · Java · Python",
+    "m4.h": "Une chaîne qui vérifie le travail d'abord.",
+    "m4.p": "Build, tests et analyse qualité tournent en CI à chaque push&nbsp;: une merge request arrive en revue déjà vérifiée. Je maintiens ces pipelines au même titre que le code qu'ils protègent.",
+    "m5.h": "Une livraison sans étape manuelle.",
+    "m5.p": "Une branche fusionnée devient d'elle-même un service en production. Le pipeline construit la version et la déploie sur un VPS Linux&nbsp;: livrer devient une routine, par petits morceaux.",
+    "j.h": "Neuf semaines dans un temple fondé en 746.",
+    "j.p": "Printemps 2026, Sagae, Japon. Avec Kagami Tatami, j'ai numérisé les Douze Généraux célestes du Jion-ji, <strong>des statues gardiennes du XIII<sup>e</sup>&nbsp;siècle, classées Bien culturel important.</strong> Photogrammétrie sur place, puis <strong>un musée virtuel conçu autour d'elles dans Unreal Engine&nbsp;5,</strong> visité en VR sur Meta Quest&nbsp;2.",
+    "j.statue": "Une statue gardienne numérisée, le bras levé, dans le musée virtuel, éclairée par en dessous d'une ligne de lumière chaude, des shoji derrière elle",
+    "j.cap": "L'un des Douze Généraux célestes, après numérisation et nettoyage.",
+    "j.gal": "Images du projet Jion-ji",
+    "j.hall": "Intérieur du musée virtuel : des statues numérisées sur des socles autour d'un escalier en colimaçon, sous un plafond perforé",
+    "j.hall.c": "Le musée virtuel, avec les statues numérisées autour d'un escalier en colimaçon.",
+    "j.up": "L'étage du musée virtuel, une rampe en laiton courbe menant à un autel avec trois figures",
+    "j.up.c": "L'étage, tel qu'un visiteur le voit dans le casque.",
+    "j.pav": "Rendu nocturne du pavillon circulaire du musée sur des colonnes de béton, sous la lune, un visiteur à l'entrée",
+    "j.pav.c": "Le pavillon vu de l'extérieur, la nuit.",
+    "j.site": "Une statue gardienne en bois peint avec un halo de flammes, à côté d'un ordinateur portable qui affiche son scan 3D dans Blender, dans le temple",
+    "j.site.c": "Sur place en mars 2026&nbsp;: la statue et son scan, à un mètre l'un de l'autre.",
+    "j.prev": "Image précédente",
+    "j.next": "Image suivante",
+    "j.partners": "Partenaires",
+    "j.tools": "Photogrammétrie · Blender · Unreal Engine 5 · Meta Quest 2",
+    "ai.h": "Je conçois mon outillage IA au lieu de me contenter de lui écrire des prompts.",
+    "ai.p": "Je travaille chaque jour avec des agents de code, surtout Claude Code. <strong>Je les pilote comme on m'a appris à concevoir un logiciel,</strong> des cas d'utilisation à la revue finale. <strong>J'écris mes propres skills</strong> pour que l'agent suive mes standards plutôt que ses réglages par défaut, et <strong>je fais tourner des modèles sur ma propre machine</strong> pour savoir ce qui se passe sous le capot.",
+    "ai.m": "Méthode",
+    "ai.m.d": "Je structure le travail par cas d'utilisation, j'écris la spécification, je définis les critères de test, puis je développe. Je relis moi-même le code et l'architecture d'ensemble. L'IA reste un outil&nbsp;: je prends les décisions et je construis avec elle, sans glisser vers le vibe coding.",
+    "ai.s": "Mes skills",
+    "ai.s.d": "Débogage par la cause racine avant de déclarer quoi que ce soit corrigé. Revue web selon l'OWASP, les WCAG, le RGAA et le RGPD. Critique d'interface fondée sur l'interaction homme-machine.",
+    "ai.a.d": "Hervi, mon propre assistant. Depuis Telegram sur mon téléphone, il confie les petites tâches à un modèle local sur mon Mac, le code à OpenCode, qui compile et teste dans un conteneur Docker, et le travail plus difficile à Claude Code. Un coffre Obsidian leur sert de mémoire commune.",
+    "ai.l": "Modèles locaux",
+    "ai.l.d": "Qwen 3.8 (27B) dans LM Studio, sur un MacBook Pro M1 Max avec 32&nbsp;Go. Qwen-Image pour les images, branché à LM Studio via un serveur MCP.",
+    "ai.so": "Son",
+    "ai.so.d": "La musique de la visite virtuelle du Jion-ji, générée avec ElevenLabs à partir de prompts écrits scène par scène.",
+    "sky.h": "La nuit venue, je pointe un télescope vers le ciel.",
+    "sky.p": "Depuis 43°N 6°E, près de Toulon, avec un eVscope&nbsp;2. <strong>Chaque image ici représente quelques minutes de poses empilées.</strong> Plus on attend, plus le signal émerge du bruit.",
+    "sky.m42": "La nébuleuse d'Orion vue au télescope : un nuage de gaz rose et rouge autour d'un amas d'étoiles brillantes",
+    "sky.m42.c": "M42, nébuleuse d'Orion · 1<sup>er</sup>&nbsp;avril 2025",
+    "sky.exp": "Pose",
+    "sky.gal": "Autres observations",
+    "sky.m51": "La galaxie du Tourbillon, une spirale vue de face avec une petite compagne",
+    "sky.m51.c": "M51, galaxie du Tourbillon · 4&nbsp;min",
+    "sky.m81": "La galaxie de Bode, une spirale au noyau brillant vue de biais",
+    "sky.m81.c": "M81, galaxie de Bode · 3&nbsp;min",
+    "sky.m57": "La nébuleuse de l'Anneau, un petit anneau brillant dans un champ d'étoiles",
+    "sky.m57.c": "M57, nébuleuse de l'Anneau · 3&nbsp;min",
+    "sky.moon": "La Lune gibbeuse, ses mers sombres bien visibles",
+    "sky.moon.c": "La Lune · 6&nbsp;mai 2025",
+    "sky.prev": "Observation précédente",
+    "sky.next": "Observation suivante",
+    "sky.more": "Je photographie aussi en argentique et je réalise des maquettes d'architecture.",
+    "sky.gallery": "Voir la galerie",
+    "sp.h": "Fiche technique",
+    "sp.i.d": "Angular (dernières versions), TypeScript, Leaflet, Jetpack Compose",
+    "sp.b": "Bibliothèques et back-end",
+    "sp.b.d": "Java avec Spring Boot et Quarkus, Kotlin, Python avec FastAPI, PHP, C et C++, Node.js",
+    "sp.d": "Données",
+    "sp.d.d": "PostgreSQL, MariaDB, Supabase, MySQL Workbench. Modélisation des données avec Merise.",
+    "sp.se": "Génie logiciel",
+    "sp.se.d": "Cas d'utilisation, spécifications fonctionnelles, architecture logicielle. UML avec PlantUML et draw.io. Développement piloté par les tests, Scrum.",
+    "sp.q": "Qualité et livraison",
+    "sp.ai": "IA",
+    "sp.ai.d": "Claude Code avec des skills sur mesure, LM Studio, Qwen 3.8, Qwen-Image, serveurs MCP",
+    "sp.3d": "3D et XR",
+    "sp.3d.d": "Blender et son scripting Python, Unreal Engine 5, Unity, Twinmotion, photogrammétrie",
+    "sp.em": "Embarqué et robotique",
+    "sp.em.d": "ESP32, Arduino, Raspberry Pi, MQTT. Initiation à ROS2 et Gazebo.",
+    "sp.ed": "Formation",
+    "sp.ed.d": "Diplôme d'ingénieur en informatique, CNAM, habilité par la CTI, en alternance, de 2024 à 2027. Projet de fin d'études sur les interfaces homme-machine, en cours.",
+    "sp.br": "Entreprise et recherche",
+    "sp.br.d": "Cours de méthodologie de la recherche scientifique, d'entrepreneuriat, de management et marketing, et de stratégie d'entreprise.",
+    "sp.c": "Certificats",
+    "sp.c.d": "Elements of AI&nbsp;: Introduction to AI et Building AI, Université d'Helsinki. Les Entrep' 2021.",
+    "sp.l": "Langues",
+    "sp.l.d": "Français, langue maternelle. Anglais, TOEIC.",
+    "sp.av": "Disponibilité",
+    "sp.av.d": "Dès 2027, pour un VIE, une thèse CIFRE ou un&nbsp;CDI",
+    "c.h": "Disponible en&nbsp;2027.<br>Parlons-en.",
+    "c.for": "Je recherche un VIE, une thèse CIFRE ou un&nbsp;CDI.",
+    "c.mail": "M'envoyer un e-mail",
+    "c.cv": "CV sur demande."
+  },
+  "ja": {
+    "_title": "Ivan Cros ポートフォリオ",
+    "_desc": "Ivan Cros、インターフェースからサーバーまでを手がけるソフトウェアエンジニア。Angular、Javaライブラリ、CI/CD、ローカルAI。2027年から、VIE、CIFRE博士課程、または正社員のポジションを探しています。",
+    "skip": "本文へスキップ",
+    "bar.chapter": "章：",
+    "bar.nav": "章",
+    "nav.top": "概要",
+    "nav.work": "実績",
+    "nav.method": "手法",
+    "nav.japan": "日本",
+    "nav.ai": "AI",
+    "nav.sky": "星空",
+    "nav.specs": "スキル",
+    "nav.contact": "連絡先",
+    "ch.top": "概要",
+    "ch.work": "実績",
+    "ch.method": "手法",
+    "ch.japan": "日本",
+    "ch.ai": "AI",
+    "ch.sky": "星空",
+    "ch.specs": "スキル",
+    "ch.contact": "連絡先",
+    "intro.role": "<strong class=\"nw\">ソフトウェアエンジニア。</strong><br><span class=\"nw\">インターフェースから</span><span class=\"nw\">サーバーまで。</span>",
+    "intro.vie": "2027年から、VIE、CIFRE博士課程、または正社員として勤務可能です",
+    "intro.cta": "お問い合わせ",
+    "intro.alt": "トラックのミラーに映る自分を撮影するIvan Cros。顔はフィルムカメラに隠れている",
+    "intro.cap": "セルフポートレート。フィルムで撮影。",
+    "intro.claim": "インターフェースを設計し、その裏で動くライブラリを開発し、それを届けるパイプラインまで構築します。",
+    "intro.sub": "CNAM工学課程の最終学年。2024年からソフトウェア設計者として働いています。",
+    "facts.label": "概要",
+    "f.av": "勤務開始",
+    "f.av.d": "2027年から：VIE（フランスの海外派遣制度）、CIFRE博士課程（企業連携型）、または正社員",
+    "f.lang": "言語",
+    "f.lang.d": "フランス語、英語",
+    "f.abroad": "海外経験",
+    "f.abroad.d": "日本に9週間滞在（2026年）",
+    "f.deg": "学位",
+    "f.deg.d": "工学修士（Diplôme d'ingénieur）、CNAM、2027年",
+    "work.h": "主な実績",
+    "w1.h": "ソフトウェア設計（学業と並行した企業勤務）",
+    "w1.p": "最初のユースケースからリリースまで、ソフトウェアを設計・開発しています。グラフィックや可視化を備えたJavaライブラリとラッパー、AngularとNode.jsのインターフェース。技術文書と単体テストを書き、品質チェック付きのCI/CDパイプラインでリリースします。",
+    "w.since": "2024年〜現在",
+    "w2.h": "卒業プロジェクト：ヒューマンマシンインターフェース",
+    "w2.p": "複雑なアルゴリズムを、どうすれば簡単に使えるようにできるか。データの適合性と作業の効率を保ちながら、アルゴリズムを分かりやすい視覚的な操作に変えるインターフェースを設計・統合しています。",
+    "w2.t": "進行中",
+    "w3.p": "日本の製品をフランス市場に紹介する、3D表示付きのウェブサイト。La Méduse Violetteと共同で行ったCNAMの産学プロジェクトです。",
+    "w.since2": "2024年〜現在",
+    "w4.h": "図形分類器",
+    "w4.p": "ノイズの中で6種類の図形を認識します。エントロピーとカルバック・ライブラー情報量を使って、頑健性を測定し最適化しました。PythonとNumPy。",
+    "w5.h": "SWARMz（Naval Groupと共同）",
+    "w5.p": "ドローン群のシミュレーションで、初めてROS2とGazeboに触れました。Naval GroupおよびTVT Innovationと連携した、トゥーロン大学のプロジェクトです。",
+    "w6.p": "グループで物事を決めるためのAndroidアプリ。全員が投票し、どのアルゴリズムで集計するかもグループが選びます。Jetpack ComposeとQuarkus。",
+    "w7.p": "ランディングページと、それを支えるデザインシステム。",
+    "w8.p": "プログラミング言語の歴史をゲームにしました。5つの時代を巡り、問題ごとに言語カードを出して解いていきます。CNAMでのチームプロジェクト。",
+    "w9.p": "自分のiPhone用に設計・開発したトレーニング記録アプリ。ガイド付きセッション、SVGで描く進捗グラフ、エンドツーエンド暗号化による同期を備えています。",
+    "m.h": "<span class=\"nw\">画面から</span><span class=\"nw\">サーバーまで。</span>",
+    "m.sub": "私の仕事の多くは、ひとつの流れの上にあります。スクロールして、その5つの段階をたどってください。",
+    "m.s1": "インターフェース",
+    "m.s2": "ライブラリ",
+    "m.s3": "分析",
+    "m.s4": "パイプライン",
+    "m.s5": "デリバリー",
+    "m1.h": "コードを書く前に設計するインターフェース。",
+    "m1.p": "誰かが達成すべきタスクから出発し、流れを整理してから、最新バージョンのAngularとTypeScriptで実装します。情報の階層、フィードバック、アクセシビリティは仕様の一部です。",
+    "m1.t": "Angular（最新バージョン）· TypeScript · WCAG / RGAA",
+    "m2.h": "他の開発者が土台にするライブラリ。",
+    "m2.p": "ライブラリとは、利用者が開発者であるインターフェースです。まずAPIを設計し、既存のシステムを、安定していて文書化・テストされた契約の背後に包み込みます。",
+    "m3.h": "コードを書く前に、複雑な問題を分析する。",
+    "m3.p": "難しさが問題そのものにあるバックエンド開発。科学計算を応用・実装し、<a href=\"https://github.com/iDevelopp/CodeCorrecteurs\">誤り訂正符号</a>や、<a href=\"https://github.com/iDevelopp/CompilateurRAMMachine\">LexとYaccを使ったCのコンパイラ</a>を書いてきました。",
+    "m3.t": "C · Lex / Yacc · Java · Python",
+    "m4.h": "まず検証してから進むパイプライン。",
+    "m4.p": "プッシュのたびにCIでビルド、テスト、品質分析が走るので、マージリクエストはレビューの時点ですでに検証済みです。これらのパイプラインも、守っているコードと一緒に保守しています。",
+    "m5.h": "手作業のないデリバリー。",
+    "m5.p": "マージされたブランチは、そのまま稼働中のサービスになります。パイプラインがリリースをビルドしてLinux VPSにデプロイするので、リリースは小さな単位で行う日常の作業です。",
+    "j.h": "西暦746年創建の寺で過ごした9週間。",
+    "j.p": "2026年春、山形県寒河江市。Kagami Tatamiとともに、慈恩寺の十二神将をデジタル化しました。<strong>13世紀の守護神像で、国の重要文化財です。</strong>現地でフォトグラメトリーを行い、<strong>像を中心に設計したバーチャル美術館をUnreal Engine 5で制作しました。</strong>Meta Quest 2を使ってVRで見学できます。",
+    "j.statue": "バーチャル美術館の中で腕を振り上げる、スキャンされた守護神像。足元から暖かい光に照らされ、背後には障子",
+    "j.cap": "十二神将の一体。スキャンと修正を終えた状態。",
+    "j.gal": "慈恩寺プロジェクトの画像",
+    "j.hall": "バーチャル美術館の内部。螺旋階段を囲む台座にスキャンした像が並び、天井には穴あきパネル",
+    "j.hall.c": "バーチャル美術館。スキャンした像が螺旋階段を囲んでいます。",
+    "j.up": "バーチャル美術館の上階。湾曲した真鍮の手すりが、三体の像を祀る祭壇へと続く",
+    "j.up.c": "ヘッドセットで見た上階の様子。",
+    "j.pav": "月夜の、コンクリートの柱の上に立つ円形の美術館パビリオンのレンダリング。入口に訪問者が一人",
+    "j.pav.c": "夜のパビリオン外観。",
+    "j.site": "炎の光背を持つ彩色木造の守護神像と、その3DスキャンをBlenderで表示するノートパソコン。寺の中で",
+    "j.site.c": "2026年3月の現地。像とそのスキャンが、わずか1メートルの距離に。",
+    "j.prev": "前の画像",
+    "j.next": "次の画像",
+    "j.partners": "パートナー",
+    "j.tools": "フォトグラメトリー · Blender · Unreal Engine 5 · Meta Quest 2",
+    "ai.h": "AIにプロンプトを書くだけでなく、AIツールそのものを設計しています。",
+    "ai.p": "毎日コーディングエージェントを使っています。主にClaude Codeです。<strong>エージェントは、ソフトウェア工学で学んだやり方で動かします。</strong>ユースケースから最終レビューまで。<strong>独自のスキルを書き、</strong>エージェントが既定の動作ではなく私の基準に従うようにしています。そして<strong>自分のマシンでモデルを動かし、</strong>内部で何が起きているのかを理解しています。",
+    "ai.m": "手法",
+    "ai.m.d": "ユースケースごとに作業を構成し、仕様を書き、テスト基準を定めてから開発します。コードと全体のアーキテクチャは自分でレビューします。AIはあくまで道具です。判断するのは私で、AIとともに作りますが、バイブコーディングには流されません。",
+    "ai.s": "自作スキル",
+    "ai.s.d": "修正完了と言う前に根本原因を突き止めるデバッグ。OWASP、WCAG、RGAA、GDPRに基づくウェブレビュー。ヒューマンコンピュータインタラクションに基づくインターフェース評価。",
+    "ai.a": "エージェント",
+    "ai.a.d": "自作アシスタントのHervi。スマートフォンのTelegramから、小さなタスクはMac上のローカルモデルへ、コードはDockerコンテナ内でビルドとテストを行うOpenCodeへ、難しい作業はClaude Codeへと振り分けます。共有メモリはObsidianのVaultです。",
+    "ai.l": "ローカルモデル",
+    "ai.l.d": "Qwen 3.8（27B）をLM Studioで、32 GBのMacBook Pro M1 Max上で実行しています。画像にはQwen-Imageを使い、MCPサーバー経由でLM Studioに接続しています。",
+    "ai.so": "サウンド",
+    "ai.so.d": "慈恩寺バーチャル見学の音楽は、シーンごとに書いたプロンプトからElevenLabsで生成しました。",
+    "sky.h": "夜は、望遠鏡を空に向けています。",
+    "sky.p": "トゥーロン近郊、北緯43度・東経6度から、eVscope 2で観測しています。<strong>ここにある画像はどれも、数分間の露光を重ね合わせたものです。</strong>待てば待つほど、信号がノイズの中から浮かび上がってきます。",
+    "sky.m42": "望遠鏡で見たオリオン大星雲。明るい星団を囲むピンクと赤のガス雲",
+    "sky.m42.c": "M42 オリオン大星雲 · 2025年4月1日",
+    "sky.exp": "露光",
+    "sky.gal": "その他の観測",
+    "sky.m51": "子持ち銀河。正面から見た渦巻銀河と、小さな伴銀河",
+    "sky.m51.c": "M51 子持ち銀河 · 4分",
+    "sky.m81": "ボーデの銀河。明るい中心核を持つ渦巻銀河を斜めから見たところ",
+    "sky.m81.c": "M81 ボーデの銀河 · 3分",
+    "sky.m57": "環状星雲。星々の中に浮かぶ、小さく明るいリング",
+    "sky.m57.c": "M57 環状星雲 · 3分",
+    "sky.moon": "満月に近い月。暗い「海」がはっきりと見える",
+    "sky.moon.c": "月 · 2025年5月6日",
+    "sky.prev": "前の観測",
+    "sky.next": "次の観測",
+    "sky.more": "フィルム写真の撮影や、建築模型の制作もしています。",
+    "sky.gallery": "ギャラリーを見る",
+    "sp.h": "スキル一覧",
+    "sp.i": "インターフェース",
+    "sp.i.d": "Angular（最新バージョン）、TypeScript、Leaflet、Jetpack Compose",
+    "sp.b": "ライブラリとバックエンド",
+    "sp.b.d": "Java（Spring Boot、Quarkus）、Kotlin、Python（FastAPI）、PHP、C、C++、Node.js",
+    "sp.d": "データ",
+    "sp.d.d": "PostgreSQL、MariaDB、Supabase、MySQL Workbench。Meriseによるデータモデリング。",
+    "sp.se": "ソフトウェア工学",
+    "sp.se.d": "ユースケース、機能仕様、ソフトウェアアーキテクチャ。PlantUMLとdraw.ioによるUML。テスト駆動開発、スクラム。",
+    "sp.q": "品質とデリバリー",
+    "sp.ai": "AI",
+    "sp.ai.d": "独自スキルを組み込んだClaude Code、LM Studio、Qwen 3.8、Qwen-Image、MCPサーバー",
+    "sp.3d": "3DとXR",
+    "sp.3d.d": "BlenderとそのPythonスクリプト、Unreal Engine 5、Unity、Twinmotion、フォトグラメトリー",
+    "sp.em": "組み込みとロボティクス",
+    "sp.em.d": "ESP32、Arduino、Raspberry Pi、MQTT。ROS2とGazeboの基礎。",
+    "sp.ed": "学歴",
+    "sp.ed.d": "CNAM 情報工学 工学修士（CTI認定）、学業と企業勤務を並行、2024年〜2027年。ヒューマンマシンインターフェースに関する卒業プロジェクトに取り組み中。",
+    "sp.br": "ビジネスと研究",
+    "sp.br.d": "科学研究の方法論、起業、マネジメントとマーケティング、経営戦略の講義を受講。",
+    "sp.c": "修了証",
+    "sp.c.d": "Elements of AI：Introduction to AI、Building AI（ヘルシンキ大学）。Les Entrep' 2021。",
+    "sp.l": "言語",
+    "sp.l.d": "フランス語（母語）。英語（TOEIC）。",
+    "sp.av": "勤務開始",
+    "sp.av.d": "2027年から。VIE、CIFRE博士課程、または正社員",
+    "c.h": "2027年から勤務可能です。<br>お気軽にご連絡ください。",
+    "c.for": "VIE、CIFRE博士課程、または正社員のポジションを探しています。",
+    "c.mail": "メールを送る",
+    "c.cv": "履歴書はご請求に応じてお送りします。",
+    "foot": "Ivan Cros、フランス・トゥーロン"
+  }
 };
+  var LANGS = ['en', 'fr', 'ja'];
+  var GROUP = { en: 'Language', fr: 'Langue', ja: '言語' };
   var d = document, root = d.documentElement, KEY = 'lang';
-  function all(s) { return Array.prototype.slice.call(d.querySelectorAll(s)); }
+  function all(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
   var texts = all('[data-i18n]').map(function (el) { return { el: el, key: el.getAttribute('data-i18n'), en: el.innerHTML }; });
   var attrs = [];
   all('[data-i18n-attr]').forEach(function (el) {
@@ -850,22 +1018,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
     });
   });
   var meta = d.querySelector('meta[name="description"]');
-  var en = { title: d.title, desc: meta ? meta.content : '' };
-  var btn = d.querySelector('.lang');
+  var en = { _title: d.title, _desc: meta ? meta.content : '' };
+  var group = d.querySelector('.lang');
   var current = 'en';
 
+  function pick(dict, key, fallback) { return dict && dict[key] != null ? dict[key] : fallback; }
+
   function apply(lang) {
-    var fr = lang === 'fr';
-    current = fr ? 'fr' : 'en';
-    texts.forEach(function (t) { var v = fr ? FR[t.key] : t.en; if (v != null) { t.el.innerHTML = v; } });
-    attrs.forEach(function (a) { var v = fr ? FR[a.key] : a.en; if (v != null) { a.el.setAttribute(a.name, v); } });
-    d.title = fr && FR._title ? FR._title : en.title;
-    if (meta) { meta.content = fr && FR._desc ? FR._desc : en.desc; }
+    current = LANGS.indexOf(lang) > -1 ? lang : 'en';
+    var dict = L[current];
+    texts.forEach(function (t) { t.el.innerHTML = pick(dict, t.key, t.en); });
+    attrs.forEach(function (a) { if (a.en != null) { a.el.setAttribute(a.name, pick(dict, a.key, a.en)); } });
+    d.title = pick(dict, '_title', en._title);
+    if (meta) { meta.content = pick(dict, '_desc', en._desc); }
     root.lang = current;
-    if (btn) {
-      btn.setAttribute('aria-label', fr ? 'Switch to English' : 'Passer en français');
-      btn.setAttribute('lang', fr ? 'en' : 'fr');
-      all('.lang [data-l]').forEach(function (s) { s.classList.toggle('on', s.getAttribute('data-l') === current); });
+    if (group) {
+      group.setAttribute('aria-label', GROUP[current]);
+      all('button[data-l]', group).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === current)); });
     }
     var ev;
     try { ev = new CustomEvent('langchange', { detail: current }); } catch (err) { ev = d.createEvent('CustomEvent'); ev.initCustomEvent('langchange', false, false, current); }
@@ -874,14 +1043,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
 
   var saved = null;
   try { saved = window.localStorage.getItem(KEY); } catch (err) { /* storage blocked: fall back to the browser language */ }
-  var start = saved === 'fr' || saved === 'en' ? saved : (/^fr\b/i.test(navigator.language || '') ? 'fr' : 'en');
-  apply(start);
+  var nav = (navigator.language || '').slice(0, 2).toLowerCase();
+  apply(LANGS.indexOf(saved) > -1 ? saved : (LANGS.indexOf(nav) > -1 ? nav : 'en'));
 
-  if (btn) {
-    btn.hidden = false;
-    btn.addEventListener('click', function () {
-      apply(current === 'fr' ? 'en' : 'fr');
-      try { window.localStorage.setItem(KEY, current); } catch (err) { /* not remembered, still switched */ }
+  if (group) {
+    group.hidden = false;
+    all('button[data-l]', group).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var lang = b.getAttribute('data-l');
+        if (lang === current) { return; }
+        apply(lang);
+        try { window.localStorage.setItem(KEY, current); } catch (err) { /* not remembered, still switched */ }
+      });
     });
   }
 })();
@@ -906,7 +1079,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   /* The claim lights up word by word. */
   var words = [];
   function splitClaim() {
-    claim.innerHTML = claim.textContent.trim().split(/\s+/).map(function (w) { return '<span>' + w + '</span>'; }).join(' ');
+    var text = claim.textContent.trim(), parts, sep = ' ';
+    if (root.lang === 'ja') {
+      sep = '';
+      parts = window.Intl && Intl.Segmenter ? Array.from(new Intl.Segmenter('ja', { granularity: 'word' }).segment(text), function (s) { return s.segment; }) : text.split('');
+    } else {
+      parts = text.split(/\s+/);
+    }
+    claim.innerHTML = parts.map(function (w) { return '<span>' + w + '</span>'; }).join(sep);
     words = $$('span', claim);
   }
   splitClaim();
