@@ -243,21 +243,19 @@ html:lang(ja) .claim span{display:inline-block}
 .rows{margin-top:clamp(40px,7vh,80px);border-top:1px solid var(--hair)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:6px 24px;padding:22px 0;border-bottom:1px solid var(--hair);text-decoration:none;transition:opacity .2s ease-out}
 .row h3{font-size:1.25rem;line-height:1.25;font-weight:600;letter-spacing:-.012em}
-.row p{grid-column:1 / -1;max-width:62ch;color:var(--dim)}
+.row-body{grid-column:1 / -1;display:grid;gap:14px;min-width:0;margin-top:4px}
+.row p{max-width:62ch;color:var(--dim)}
+.row-facts{display:grid;gap:6px;margin:0;font-size:.875rem;line-height:1.5}
+.row-facts > div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:0 12px}
+.row-facts dt{color:var(--faint)}
+.row-facts dd{max-width:60ch;color:var(--dim)}
+.row .row-links{display:flex;flex-wrap:wrap;gap:0 28px;font-size:.9375rem;color:var(--fg)}
 .row .tag{color:var(--dim);white-space:nowrap}
-a.row h3::after{content:"";display:inline-block;width:.58em;height:.58em;margin-left:.45em;background:no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23A9A8A3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l6-6M4 3h5v5'/%3E%3C/svg%3E")}
 @media (min-width:900px){
   .row{grid-template-columns:minmax(0,4fr) minmax(0,7fr) minmax(7.5em,auto);gap:32px}
-  .row p{grid-column:auto}
-  .row .tag{text-align:right}
+  .row-body{grid-column:2;grid-row:1;margin-top:0}
+  .row .tag{grid-column:3;grid-row:1;text-align:right}
 }
-@media (hover:hover){
-  .rows:hover .row{opacity:.45}
-  .rows .row:hover{opacity:1}
-}
-.rows:has(.row:focus-visible) .row{opacity:.45}
-.rows .row:focus-visible{opacity:1}
-
 .spec{margin-top:clamp(40px,7vh,80px);border-top:1px solid var(--hair)}
 .spec > div{display:grid;gap:4px 32px;padding:18px 0;border-bottom:1px solid var(--hair)}
 .spec dt{font-weight:600}
@@ -332,10 +330,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
   .rows,.spec{margin-top:6mm}
   .row{grid-template-columns:44mm minmax(0,1fr) 20mm;gap:1mm 6mm;padding:3.2mm 0;opacity:1 !important}
   .row h3{font-size:11pt}
-  .row p{grid-column:auto;max-width:none}
-  .row .tag{text-align:right}
-  a.row h3::after{display:none}
-  a.row::after{content:attr(href);grid-column:2 / -1;font-size:8.5pt;color:var(--dim)}
+  .row-body{grid-column:2;grid-row:1;gap:1.5mm;margin-top:0}
+  .row p,.row-facts dd{max-width:none}
+  .row-facts{font-size:8.5pt;gap:.5mm}
+  .row .tag{grid-column:3;grid-row:1;text-align:right}
+  .row .row-links{font-size:8.5pt;color:var(--dim)}
+  .row-links .more::after{content:" (" attr(href) ")";width:auto;height:auto;border:0;transform:none}
 
   .chain{height:auto !important;margin-top:0 !important}
   .chain .pin{position:static !important;display:block !important;height:auto !important;overflow:visible !important;padding:12mm 0 0 !important}
@@ -399,8 +399,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
     </button>
     <nav data-i18n-attr="aria-label=bar.nav" id="bar-nav" aria-label="Chapters">
       <a data-i18n="nav.top" class="only-m" href="#top">Overview</a>
-      <a data-i18n="nav.work" href="#work">Work</a>
       <a data-i18n="nav.method" href="#method">Method</a>
+      <a data-i18n="nav.work" href="#work">Work</a>
       <a data-i18n="nav.japan" href="#japan">Japan</a>
       <a data-i18n="nav.ai" href="#ai">AI</a>
       <a data-i18n="nav.sky" href="#sky">Sky</a>
@@ -443,59 +443,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
       <div><dt data-i18n="f.abroad">Abroad so far</dt><dd data-i18n="f.abroad.d">Nine weeks in Japan, 2026</dd></div>
       <div><dt data-i18n="f.deg">Degree</dt><dd data-i18n="f.deg.d">MEng, CNAM, 2027</dd></div>
     </dl>
-  </div>
-</section>
-
-<section class="chapter" id="work" data-chapter="Work" data-i18n-attr="data-chapter=ch.work">
-  <div class="wrap">
-    <h2 data-i18n="work.h" class="h2">Selected work</h2>
-    <ul class="rows">
-      <li><div class="row">
-        <h3 data-i18n="w1.h">Software design, work-study</h3>
-        <p data-i18n="w1.p">I design and build software from the first use case to the release: Java libraries and wrappers with graphics and visualisation, Angular and Node.js interfaces. I write the technical documentation and the unit tests, and I ship through CI/CD pipelines with quality checks.</p>
-        <span data-i18n="w.since" class="tag small">2024 to now</span>
-      </div></li>
-      <li><div class="row">
-        <h3 data-i18n="w2.h">Final-year project: human-machine interface</h3>
-        <p data-i18n="w2.p">How do you make complex algorithms simple to use? I am designing and integrating an interface that turns them into clear visual actions, while keeping the data compliant and the work efficient.</p>
-        <span data-i18n="w2.t" class="tag small">In progress</span>
-      </div></li>
-      <li><a class="row" href="https://tatami-to.jp">
-        <h3>tatami-to.jp</h3>
-        <p data-i18n="w3.p">A website presenting Japanese products to the French market, with 3D visualisation. An industry project at CNAM, with La Méduse Violette.</p>
-        <span data-i18n="w.since2" class="tag small">2024 to now</span>
-      </a></li>
-      <li><a class="row" href="https://github.com/iDevelopp/ShapeClassifier">
-        <h3 data-i18n="w4.h">Shape classifier</h3>
-        <p data-i18n="w4.p">Recognises six shapes under noise, using entropy and Kullback-Leibler divergence to measure and optimise its robustness. Python and NumPy.</p>
-        <span class="tag small">2024</span>
-      </a></li>
-      <li><div class="row">
-        <h3 data-i18n="w5.h">SWARMz, with Naval Group</h3>
-        <p data-i18n="w5.p">A first experience of ROS2 and Gazebo, on a drone-swarm simulation. A University of Toulon project with Naval Group and TVT Innovation.</p>
-        <span class="tag small">2024</span>
-      </div></li>
-      <li><div class="row">
-        <h3>FlexVote</h3>
-        <p data-i18n="w6.p">An Android app for group decisions. Everyone votes, and the group picks the algorithm that counts the ballots. Jetpack Compose and Quarkus.</p>
-        <span class="tag small">Android</span>
-      </div></li>
-      <li><a class="row" href="https://github.com/iDevelopp/TravelFlow">
-        <h3>TravelFlow</h3>
-        <p data-i18n="w7.p">A landing page and the design system behind it.</p>
-        <span class="tag small">2026</span>
-      </a></li>
-      <li><div class="row">
-        <h3>Codyssey</h3>
-        <p data-i18n="w8.p">The history of programming languages as a game, across five eras, with a language card to play for every problem. A team project at CNAM.</p>
-        <span class="tag small">2026</span>
-      </div></li>
-      <li><a class="row" href="https://github.com/iDevelopp/MORE">
-        <h3>MORE</h3>
-        <p data-i18n="w9.p">A training log I designed and built for my own iPhone, with guided sessions, progress curves drawn in SVG, and sync encrypted end to end.</p>
-        <span class="tag small">2026</span>
-      </a></li>
-    </ul>
   </div>
 </section>
 
@@ -547,6 +494,113 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
         </article>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="chapter" id="work" data-chapter="Work" data-i18n-attr="data-chapter=ch.work">
+  <div class="wrap">
+    <h2 data-i18n="work.h" class="h2">Selected work</h2>
+    <ul class="rows">
+      <li><article class="row">
+        <h3 data-i18n="w1.h">Software design, work-study</h3>
+        <span data-i18n="w.since" class="tag small">2024 to now</span>
+        <div class="row-body">
+          <p data-i18n="w1.p">I design and build software from the first use case to the release: Java libraries and wrappers with graphics and visualisation, Angular and Node.js interfaces. I write the technical documentation and the unit tests, and I ship through CI/CD pipelines with quality checks.</p>
+          <dl class="row-facts">
+            <div><dt data-i18n="k.stack">Stack</dt><dd>Java · Angular · TypeScript · Node.js · CI/CD</dd></div>
+          </dl>
+        </div>
+      </article></li>
+      <li><article class="row">
+        <h3 data-i18n="w2.h">Final-year project: human-machine interface</h3>
+        <span data-i18n="w2.t" class="tag small">In progress</span>
+        <div class="row-body">
+          <p data-i18n="w2.p">How do you make complex algorithms simple to use? I am designing and integrating an interface that turns them into clear visual actions, while keeping the data compliant and the work efficient.</p>
+        </div>
+      </article></li>
+      <li><article class="row">
+        <h3>tatami-to.jp</h3>
+        <span data-i18n="w.since2" class="tag small">2024 to now</span>
+        <div class="row-body">
+          <p data-i18n="w3.p">A website presenting Japanese products to the French market, with 3D visualisation. An industry project at CNAM, with La Méduse Violette.</p>
+          <dl class="row-facts">
+            <div><dt data-i18n="k.proto">Prototype</dt><dd data-i18n="w3.proto">An AI prototype that places craftsmen's furniture into a photo of a living room by inpainting (Stable Diffusion). FastAPI, Streamlit and Docker, with CI on GitHub Actions. The call to the model is still simulated.</dd></div>
+          </dl>
+          <p class="row-links"><a class="more" href="https://tatami-to.jp" data-i18n="l.site">Live site</a></p>
+        </div>
+      </article></li>
+      <li><article class="row">
+        <h3 data-i18n="w4.h">Shape classifier</h3>
+        <span class="tag small">2024</span>
+        <div class="row-body">
+          <p data-i18n="w4.p">Recognises six shapes under noise, using entropy and Kullback-Leibler divergence to measure and optimise its robustness.</p>
+          <dl class="row-facts">
+            <div><dt data-i18n="k.stack">Stack</dt><dd>Python · NumPy · Matplotlib</dd></div>
+            <div><dt data-i18n="k.team">Team</dt><dd data-i18n="w4.team">Solo project, with a written report.</dd></div>
+          </dl>
+          <p class="row-links"><a class="more" href="https://github.com/iDevelopp/ShapeClassifier" data-i18n="l.src">Source code</a></p>
+        </div>
+      </article></li>
+      <li><article class="row">
+        <h3 data-i18n="w5.h">SWARMz, with Naval Group</h3>
+        <span class="tag small">2024</span>
+        <div class="row-body">
+          <p data-i18n="w5.p">A first experience of ROS2 and Gazebo, on a drone-swarm simulation. A University of Toulon project with Naval Group and TVT Innovation.</p>
+          <dl class="row-facts">
+            <div><dt data-i18n="k.stack">Stack</dt><dd>ROS2 · Gazebo</dd></div>
+          </dl>
+        </div>
+      </article></li>
+      <li><article class="row">
+        <h3>FlexVote</h3>
+        <span class="tag small">Android</span>
+        <div class="row-body">
+          <p data-i18n="w6.p">An Android app for group decisions. Everyone votes, and the group picks the algorithm that counts the ballots.</p>
+          <dl class="row-facts">
+            <div><dt data-i18n="k.stack">Stack</dt><dd>Jetpack Compose · Quarkus</dd></div>
+          </dl>
+        </div>
+      </article></li>
+      <li><article class="row">
+        <h3>TravelFlow</h3>
+        <span class="tag small">2026</span>
+        <div class="row-body">
+          <p data-i18n="w7.p">A door-to-door journey comparator for France. It compares walking, local transport, coach and train from real timetables, and shows the routes that get you there on time. It never sells a ticket and never invents a figure: missing data is shown as missing.</p>
+          <dl class="row-facts">
+            <div><dt data-i18n="k.stack">Stack</dt><dd>Laravel 13 · PHP 8.5 · PostgreSQL 18 · Blade · Vite · Leaflet · Docker · PHPUnit · Playwright</dd></div>
+            <div><dt data-i18n="k.team">Team</dt><dd data-i18n="w7.team">Team of three, CNAM engineering course.</dd></div>
+            <div><dt data-i18n="k.method">Method</dt><dd data-i18n="w7.method">Extreme Programming, with coding agents: user stories, tests written first, architecture decisions kept on record, and a single verification script as local CI (formatting, static analysis, tests, secret and licence checks).</dd></div>
+            <div><dt data-i18n="k.result">Result</dt><dd data-i18n="w7.result">Version 1.0.0 in November 2026, after about 1,270 commits, with about 2,300 automated tests.</dd></div>
+          </dl>
+          <p class="row-links"><a class="more" href="https://github.com/iDevelopp/TravelFlow" data-i18n="l.landing">Landing page</a></p>
+        </div>
+      </article></li>
+      <li><article class="row">
+        <h3>Codysse</h3>
+        <span class="tag small">2026</span>
+        <div class="row-body">
+          <p data-i18n="w8.p">The history of programming languages as a web game. You explore five zones seen from above, help characters by playing cards that stand for languages, and uncover a timeline of nineteen languages.</p>
+          <dl class="row-facts">
+            <div><dt data-i18n="k.stack">Stack</dt><dd>Phaser 3 · TypeScript · Vite · Playwright · nginx</dd></div>
+            <div><dt data-i18n="k.team">Team</dt><dd data-i18n="w8.team">Team of two. It started as a CNAM project in Unity, then was rewritten for the web.</dd></div>
+            <div><dt data-i18n="k.result">Result</dt><dd data-i18n="w8.result">No account and no game server: progress is saved in the browser.</dd></div>
+          </dl>
+          <p class="row-links"><a class="more" href="https://github.com/iDevelopp/codyssee-game-project-cnam" data-i18n="l.src">Source code</a></p>
+        </div>
+      </article></li>
+      <li><article class="row">
+        <h3>MORE</h3>
+        <span class="tag small">2026</span>
+        <div class="row-body">
+          <p data-i18n="w9.p">A training log I designed and built for my own iPhone, with guided sessions, progress curves drawn in SVG, and sync encrypted end to end.</p>
+          <dl class="row-facts">
+            <div><dt data-i18n="k.stack">Stack</dt><dd>HTML · CSS · JavaScript · PWA · SVG · Supabase · PBKDF2 + AES-GCM</dd></div>
+            <div><dt data-i18n="k.team">Team</dt><dd data-i18n="w9.team">Solo project, built for my own use.</dd></div>
+          </dl>
+          <p class="row-links"><a class="more" href="https://github.com/iDevelopp/MORE" data-i18n="l.src">Source code</a></p>
+        </div>
+      </article></li>
+    </ul>
   </div>
 </section>
 
@@ -753,12 +807,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
     "w3.p": "Un site qui présente des produits japonais au marché français, avec visualisation 3D. Un projet industriel au CNAM, avec La Méduse Violette.",
     "w.since2": "Depuis 2024",
     "w4.h": "Classifieur de formes",
-    "w4.p": "Reconnaît six formes malgré le bruit, en utilisant l'entropie et la divergence de Kullback-Leibler pour mesurer et optimiser sa robustesse. Python et NumPy.",
+    "w4.p": "Reconnaît six formes malgré le bruit, en utilisant l'entropie et la divergence de Kullback-Leibler pour mesurer et optimiser sa robustesse.",
     "w5.h": "SWARMz, avec Naval Group",
     "w5.p": "Une première expérience de ROS2 et Gazebo, sur une simulation d'essaim de drones. Un projet de l'Université de Toulon avec Naval Group et TVT Innovation.",
-    "w6.p": "Une application Android pour les décisions de groupe. Chacun vote, et le groupe choisit l'algorithme qui dépouille les bulletins. Jetpack Compose et Quarkus.",
-    "w7.p": "Une landing page et le design system qui la porte.",
-    "w8.p": "L'histoire des langages de programmation sous forme de jeu, à travers cinq époques, avec une carte langage à jouer pour chaque problème. Un projet d'équipe au CNAM.",
+    "w6.p": "Une application Android pour les décisions de groupe. Chacun vote, et le groupe choisit l'algorithme qui dépouille les bulletins.",
+    "w7.p": "Un comparateur de trajets porte à porte en France. Il compare la marche, les transports urbains, le car et le train à partir d'horaires réels, et montre les itinéraires qui font arriver à l'heure. Il ne vend jamais de billet et n'invente aucune donnée : une information absente s'affiche comme absente.",
+    "w8.p": "L'histoire des langages de programmation sous forme de jeu web. On explore cinq zones en vue de dessus, on aide des personnages en jouant des cartes qui représentent des langages, et on révèle une frise de dix-neuf langages.",
     "w9.p": "Un carnet d'entraînement que j'ai conçu et développé pour mon propre iPhone, avec des séances guidées, des courbes de progression dessinées en SVG et une synchronisation chiffrée de bout en bout.",
     "m.h": "De l'écran au serveur.",
     "m.sub": "L'essentiel de mon travail suit un même chemin. Continuez à défiler pour parcourir ses cinq étapes.",
@@ -851,7 +905,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
     "c.h": "Disponible en&nbsp;2027.<br>Parlons-en.",
     "c.for": "Je recherche un VIE, une thèse CIFRE ou un&nbsp;CDI.",
     "c.mail": "M'envoyer un e-mail",
-    "c.cv": "CV sur demande."
+    "c.cv": "CV sur demande.",
+    "k.stack": "Technos",
+    "k.team": "Équipe",
+    "k.method": "Méthode",
+    "k.result": "Résultat",
+    "k.proto": "Prototype",
+    "l.site": "Voir le site",
+    "l.src": "Code source",
+    "l.landing": "Landing page",
+    "w3.proto": "Un prototype d'IA qui intègre des meubles d'artisans dans la photo d'un salon par inpainting (Stable Diffusion). FastAPI, Streamlit et Docker, avec une CI GitHub Actions. L'appel au modèle est encore simulé.",
+    "w4.team": "Projet solo, avec un rapport écrit.",
+    "w7.team": "Équipe de trois, cursus ingénieur du CNAM.",
+    "w7.method": "Extreme Programming, avec des agents de code : histoires utilisateur, tests écrits d'abord, décisions d'architecture consignées, et un script de vérification unique en guise de CI locale (formatage, analyse statique, tests, contrôle des secrets et des licences).",
+    "w7.result": "Version 1.0.0 en novembre 2026, après environ 1&nbsp;270 commits, avec environ 2&nbsp;300 tests automatisés.",
+    "w8.team": "Équipe de deux. Né d'un projet CNAM sous Unity, puis réécrit pour le web.",
+    "w8.result": "Ni compte ni serveur de jeu : la progression est enregistrée dans le navigateur.",
+    "w9.team": "Projet solo, conçu pour mon propre usage."
   },
   "ja": {
     "_title": "Ivan Cros | ポートフォリオ",
@@ -901,12 +971,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
     "w3.p": "日本の製品をフランス市場に紹介するウェブサイト。製品を3Dで見ることができます。La Méduse Violetteと進めている、CNAMの産学連携プロジェクトです。",
     "w.since2": "2024年〜現在",
     "w4.h": "図形分類器",
-    "w4.p": "ノイズのある条件下で、6種類の図形を識別する分類器。エントロピーとカルバック・ライブラー情報量で頑健性を測り、最適化しました。PythonとNumPyで実装。",
+    "w4.p": "ノイズのある条件下で、6種類の図形を識別する分類器。エントロピーとカルバック・ライブラー情報量で頑健性を測り、最適化しました。",
     "w5.h": "SWARMz<wbr>（Naval Groupと共同）",
     "w5.p": "ドローン群（スウォーム）のシミュレーションを通じて、初めてROS2とGazeboに触れました。Naval Group、TVT Innovationと連携した、トゥーロン大学のプロジェクトです。",
-    "w6.p": "グループで物事を決めるためのAndroidアプリ。全員が投票し、集計に使うアルゴリズムもグループで選べます。Jetpack ComposeとQuarkusで開発。",
-    "w7.p": "ランディングページと、それを支えるデザインシステム。",
-    "w8.p": "プログラミング言語の歴史をたどるゲーム。5つの時代を巡り、問題ごとに「言語カード」を出して解いていきます。CNAMでのチーム制作。",
+    "w6.p": "グループで物事を決めるためのAndroidアプリ。全員が投票し、集計に使うアルゴリズムもグループで選べます。",
+    "w7.p": "フランス国内のドア・ツー・ドア経路比較サービス。徒歩、市内交通、長距離バス、鉄道を実際の時刻表から比較し、希望の時刻までに到着できる経路を表示します。チケットは販売せず、データも作りません。情報がなければ「なし」と表示します。",
+    "w8.p": "プログラミング言語の歴史をたどるウェブゲーム。見下ろし視点で5つのゾーンを探索し、言語を表すカードを出してキャラクターを助けながら、19の言語の年表を解き明かしていきます。",
     "w9.p": "自分のiPhoneで使うために設計・開発した、トレーニング記録アプリ。ガイド付きのセッション、SVGで描く成長グラフ、エンドツーエンドで暗号化された同期機能があります。",
     "m.h": "画面から<wbr>サーバーまで。",
     "m.sub": "私の仕事のほとんどは、一本の流れでつながっています。スクロールして、5つのステップを順に見てみてください。",
@@ -1004,7 +1074,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 3
     "c.for": "VIE、CIFRE博士課程、または正社員のポジションを探しています。",
     "c.mail": "メールを送る",
     "c.cv": "履歴書（CV）は、ご連絡いただければお送りします。",
-    "foot": "Ivan Cros · フランス、トゥーロン"
+    "foot": "Ivan Cros · フランス、トゥーロン",
+    "k.stack": "技術",
+    "k.team": "チーム",
+    "k.method": "進め方",
+    "k.result": "成果",
+    "k.proto": "試作",
+    "l.site": "サイトを見る",
+    "l.src": "ソースコード",
+    "l.landing": "ランディングページ",
+    "w3.proto": "職人の家具をリビングの写真に合成するAIの試作（Stable Diffusionのインペインティング）。FastAPI、Streamlit、Dockerで構成し、GitHub ActionsでCIを回しています。モデルの呼び出しは、現時点ではシミュレーションです。",
+    "w4.team": "個人プロジェクト（レポート付き）",
+    "w7.team": "3人チーム（CNAM工学課程）",
+    "w7.method": "コーディングエージェントを使ったエクストリーム・プログラミング。ユーザーストーリー、テストファースト、設計判断の記録、そしてローカルCIとなる検証スクリプト（整形、静的解析、テスト、シークレットとライセンスの検査）。",
+    "w7.result": "2026年11月にv1.0.0をリリース。コミット数は約1,270、自動テストは約2,300件。",
+    "w8.team": "2人チーム。CNAMの課題としてUnityで始まり、その後ウェブ向けに作り直しました。",
+    "w8.result": "アカウントもゲームサーバーも不要で、進行状況はブラウザに保存されます。",
+    "w9.team": "個人プロジェクト（自分用に開発）"
   }
 };
   var LANGS = ['en', 'fr', 'ja'];
