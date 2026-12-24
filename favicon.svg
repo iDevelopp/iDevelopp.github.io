@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Ivan Cros</title>
+  <rect width="256" height="256" rx="52" fill="#000"/>
+  <g fill="#F4F3EF">
+    <path d="M201.7 192.59A98 98 0 1 1 201.7 63.41A10 10 0 0 1 186.66 76.59A78 78 0 1 0 186.66 179.41A10 10 0 0 1 201.7 192.59Z"/>
+    <rect x="112" y="80" width="32" height="96" rx="16"/>
+  </g>
+</svg>

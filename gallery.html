@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · Ivan Cros</title>
+<meta name="description" content="Ivan Cros, photographs from Japan, the night sky, film and architectural models.">
+<meta name="robots" content="noindex, noimageindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000000;
+  --fg:#F4F3EF;
+  --dim:#A9A8A3;
+  --faint:#777672;
+  --hair:rgba(244,243,239,.16);
+  --surface:#161615;
+  --ink:#0B0B0A;
+  --sans:-apple-system,BlinkMacSystemFont,"Hanken Grotesk","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,"IBM Plex Mono",Consolas,monospace;
+  --bar:48px;
+  --gutter:clamp(20px,5vw,48px);
+  --wrap:1120px;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:#3B3B39 var(--bg);scroll-padding-top:calc(var(--bar) + 16px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.5 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+h1,h2,p,figure,ul{margin:0}
+ul{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit}
+::selection{background:var(--fg);color:var(--ink)}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--fg);color:#000;padding:10px 14px;border-radius:2px}
+.skip:focus{left:8px}
+.small{font-size:.875rem;line-height:1.5;color:var(--dim)}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}
+.more{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:500;text-decoration:none}
+.more::after{content:"";width:.44em;height:.44em;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);transition:transform .15s ease-out}
+.more:hover{text-decoration:underline}
+.more:hover::after{transform:translateX(3px) rotate(45deg)}
+.more.back::after{order:-1;transform:rotate(-135deg)}
+.more.back:hover::after{transform:translateX(-3px) rotate(-135deg)}
+
+/* ---------- bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s ease-out}
+.bar.scrolled{border-bottom-color:var(--hair)}
+.bar-in{max-width:var(--wrap);height:var(--bar);margin:0 auto;padding:0 var(--gutter);display:flex;align-items:center;gap:20px}
+.lang{display:inline-flex;align-items:center;flex:none;margin-left:-4px}
+.lang[hidden]{display:none}
+.lang button{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:44px;padding:0 4px;background:none;border:0;font:500 .8125rem/1 var(--mono);color:var(--faint);cursor:pointer;transition:color .15s ease-out}
+.lang button:hover{color:var(--dim)}
+.lang button[aria-pressed="true"]{color:var(--fg)}
+/* Japanese: a Japanese system font, no negative tracking, line breaks between phrases. */
+html:lang(ja) body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;line-break:strict}
+html:lang(ja) :is(h1,h2,h3,.h2,.h,.lede,.claim,.intro-role,.bar-name){letter-spacing:0}
+/* Japanese headings break only between phrases, marked with <wbr> in the strings. */
+html:lang(ja) :is(h1,h2,h3,.h,.claim,.intro-role){word-break:keep-all;overflow-wrap:anywhere}
+html:lang(ja) .end .h{font-size:clamp(1.75rem,5vw,3.5rem)}
+.bar-name{display:inline-flex;align-items:center;min-height:44px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.bar nav{margin-left:auto;display:flex;gap:clamp(16px,2.4vw,30px)}
+.bar nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;color:var(--dim);text-decoration:none;transition:color .15s ease-out}
+.bar nav a:hover{color:var(--fg)}
+.bar-contact{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;font-weight:600;text-decoration:none;white-space:nowrap}
+.bar-contact:hover{text-decoration:underline}
+@media (max-width:699px){.bar nav{display:none}.bar-contact{margin-left:auto}}
+
+/* ---------- head ---------- */
+.head{padding:calc(var(--bar) + clamp(40px,10vh,120px)) 0 0}
+.head h1{margin-top:clamp(12px,2vh,24px);font-size:clamp(3.5rem,14vw,6rem);line-height:1;font-weight:600;letter-spacing:-.028em}
+.head .lede{margin-top:clamp(16px,2.6vh,28px);font-size:clamp(1.3125rem,2.5vw,2rem);line-height:1.24;font-weight:600;letter-spacing:-.016em;color:var(--dim);max-width:24em;text-wrap:pretty}
+.head .lede strong{font-weight:inherit;color:var(--fg)}
+
+/* ---------- collections ---------- */
+.set{padding-top:clamp(96px,16vh,200px)}
+.set-head{display:grid;gap:12px;padding-bottom:clamp(24px,4vh,40px);border-bottom:1px solid var(--hair)}
+.set h2{font-size:clamp(2.25rem,6.2vw,4.5rem);line-height:1.04;font-weight:600;letter-spacing:-.024em;text-wrap:balance;max-width:17ch}
+.set-head p{max-width:46ch;color:var(--dim)}
+@media (min-width:900px){
+  .set-head{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;column-gap:clamp(48px,6vw,104px)}
+  .set-head p{justify-self:end}
+}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;margin-top:clamp(24px,4vh,40px)}
+@media (min-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid li{min-width:0}
+.grid .wide{grid-column:1 / -1}
+@media (min-width:900px){.grid .wide{grid-column:span 2}}
+.shot{display:flex;flex-direction:column;gap:10px;width:100%;padding:0;background:none;border:0;text-align:left;cursor:zoom-in}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px;background:var(--surface);transition:opacity .2s ease-out}
+.wide .shot img{aspect-ratio:16/9}
+.tall .shot img{aspect-ratio:3/4}
+@media (min-width:900px){
+  .grid .tall{grid-row:span 2}
+  .tall .shot{height:100%}
+  .tall .shot img{flex:1 1 0;min-height:0;aspect-ratio:auto}
+}
+.grid.square .shot img{aspect-ratio:1;border-radius:0;background:none}
+.shot:hover img{opacity:.86}
+.shot .cap{font-size:.875rem;color:var(--dim);transition:color .15s ease-out}
+.shot:hover .cap{color:var(--fg)}
+
+/* ---------- viewer ---------- */
+dialog.viewer{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#000;color:var(--fg)}
+dialog.viewer::backdrop{background:#000}
+.viewer-in{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:0 var(--gutter) 16px}
+.viewer-top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--bar)}
+.viewer figure{display:grid;place-items:center;min-height:0}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain;border-radius:2px}
+.viewer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px}
+.viewer .count{font-family:var(--mono);font-size:.8125rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.viewer .arrows{display:flex;gap:8px}
+.iconbtn{display:grid;place-items:center;width:44px;height:44px;background:var(--surface);border:0;border-radius:2px;cursor:pointer;transition:background-color .15s ease-out}
+.iconbtn:hover{background:#262624}
+
+/* ---------- end ---------- */
+.end{padding:clamp(120px,20vh,240px) 0 clamp(90px,14vh,160px);text-align:center}
+.end .h{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;font-weight:600;letter-spacing:-.024em;max-width:18ch;margin-inline:auto;text-wrap:balance}
+.end .links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-top:clamp(18px,3vh,30px)}
+footer{border-top:1px solid var(--hair)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;padding-block:26px;font-size:.875rem;color:var(--dim)}
+</style>
+</head>
+<body>
+<a data-i18n="skip" class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="lang" role="group" aria-label="Language" hidden><button type="button" data-l="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-l="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button><button type="button" data-l="ja" lang="ja" aria-label="日本語" aria-pressed="false">JA</button></div>
+    <a class="bar-name" href="index.html">Ivan Cros</a>
+    <nav data-i18n-attr="aria-label=nav" aria-label="Collections">
+      <a data-i18n="nav.japan" href="#japan">Japan</a>
+      <a data-i18n="nav.sky" href="#sky">Sky</a>
+      <a data-i18n="nav.film" href="#film">Film</a>
+      <a data-i18n="nav.models" href="#models">Models</a>
+    </nav>
+    <a data-i18n="nav.contact" class="bar-contact" href="index.html#contact">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="head">
+  <div class="wrap">
+    <a data-i18n="back" class="more back small" href="index.html">Back to the portfolio</a>
+    <h1 data-i18n="h1">Gallery</h1>
+    <p data-i18n="lede" class="lede">What I look at when I am not coding. <strong>Japan, the night sky, film and architectural models.</strong></p>
+  </div>
+</section>
+
+<section class="set" id="japan" aria-labelledby="japan-h">
+  <div class="wrap">
+    <div class="set-head">
+      <h2 data-i18n="japan.h" id="japan-h">Japan</h2>
+      <p data-i18n="japan.p">Spring 2026, nine weeks in Japan.</p>
+    </div>
+    <ul class="grid">
+      <li class="wide"><button class="shot" type="button"><img data-i18n-attr="alt=japan-1.alt" src="img/gallery/japan-1.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="A village of thatched houses and rice fields in a valley between forested green mountains"><span class="cap" data-i18n="japan-1.cap">A mountain village in spring</span></button></li>
+      <li class="tall"><button class="shot" type="button"><img data-i18n-attr="alt=japan-2.alt" src="img/gallery/japan-2.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Stone steps climbing through a forest of tall cedars"><span class="cap" data-i18n="japan-2.cap">Stone steps through the cedars</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=japan-3.alt" src="img/gallery/japan-3.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Tokyo seen from high above, dense buildings to the horizon and a river curving through them"><span class="cap" data-i18n="japan-3.cap">Tokyo from above</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=japan-4.alt" src="img/gallery/japan-4.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="City towers in haze, with a line of mountains on the horizon"><span class="cap" data-i18n="japan-4.cap">Haze toward the mountains</span></button></li>
+      <li class="wide"><button class="shot" type="button"><img data-i18n-attr="alt=japan-5.alt" src="img/gallery/japan-5.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="A wide avenue at a crossing, glass towers on both sides and blue road signs overhead"><span class="cap" data-i18n="japan-5.cap">A Tokyo crossing</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="set" id="sky" aria-labelledby="sky-h">
+  <div class="wrap">
+    <div class="set-head">
+      <h2 data-i18n="sky.h" id="sky-h">Sky</h2>
+      <p data-i18n="sky.p">Stacked exposures through an eVscope 2, near Toulon, 43°N 6°E.</p>
+    </div>
+    <ul class="grid square">
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-1.alt" src="img/gallery/sky-1.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap" data-i18n="sky-1.cap">1 April 2025, 20:02</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-2.alt" src="img/gallery/sky-2.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap" data-i18n="sky-2.cap">1 April 2025, 20:22</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-3.alt" src="img/gallery/sky-3.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap" data-i18n="sky-3.cap">1 April 2025, 20:36</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-4.alt" src="img/gallery/sky-4.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 1 April 2025"><span class="cap" data-i18n="sky-4.cap">1 April 2025, 21:00</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-5.alt" src="img/gallery/sky-5.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap" data-i18n="sky-5.cap">6 May 2025, 20:04</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-6.alt" src="img/gallery/sky-6.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap" data-i18n="sky-6.cap">6 May 2025, 20:20</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-7.alt" src="img/gallery/sky-7.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap" data-i18n="sky-7.cap">6 May 2025, 20:38</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-8.alt" src="img/gallery/sky-8.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap" data-i18n="sky-8.cap">6 May 2025, 20:46</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=sky-9.alt" src="img/gallery/sky-9.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Deep-sky observation through the telescope, 6 May 2025"><span class="cap" data-i18n="sky-9.cap">6 May 2025, 21:15</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="set" id="film" aria-labelledby="film-h">
+  <div class="wrap">
+    <div class="set-head">
+      <h2 data-i18n="film.h" id="film-h">Film</h2>
+      <p data-i18n="film.p">Shot on film, one frame at a time.</p>
+    </div>
+    <ul class="grid">
+      <li class="wide"><button class="shot" type="button"><img data-i18n-attr="alt=film-1.alt" src="img/gallery/film-1.jpg" width="1600" height="1060" loading="lazy" decoding="async" alt="Green eroded hills folding into deep ridges under a pale sky, in colour"><span class="cap" data-i18n="film-1.cap">Ridges, in colour</span></button></li>
+      <li class="tall"><button class="shot" type="button"><img data-i18n-attr="alt=film-2.alt" src="img/gallery/film-2.jpg" width="1066" height="1600" loading="lazy" decoding="async" alt="A fairground ride lit up at night, its arms raised around a tall central mast, in black and white"><span class="cap" data-i18n="film-2.cap">Fairground at night</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=film-3.alt" src="img/gallery/film-3.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="A river winding between dark forested hills, in black and white"><span class="cap" data-i18n="film-3.cap">A river between the hills</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=film-4.alt" src="img/gallery/film-4.jpg" width="1600" height="1051" loading="lazy" decoding="async" alt="The deck and tall piers of a motorway viaduct seen from below, a valley behind, in black and white"><span class="cap" data-i18n="film-4.cap">Under the viaduct</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="set" id="models" aria-labelledby="models-h">
+  <div class="wrap">
+    <div class="set-head">
+      <h2 data-i18n="models.h" id="models-h">Models</h2>
+      <p data-i18n="models.p">Architectural 3D models and renders.</p>
+    </div>
+    <ul class="grid">
+      <li class="wide"><button class="shot" type="button"><img data-i18n-attr="alt=model-2.alt" src="img/gallery/model-2.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Render of a modern house with curved white roofs, wide glass walls and planted terraces"><span class="cap" data-i18n="model-2.cap">House with curved roofs</span></button></li>
+      <li><button class="shot" type="button"><img data-i18n-attr="alt=model-1.alt" src="img/gallery/model-1.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Render of a small glass pavilion under an angular dark roof, on open ground at dusk"><span class="cap" data-i18n="model-1.cap">Pavilion at dusk</span></button></li>
+      <li class="wide"><button class="shot" type="button"><img data-i18n-attr="alt=model-3.alt" src="img/gallery/model-3.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Render of a glass house and a wooden deck in front of steep grey mountain peaks"><span class="cap" data-i18n="model-3.cap">House below the peaks</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <p data-i18n="end.h" class="h">The rest of my work is on the portfolio.</p>
+    <p class="links">
+      <a data-i18n="end.back" class="more back" href="index.html">Back to the portfolio</a>
+      <a data-i18n="end.cta" class="more" href="index.html#contact">Get in touch</a>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="foot">Ivan Cros, Toulon, France</span>
+    <span>43°N 6°E</span>
+  </div>
+</footer>
+
+<dialog data-i18n-attr="aria-label=viewer" class="viewer" aria-label="Image viewer">
+  <div class="viewer-in">
+    <div class="viewer-top">
+      <span class="count"></span>
+      <button data-i18n-attr="aria-label=viewer.close" class="iconbtn close" type="button" aria-label="Close"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
+    </div>
+    <figure><img alt=""></figure>
+    <div class="viewer-bottom">
+      <span class="cap small" aria-live="polite"></span>
+      <span class="arrows">
+        <button data-i18n-attr="aria-label=viewer.prev" class="iconbtn" type="button" data-dir="-1" aria-label="Previous image"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1L1 7l6 6"/></svg></button>
+        <button data-i18n-attr="aria-label=viewer.next" class="iconbtn" type="button" data-dir="1" aria-label="Next image"><svg aria-hidden="true" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></button>
+      </span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* Language switch. The page is written in English; the other languages live here, keyed by data-i18n
+   (inner HTML) and data-i18n-attr ("attribute=key", space separated). A missing key falls back to English.
+   The choice is remembered on this device; without one, the browser language decides. */
+(function () {
+  var L = {
+  "fr": {
+    "_title": "Galerie · Ivan Cros",
+    "_desc": "Ivan Cros, photographies du Japon, du ciel nocturne, en argentique, et maquettes d'architecture.",
+    "skip": "Aller au contenu",
+    "nav": "Collections",
+    "nav.japan": "Japon",
+    "nav.sky": "Ciel",
+    "nav.film": "Argentique",
+    "nav.models": "Maquettes",
+    "back": "Retour au portfolio",
+    "h1": "Galerie",
+    "lede": "Ce que je regarde quand je ne code pas. <strong>Le Japon, le ciel nocturne, l'argentique et les maquettes d'architecture.</strong>",
+    "japan.h": "Japon",
+    "japan.p": "Printemps 2026, neuf semaines au Japon.",
+    "sky.h": "Ciel",
+    "sky.p": "Poses empilées avec un eVscope&nbsp;2, près de Toulon, 43°N 6°E.",
+    "film.h": "Argentique",
+    "film.p": "Sur pellicule, une image à la fois.",
+    "models.h": "Maquettes",
+    "models.p": "Maquettes 3D d'architecture et rendus.",
+    "japan-1.alt": "Un village de maisons au toit de chaume et des rizières dans une vallée entre des montagnes vertes et boisées",
+    "japan-1.cap": "Un village de montagne au printemps",
+    "japan-2.alt": "Des marches de pierre qui montent à travers une forêt de grands cèdres",
+    "japan-2.cap": "Des marches de pierre entre les cèdres",
+    "japan-3.alt": "Tokyo vu de très haut, des immeubles serrés jusqu'à l'horizon et une rivière qui les traverse en courbe",
+    "japan-3.cap": "Tokyo vu d'en haut",
+    "japan-4.alt": "Des tours dans la brume, avec une ligne de montagnes à l'horizon",
+    "japan-4.cap": "Brume vers les montagnes",
+    "japan-5.alt": "Une large avenue à un carrefour, des tours de verre des deux côtés et des panneaux routiers bleus au-dessus",
+    "japan-5.cap": "Un carrefour à Tokyo",
+    "film-1.alt": "Des collines vertes érodées qui se plissent en crêtes profondes sous un ciel pâle, en couleur",
+    "film-1.cap": "Crêtes, en couleur",
+    "film-2.alt": "Un manège de fête foraine illuminé la nuit, ses bras levés autour d'un haut mât central, en noir et blanc",
+    "film-2.cap": "Fête foraine, la nuit",
+    "film-3.alt": "Une rivière qui serpente entre des collines boisées sombres, en noir et blanc",
+    "film-3.cap": "Une rivière entre les collines",
+    "film-4.alt": "Le tablier et les hautes piles d'un viaduc autoroutier vus d'en bas, une vallée derrière, en noir et blanc",
+    "film-4.cap": "Sous le viaduc",
+    "model-1.alt": "Rendu d'un petit pavillon vitré sous un toit sombre et anguleux, sur un terrain dégagé au crépuscule",
+    "model-1.cap": "Pavillon au crépuscule",
+    "model-2.alt": "Rendu d'une maison moderne aux toits blancs courbes, avec de grandes baies vitrées et des terrasses plantées",
+    "model-2.cap": "Maison aux toits courbes",
+    "model-3.alt": "Rendu d'une maison vitrée et d'une terrasse en bois devant de hauts sommets gris",
+    "model-3.cap": "Maison au pied des sommets",
+    "sky-1.alt": "Observation du ciel profond au télescope, 1er avril 2025",
+    "sky-1.cap": "1<sup>er</sup>&nbsp;avril 2025, 20&nbsp;h&nbsp;02",
+    "sky-2.alt": "Observation du ciel profond au télescope, 1er avril 2025",
+    "sky-2.cap": "1<sup>er</sup>&nbsp;avril 2025, 20&nbsp;h&nbsp;22",
+    "sky-3.alt": "Observation du ciel profond au télescope, 1er avril 2025",
+    "sky-3.cap": "1<sup>er</sup>&nbsp;avril 2025, 20&nbsp;h&nbsp;36",
+    "sky-4.alt": "Observation du ciel profond au télescope, 1er avril 2025",
+    "sky-4.cap": "1<sup>er</sup>&nbsp;avril 2025, 21&nbsp;h&nbsp;00",
+    "sky-5.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+    "sky-5.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;04",
+    "sky-6.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+    "sky-6.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;20",
+    "sky-7.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+    "sky-7.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;38",
+    "sky-8.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+    "sky-8.cap": "6&nbsp;mai 2025, 20&nbsp;h&nbsp;46",
+    "sky-9.alt": "Observation du ciel profond au télescope, 6 mai 2025",
+    "sky-9.cap": "6&nbsp;mai 2025, 21&nbsp;h&nbsp;15",
+    "end.h": "Le reste de mon travail est sur le portfolio.",
+    "end.back": "Retour au portfolio",
+    "end.cta": "Me contacter",
+    "viewer": "Visionneuse d'images",
+    "viewer.close": "Fermer",
+    "viewer.prev": "Image précédente",
+    "viewer.next": "Image suivante"
+  },
+  "ja": {
+    "_title": "ギャラリー · Ivan Cros",
+    "_desc": "Ivan Crosのギャラリー。日本、夜空、フィルム写真、建築CG。",
+    "skip": "本文へスキップ",
+    "nav": "コレクション",
+    "nav.japan": "日本",
+    "nav.sky": "星空",
+    "nav.film": "フィルム",
+    "nav.models": "建築CG",
+    "nav.contact": "連絡先",
+    "back": "ポートフォリオに戻る",
+    "h1": "ギャラリー",
+    "lede": "コードを書いていないときに、見ているもの。<strong>日本、夜空、フィルム写真、そして建築CG。</strong>",
+    "japan.h": "日本",
+    "japan.p": "2026年春、日本で過ごした9週間。",
+    "sky.h": "星空",
+    "sky.p": "トゥーロン近郊（北緯43度・東経6度）にて、eVscope 2でスタック撮影。",
+    "film.h": "フィルム写真",
+    "film.p": "フィルムで、一枚一枚。",
+    "models.h": "建築CG",
+    "models.p": "建築の3DモデルとCGレンダリング。",
+    "japan-1.alt": "緑の山々に囲まれた谷にある、茅葺き屋根の家々と田んぼの村",
+    "japan-1.cap": "春の山里",
+    "japan-2.alt": "高い杉の森を抜けて続く石段",
+    "japan-2.cap": "杉林を抜ける石段",
+    "japan-3.alt": "高所から見た東京。地平線まで続く建物と、その間を曲がって流れる川",
+    "japan-3.cap": "東京を見下ろす",
+    "japan-4.alt": "霞の中の高層ビル群と、地平線に連なる山々",
+    "japan-4.cap": "霞の向こうの山並み",
+    "japan-5.alt": "交差点の広い大通り。両側にガラス張りのビル、頭上に青い道路標識",
+    "japan-5.cap": "東京の交差点",
+    "film-1.alt": "淡い空の下、深い尾根が刻まれた緑の丘。カラー",
+    "film-1.cap": "尾根（カラー）",
+    "film-2.alt": "夜にライトアップされた移動遊園地のアトラクション。高い中央の柱のまわりに腕が上がっている。モノクロ",
+    "film-2.cap": "夜の移動遊園地",
+    "film-3.alt": "暗い森の丘の間を蛇行する川。モノクロ",
+    "film-3.cap": "丘のあいだを流れる川",
+    "film-4.alt": "下から見上げた高速道路の高架橋の橋桁と高い橋脚。その向こうに谷。モノクロ",
+    "film-4.cap": "高架橋を見上げて",
+    "model-1.alt": "夕暮れの開けた土地に建つ、角ばった暗い屋根の小さなガラス張りパビリオンのCG",
+    "model-1.cap": "夕暮れのパビリオン",
+    "model-2.alt": "曲線を描く白い屋根、大きなガラス壁、緑のテラスを持つモダンな住宅のCG",
+    "model-2.cap": "曲線屋根の住宅",
+    "model-3.alt": "険しい灰色の山々を背に建つ、ガラス張りの家と木製デッキのCG",
+    "model-3.cap": "山のふもとの家",
+    "end.h": "そのほかの制作物は、<wbr>ポートフォリオで<wbr>ご覧いただけます。",
+    "end.back": "ポートフォリオに戻る",
+    "end.cta": "お問い合わせ",
+    "viewer": "画像ビューア",
+    "viewer.close": "閉じる",
+    "viewer.prev": "前の画像",
+    "viewer.next": "次の画像",
+    "foot": "Ivan Cros · フランス、トゥーロン",
+    "sky-1.alt": "望遠鏡で撮影した天体写真（2025年4月1日）",
+    "sky-1.cap": "2025年4月1日 20:02",
+    "sky-2.alt": "望遠鏡で撮影した天体写真（2025年4月1日）",
+    "sky-2.cap": "2025年4月1日 20:22",
+    "sky-3.alt": "望遠鏡で撮影した天体写真（2025年4月1日）",
+    "sky-3.cap": "2025年4月1日 20:36",
+    "sky-4.alt": "望遠鏡で撮影した天体写真（2025年4月1日）",
+    "sky-4.cap": "2025年4月1日 21:00",
+    "sky-5.alt": "望遠鏡で撮影した天体写真（2025年5月6日）",
+    "sky-5.cap": "2025年5月6日 20:04",
+    "sky-6.alt": "望遠鏡で撮影した天体写真（2025年5月6日）",
+    "sky-6.cap": "2025年5月6日 20:20",
+    "sky-7.alt": "望遠鏡で撮影した天体写真（2025年5月6日）",
+    "sky-7.cap": "2025年5月6日 20:38",
+    "sky-8.alt": "望遠鏡で撮影した天体写真（2025年5月6日）",
+    "sky-8.cap": "2025年5月6日 20:46",
+    "sky-9.alt": "望遠鏡で撮影した天体写真（2025年5月6日）",
+    "sky-9.cap": "2025年5月6日 21:15"
+  }
+};
+  var LANGS = ['en', 'fr', 'ja'];
+  var GROUP = { en: 'Language', fr: 'Langue', ja: '言語' };
+  var d = document, root = d.documentElement, KEY = 'lang';
+  function all(s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); }
+  var texts = all('[data-i18n]').map(function (el) { return { el: el, key: el.getAttribute('data-i18n'), en: el.innerHTML }; });
+  var attrs = [];
+  all('[data-i18n-attr]').forEach(function (el) {
+    el.getAttribute('data-i18n-attr').split(/\s+/).forEach(function (pair) {
+      var p = pair.split('=');
+      if (p.length === 2) { attrs.push({ el: el, name: p[0], key: p[1], en: el.getAttribute(p[0]) }); }
+    });
+  });
+  var meta = d.querySelector('meta[name="description"]');
+  var en = { _title: d.title, _desc: meta ? meta.content : '' };
+  var group = d.querySelector('.lang');
+  var current = 'en';
+
+  function pick(dict, key, fallback) { return dict && dict[key] != null ? dict[key] : fallback; }
+
+  function apply(lang) {
+    current = LANGS.indexOf(lang) > -1 ? lang : 'en';
+    var dict = L[current];
+    texts.forEach(function (t) { t.el.innerHTML = pick(dict, t.key, t.en); });
+    attrs.forEach(function (a) { if (a.en != null) { a.el.setAttribute(a.name, pick(dict, a.key, a.en)); } });
+    d.title = pick(dict, '_title', en._title);
+    if (meta) { meta.content = pick(dict, '_desc', en._desc); }
+    root.lang = current;
+    if (group) {
+      group.setAttribute('aria-label', GROUP[current]);
+      all('button[data-l]', group).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === current)); });
+    }
+    var ev;
+    try { ev = new CustomEvent('langchange', { detail: current }); } catch (err) { ev = d.createEvent('CustomEvent'); ev.initCustomEvent('langchange', false, false, current); }
+    d.dispatchEvent(ev);
+  }
+
+  var saved = null;
+  try { saved = window.localStorage.getItem(KEY); } catch (err) { /* storage blocked: fall back to the browser language */ }
+  var nav = (navigator.language || '').slice(0, 2).toLowerCase();
+  apply(LANGS.indexOf(saved) > -1 ? saved : (LANGS.indexOf(nav) > -1 ? nav : 'en'));
+
+  if (group) {
+    group.hidden = false;
+    all('button[data-l]', group).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var lang = b.getAttribute('data-l');
+        if (lang === current) { return; }
+        apply(lang);
+        try { window.localStorage.setItem(KEY, current); } catch (err) { /* not remembered, still switched */ }
+      });
+    });
+  }
+})();
+</script>
+<script>
+(function () {
+  var d = document;
+  var bar = d.querySelector('.bar');
+  function onScroll() { bar.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Viewer: each collection is its own sequence. Without <dialog> support, the grid stays as it is. */
+  var viewer = d.querySelector('.viewer');
+  if (!viewer || typeof viewer.showModal !== 'function') { return; }
+  var vImg = viewer.querySelector('img'), vCap = viewer.querySelector('.cap'), vCount = viewer.querySelector('.count');
+  var list = [], at = 0, opener = null;
+
+  function show(i) {
+    at = (i + list.length) % list.length;
+    var img = list[at].querySelector('img');
+    vImg.src = img.currentSrc || img.src;
+    vImg.alt = img.alt;
+    vCap.textContent = list[at].querySelector('.cap').textContent;
+    vCount.textContent = (at + 1) + ' / ' + list.length;
+  }
+
+  Array.prototype.forEach.call(d.querySelectorAll('.grid'), function (grid) {
+    var shots = Array.prototype.slice.call(grid.querySelectorAll('.shot'));
+    shots.forEach(function (btn, i) {
+      btn.addEventListener('click', function () {
+        list = shots; opener = btn;
+        show(i);
+        viewer.showModal();
+      });
+    });
+  });
+
+  d.addEventListener('langchange', function () { if (viewer.open) { show(at); } });
+  viewer.querySelector('.close').addEventListener('click', function () { viewer.close(); });
+  Array.prototype.forEach.call(viewer.querySelectorAll('[data-dir]'), function (b) {
+    b.addEventListener('click', function () { show(at + Number(b.getAttribute('data-dir'))); });
+  });
+  viewer.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowRight') { ev.preventDefault(); show(at + 1); }
+    if (ev.key === 'ArrowLeft') { ev.preventDefault(); show(at - 1); }
+  });
+  viewer.addEventListener('click', function (ev) { if (ev.target === viewer || ev.target.tagName === 'FIGURE') { viewer.close(); } });
+  viewer.addEventListener('close', function () { vImg.removeAttribute('src'); if (opener) { opener.focus(); } });
+})();
+</script>
+</body>
+</html>
